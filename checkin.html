@@ -122,7 +122,41 @@
     padding: 8px;
     margin-top: 6px;
   }
+  .promo-box {
+    background: #fff8e6;
+    border: 1px solid #f0d58a;
+    border-radius: 7px;
+    padding: 8px;
+    margin-top: 6px;
+  }
 
+  .promo-box.utilizada,
+  .promo-box.vencida {
+    background: #f5f5f5;
+    border-color: #ddd;
+  }
+
+  .promo-titulo {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .promo-detalle {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #555;
+  }
+
+  .promo-estado {
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  .promo-box button {
+    background: #1565C0;
+  }
   .item { 
     border-top: 1px solid #f2f2f2; 
     padding-top: 4px; 
@@ -429,7 +463,7 @@
             '<div id="sinPases">Cliente no encontrado: ' + idCliente + '</div>';
           return;
         }
-        renderPases(cliente, resp.data.pases, resp.data.checkinsHoy, staff);
+        renderPases( cliente, resp.data.pases, resp.data.checkinsHoy, staff, resp.data.promociones || []);
       })
       .catch(mostrarError);
   }
@@ -478,8 +512,8 @@
   
     return años + ' años y ' + meses + ' meses';
   }
- 
-  function renderPases(cliente, pases, checkinsHoy, staff) {
+
+  function renderPases(cliente, pases, checkinsHoy, staff, promociones) {
     let html = '';
 
     /* ===== COLUMNA IZQUIERDA ===== */
@@ -508,6 +542,74 @@
     + '<p style="font-size:12px; margin-top:4px;">'
     + 'Edad: <strong>' + edadCliente + '</strong>'
     + '</p>';
+
+       // ===== PROMOCIONES DEL CLIENTE =====
+       html += '<label style="margin-top:10px;">Promociones y beneficios</label>';
+   
+       if (!promociones || promociones.length === 0) {
+         html += '<p style="font-size:11px; color:#888; margin:4px 0;">'
+           + 'Este cliente no tiene promociones registradas.'
+           + '</p>';
+       } else {
+         promociones.forEach(promo => {
+           const estado = String(promo.estado || '').toUpperCase();
+   
+           const esVigente = estado === 'VIGENTE';
+           const esUtilizada = estado === 'UTILIZADO';
+   
+           const claseEstado = esUtilizada
+             ? 'utilizada'
+             : (esVigente ? '' : 'vencida');
+   
+           const textoEstado = esVigente
+             ? 'PROMOCIÓN VIGENTE'
+             : (esUtilizada ? 'BENEFICIO UTILIZADO' : 'PROMOCIÓN VENCIDA');
+   
+           const fechaVencimiento = promo.vencimiento
+             ? formatearFechaPromo(promo.vencimiento)
+             : '';
+   
+           html += '<div class="promo-box ' + claseEstado + '">';
+   
+           html += '<div class="promo-titulo">'
+             + (promo.tipo === 'CUMPLEANOS' ? '🎂 Cumpleaños' : '🔄 Recuperación')
+             + '</div>';
+   
+           html += '<div class="promo-detalle">'
+             + promo.beneficio
+             + '</div>';
+   
+           if (fechaVencimiento) {
+             html += '<div class="promo-detalle">Válida hasta: '
+               + fechaVencimiento
+               + '</div>';
+           }
+   
+           if (esUtilizada && promo.fechaUso) {
+             html += '<div class="promo-detalle">Utilizada el: '
+               + formatearFechaPromo(promo.fechaUso)
+               + (promo.usadoPor ? ' · Por: ' + promo.usadoPor : '')
+               + '</div>';
+           }
+   
+           html += '<div class="promo-estado" style="color:'
+             + (esVigente ? '#b77900' : (esUtilizada ? '#1e824c' : '#888'))
+             + ';">'
+             + textoEstado
+             + '</div>';
+   
+           if (esVigente) {
+             html += '<button onclick="registrarBeneficioPromocion('
+               + Number(promo.fila)
+               + ', \'' + cliente.idCliente + '\', \'' + staff.replace(/'/g, '')
+               + '\', this)">'
+               + 'Registrar beneficio utilizado'
+               + '</button>';
+           }
+   
+           html += '</div>';
+         });
+       }
 
     html += '<label style="margin-top:6px;">Pases Activos</label>';
     if (!pases || pases.length === 0) {
@@ -563,6 +665,76 @@
     document.getElementById('resultado').innerHTML = html;
     document.getElementById('nuevaLectura').style.display = (!pases || pases.length === 0) ? 'block' : 'none';
     renderCarritoPasesUI();
+  }
+
+   function formatearFechaPromo(valor) {
+    if (!valor) return '';
+
+    const texto = String(valor);
+
+    // Evita desfases de zona horaria en fechas ISO.
+    if (/^\d{4}-\d{2}-\d{2}/.test(texto)) {
+      const partes = texto.substring(0, 10).split('-');
+      return partes[2] + '/' + partes[1] + '/' + partes[0];
+    }
+
+    const fecha = new Date(valor);
+
+    if (isNaN(fecha.getTime())) return texto;
+
+    return fecha.toLocaleDateString('es-CL');
+  }
+
+
+  function registrarBeneficioPromocion(fila, idCliente, staff, boton) {
+    if (boton.disabled) return;
+
+    const confirmarUso = confirm(
+      '¿Confirmas que el cliente utilizó este beneficio?\n\n'
+      + 'Esta acción dejará la promoción como UTILIZADA y no podrá volver a ocuparse.'
+    );
+
+    if (!confirmarUso) return;
+
+    boton.disabled = true;
+    boton.textContent = 'Registrando...';
+
+    llamarApi('registrarUsoPromocion', {
+      fila: fila,
+      idCliente: idCliente,
+      staff: staff
+    }, true)
+      .then(resp => {
+        if (!resp.ok) {
+          throw new Error(resp.error || 'No se pudo registrar el beneficio.');
+        }
+
+        // Volvemos a consultar al cliente para actualizar el estado.
+        return llamarApi('buscarClienteYPases', {
+          idCliente: idCliente
+        });
+      })
+      .then(resp => {
+        if (!resp.ok || !resp.data || !resp.data.cliente) {
+          throw new Error('El beneficio se registró, pero no se pudo actualizar la pantalla. Busca nuevamente al cliente.');
+        }
+
+        renderPases(
+          resp.data.cliente,
+          resp.data.pases,
+          resp.data.checkinsHoy,
+          staff,
+          resp.data.promociones || []
+        );
+
+        const mensaje = document.getElementById('mensajeOk');
+        mensaje.style.display = 'block';
+        mensaje.textContent = '✅ Beneficio registrado como utilizado correctamente.';
+        mensaje.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(err => {
+        mostrarError(err);
+      });
   }
 
   function opcionesServicios() {
@@ -759,7 +931,7 @@ function registrarMovimientoFinanzasAutomatico_(
       })
       .then(resp2 => {
         if (resp2 && resp2.ok && resp2.data.cliente) {
-          renderPases(resp2.data.cliente, resp2.data.pases, resp2.data.checkinsHoy, staff);
+         renderPases(resp2.data.cliente,resp2.data.pases,resp2.data.checkinsHoy,staff,resp2.data.promociones || []);
         }
       })
       .catch(err => {
