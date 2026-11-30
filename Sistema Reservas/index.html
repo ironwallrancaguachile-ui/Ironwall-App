@@ -34,15 +34,60 @@ body{
 background: linear-gradient(180deg, #eef2f7 0%, #f8f9fb 100%);
 padding:0 20px;
 }
-  
+
+/* --- BOTÓN PEQUEÑO ARRIBA --- */
+.barraNavegacion {
+display: flex;
+align-items: center;
+justify-content: flex-start;
+max-width: 1450px;
+margin: 10px auto 0 auto;
+padding: 0 35px;
+}
+
+.btnHome {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+width: fit-content;
+flex-shrink: 0;
+white-space: nowrap;
+background: #ffffff;
+color: #222;
+text-decoration: none;
+padding: 5px 10px;
+border-radius: 8px;
+font-size: 12px;
+font-weight: 600;
+line-height: 1;
+box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+border: 1px solid #e2e8f0;
+transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.btnHome:hover {
+transform: translateY(-1px);
+box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+border-color: #cbd5e1;
+}
+
+.logo-btn {
+width: 18px;
+height: 18px;
+object-fit: contain;
+display: block;
+flex-shrink: 0;
+}
+
+/* --- CABECERA PRINCIPAL --- */
 header{
 display:flex;
 justify-content:space-between;
 align-items:center;
 max-width:1450px;
 margin:0 auto 5px auto;
-padding:10px 35px;
-position: relative; /* Necesario para ubicar elementos secundarios */
+padding:4px 35px 10px 35px;
+position: relative;
 }
 
 .marca{
@@ -51,7 +96,7 @@ align-items:center;
 gap:0px;
 }
 
-header img{
+.marca > img{
 width:280px;
 height:auto;
 margin-right:-45px;
@@ -112,6 +157,7 @@ text-decoration:none;
 box-shadow:0 2px 8px rgba(0,0,0,.04);
 border: 1px solid #e8ecef;
 transition:.2s;
+flex-shrink:0;
 }
 
 .btn-config:hover {
@@ -197,41 +243,32 @@ font-size:12px;
 letter-spacing:.5px;
 }
 
-   /* --- CABECERA Y NAVEGACIÓN --- */
-    .barraNavegacion {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 auto 16px;
-    }
-
-    .btnHome {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      color: #222;
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
-      border: 1px solid #e8ecef;
-      transition: transform .2s, box-shadow .2s;
-    }
-
 /* REGULADOR PARA SMARTPHONE (VERTICAL Y HORIZONTAL) */
 @media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
   body {
     padding: 0 18px;
+  }
+
+  .barraNavegacion {
+    padding: 0;
+    margin: 8px auto 6px auto;
+  }
+
+  .btnHome {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .logo-btn {
+    width: 16px;
+    height: 16px;
   }
   
   /* Cabecera unificada en teléfono */
   header {
     flex-direction: column;
     align-items: center;
-    margin: -10px auto 10px auto;
+    margin: 0 auto 10px auto;
     padding: 0;
   }
 
@@ -248,8 +285,8 @@ letter-spacing:.5px;
     margin-top: 12px;
   }
   
-  /* LOGO MÁS PEQUEÑO (180px) */
-  header img {
+  /* LOGO MÁS PEQUEÑO (180px) SOLO EN .marca */
+  .marca > img {
     width: 180px !important;
     max-width: 100%;
     height: auto;
@@ -349,7 +386,7 @@ letter-spacing:.5px;
     margin-top: 0 !important;
   }
 
-  header img {
+  .marca > img {
     margin: 0 !important;
     width: 150px !important;
   }
@@ -378,24 +415,24 @@ letter-spacing:.5px;
 
 <body>
 
+<!-- BOTÓN PEQUEÑO ARRIBA -->
+<div class="barraNavegacion">
+  <a href="Reserva-web.html" class="btnHome">
+    <img src="img/logosn.png" alt="Logo" class="logo-btn">
+    <span>Web Reserva Cliente</span>
+  </a>
+</div>
 
 <header>
-    <!-- NAVEGACIÓN Y CABECERA -->
-    <div class="barraNavegacion">
-      <a href="Reserva-web.html" class="btnHome">
-        <img src="img/logosn.png" alt="Logo" class="logo-btn">
-        <span>Web Reserva Cliente</span>
-      </a>
+
+  <div class="marca">
+    <img src="img/logosn.png" alt="Logo Ironwall">   
+    <div class="tituloMarca">      
+      <h1 class="logoTexto">IRONWALL</h1>
+      <h2>Reservas</h2>   
+      <div class="sub"> Gestión de cupos y accesos</div>    
     </div>
-  
-    <div class="marca">
-      <img src="img/logosn.png" alt="Logo Ironwall">   
-      <div class="tituloMarca">      
-        <h1 class="logoTexto">IRONWALL</h1>
-        <h2>Reservas</h2>   
-        <div class="sub"> Gestión de cupos y accesos</div>    
-      </div>
-    </div>  
+  </div>  
 
   <div class="header-derecha">
     <div class="infoSistema">
