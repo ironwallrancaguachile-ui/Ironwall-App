@@ -745,4 +745,107 @@
           codigoCliente,
           tipoEntrada,
           arriendoZapatillas,
-          fecha: document.getElementBy
+          fecha: document.getElementById('fecha').value,
+          horaInicio: document.getElementById('horaInicio').value,
+          observaciones: document.getElementById('observaciones').value.trim(),
+          sitioWeb: document.getElementById('sitioWeb').value
+        }
+      };
+
+      if (controladorPeticion) {
+        controladorPeticion.abort();
+      }
+      const ctrl = new AbortController();
+      controladorPeticion = ctrl;
+
+      btn.disabled = true;
+      btn.textContent = 'Reservando...';
+
+      try {
+        const res = await api(payload, { signal: ctrl.signal });
+        if (!res || !res.ok) {
+          throw new Error(res?.mensaje || 'No se pudo registrar la reserva.');
+        }
+
+        const datosCompletos = {
+          ...res,
+          tipoEntrada,
+          arriendoZapatillas,
+          codigoCliente,
+          cantidad: res.cantidad || Number(document.getElementById('cantidad').value)
+        };
+        ultimaReserva = datosCompletos;
+
+        const etiquetaTipo = tipoEntrada === 'estudiante' ? 'Estudiante' : 'Adulto';
+        const etiquetaZapatillas = arriendoZapatillas === 'si' ? 'Sí' : 'No';
+
+        mostrarMensaje(`¡Reserva confirmada! Código: ${res.reservaId}`, 'exito');
+        comp.innerHTML = `
+          <strong>Comprobante:</strong> ${res.reservaId}<br>
+          <strong>Nombre:</strong> ${res.nombre}<br>
+          <strong>Fecha y horario:</strong> ${res.fecha} · ${res.horaInicio} - ${res.horaFin}<br>
+          <strong>Personas:</strong> ${datosCompletos.cantidad} · <strong>Tipo:</strong> ${etiquetaTipo} · <strong>Zapatillas:</strong> ${etiquetaZapatillas}
+          <button type="button" class="btn-abrir-pago" onclick="abrirModalPago(ultimaReserva)">
+            Ver opciones de pago (Link / Transferencia)
+          </button>
+        `;
+        comp.style.display = 'block';
+
+        document.getElementById('nombre').value = '';
+        document.getElementById('codigoCliente').value = '';
+        document.getElementById('observaciones').value = '';
+
+        abrirModalPago(datosCompletos);
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        mostrarMensaje(err.message, 'error');
+      } finally {
+        if (controladorPeticion === ctrl) {
+          controladorPeticion = null;
+        }
+        btn.textContent = 'Confirmar Reserva';
+        btn.disabled = !configWeb.activa;
+      }
+    }
+
+    async function api(body, opciones = {}) {
+      const timeout = opciones.timeout || 15000;
+      const controller = new AbortController();
+
+      if (opciones.signal) {
+        if (opciones.signal.aborted) {
+          controller.abort();
+        } else {
+          opciones.signal.addEventListener('abort', () => controller.abort());
+        }
+      }
+
+      const timeoutId = setTimeout(() => controller.abort(), timeout);
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify(body),
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error(`Error HTTP ${response.status}`);
+        }
+
+        return await response.json();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    function mostrarMensaje(texto, tipo) {
+      const msgDiv = document.getElementById('mensajeEstado');
+      msgDiv.textContent = texto;
+      msgDiv.className = `mensaje ${tipo}`;
+      msgDiv.style.display = 'block';
+    }
+  </script>
+</body>
+
+</html>
