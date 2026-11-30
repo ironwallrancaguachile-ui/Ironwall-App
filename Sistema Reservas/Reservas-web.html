@@ -57,6 +57,29 @@
       margin: 0 auto 16px;
     }
 
+    .btnHome {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #222;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+      border: 1px solid #e8ecef;
+    }
+
+    .logo-btn {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      transform: scale(1.8);
+      transform-origin: center;
+    }
+
     h1 {
       font-size: 22px;
       font-weight: 700;
@@ -226,7 +249,7 @@
 
     .modal-pago {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       background: #ffffff;
@@ -289,6 +312,7 @@
     .opcion-pago-desc {
       font-size: 12px;
       color: #6b7280;
+      line-height: 1.45;
       margin-bottom: 10px;
     }
 
@@ -389,7 +413,7 @@
       </div>
 
       <div class="card">
-        <div class="titulo-card">2. Tus Datos</div>
+        <div class="titulo-card">2. Tus Datos y Tipo de Entrada</div>
         <div class="grid-2">
           <div class="campo">
             <label for="nombre">Nombre y apellido</label>
@@ -398,6 +422,23 @@
           <div class="campo">
             <label for="telefono">Teléfono</label>
             <input id="telefono" name="telefono" type="tel" placeholder="Ej: 912345678" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="tipoEntrada">Tipo de entrada</label>
+            <select id="tipoEntrada" name="tipoEntrada" required>
+              <option value="adulto">Adulto</option>
+              <option value="estudiante">Estudiante</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="arriendoZapatillas">¿Arriendo de zapatillas?</label>
+            <select id="arriendoZapatillas" name="arriendoZapatillas" required>
+              <option value="no">No</option>
+              <option value="si">Sí (+ arriendo zapatillas)</option>
+            </select>
           </div>
         </div>
 
@@ -442,8 +483,10 @@
       <!-- Opción 1: Link de pago -->
       <div class="opcion-pago-card">
         <div class="opcion-pago-titulo">1. Link de Pago</div>
-        <div class="opcion-pago-desc">Paga en línea con tarjeta o débito a través de tu enlace de cobro.</div>
-        <a id="enlaceLinkPago" href="https://example.com/link-pago-ironwall" target="_blank" rel="noopener noreferrer" class="btn-link-pago">
+        <div id="descLinkPago" class="opcion-pago-desc">
+          Paga en línea con tarjeta o débito a través de tu enlace de cobro.
+        </div>
+        <a id="enlaceLinkPago" href="#" target="_blank" rel="noopener noreferrer" class="btn-link-pago">
           Ir al Link de Pago
         </a>
       </div>
@@ -451,7 +494,9 @@
       <!-- Opción 2: Transferencia bancaria -->
       <div class="opcion-pago-card" style="margin-bottom: 0;">
         <div class="opcion-pago-titulo">2. Transferencia Bancaria</div>
-        <div class="opcion-pago-desc">Indica tu código de reserva en el motivo o comentario al transferir.</div>
+        <div id="descTransferencia" class="opcion-pago-desc">
+          Indica tu código de reserva en el motivo o comentario al transferir.
+        </div>
         <div id="datosTransferencia" class="datos-transferencia"></div>
         <button type="button" id="btnCopiarTransferencia" class="btn-copiar" onclick="copiarDatosTransferencia()">
           Copiar datos de transferencia
@@ -464,10 +509,19 @@
     // Reemplaza por la URL /exec de tu implementación de ReservasWeb.gs
     const API_URL = 'https://script.google.com/macros/s/AKfycbyZ6EtFkvWKNv7Jh13zQ7OdSqjKqx8kv-erst4DZ4ojLboC_cndDnnZzIRyUxNNVrAJ/exec';
 
-    // Configura aquí tus datos de pago (puedes poner 0 en PRECIO_POR_PERSONA si no aplica monto fijo)
+    // Configura aquí tus 4 links y los valores unitarios en CLP para calcular el total por transferencia
     const PAGO_CONFIG = {
-      precioPorPersona: 0,
-      linkPagoUrl: 'https://tu-link-de-pago.cl',
+      links: {
+        adulto: 'https://tu-link-adulto.cl',
+        estudiante: 'https://tu-link-estudiante.cl',
+        adultoZapatillas: 'https://tu-link-adulto-zapatillas.cl',
+        estudianteZapatillas: 'https://tu-link-estudiante-zapatillas.cl'
+      },
+      precios: {
+        adulto: 0,
+        estudiante: 0,
+        zapatillas: 0
+      },
       banco: 'Banco Estado',
       tipoCuenta: 'Cuenta RUT',
       numeroCuenta: '12345678',
@@ -490,7 +544,6 @@
     let controladorPeticion = null;
 
     document.addEventListener('DOMContentLoaded', async () => {
-      document.getElementById('enlaceLinkPago').href = PAGO_CONFIG.linkPagoUrl;
       await cargarConfiguracionWeb();
     });
 
@@ -563,6 +616,27 @@
       preview.textContent = hora ? `${hora} - ${configWeb.horaFin}` : `--:-- - ${configWeb.horaFin}`;
     }
 
+    function obtenerClaveLink(tipoEntrada, arriendoZapatillas) {
+      const esEstudiante = tipoEntrada === 'estudiante';
+      const conZapatillas = arriendoZapatillas === 'si';
+      if (esEstudiante && conZapatillas) return 'estudianteZapatillas';
+      if (esEstudiante && !conZapatillas) return 'estudiante';
+      if (!esEstudiante && conZapatillas) return 'adultoZapatillas';
+      return 'adulto';
+    }
+
+    function calcularTotalTransferencia(reserva) {
+      const cant = Math.max(1, Number(reserva.cantidad || 1));
+      const base = reserva.tipoEntrada === 'estudiante'
+        ? Number(PAGO_CONFIG.precios.estudiante || 0)
+        : Number(PAGO_CONFIG.precios.adulto || 0);
+      const extraZapatillas = reserva.arriendoZapatillas === 'si'
+        ? Number(PAGO_CONFIG.precios.zapatillas || 0)
+        : 0;
+
+      return (base + extraZapatillas) * cant;
+    }
+
     function formatearCLP(valor) {
       return new Intl.NumberFormat('es-CL', {
         style: 'currency',
@@ -572,18 +646,38 @@
     }
 
     function abrirModalPago(reserva) {
+      if (!reserva) return;
       ultimaReserva = reserva;
-      const cant = Number(reserva.cantidad || 1);
-      const montoTotal = PAGO_CONFIG.precioPorPersona > 0
-        ? PAGO_CONFIG.precioPorPersona * cant
-        : null;
+
+      const cant = Math.max(1, Number(reserva.cantidad || 1));
+      const claveLink = obtenerClaveLink(reserva.tipoEntrada, reserva.arriendoZapatillas);
+      const urlPago = PAGO_CONFIG.links[claveLink] || PAGO_CONFIG.links.adulto;
+      const totalTransferencia = calcularTotalTransferencia(reserva);
+
+      const etiquetaTipo = reserva.tipoEntrada === 'estudiante' ? 'Estudiante' : 'Adulto';
+      const etiquetaZapatillas = reserva.arriendoZapatillas === 'si' ? 'Sí' : 'No';
+      const tieneCodigo = Boolean(reserva.codigoCliente && reserva.codigoCliente.trim());
+
+      document.getElementById('enlaceLinkPago').href = urlPago;
+      document.getElementById('enlaceLinkPago').textContent =
+        `Ir al Link de Pago (${etiquetaTipo}${reserva.arriendoZapatillas === 'si' ? ' + Zapatillas' : ''})`;
+
+      document.getElementById('descLinkPago').textContent = cant > 1
+        ? `Este enlace corresponde a 1 entrada (${etiquetaTipo}${reserva.arriendoZapatillas === 'si' ? ' + zapatillas' : ''}). Como son ${cant} personas, ideal que cada una haga su reserva con su link o que paguen por transferencia.`
+        : `Paga en línea con tarjeta o débito para tu entrada (${etiquetaTipo}${reserva.arriendoZapatillas === 'si' ? ' + zapatillas' : ''}).`;
+
+      document.getElementById('descTransferencia').textContent = tieneCodigo
+        ? `Código de cliente ingresado (${reserva.codigoCliente}): revisa si aplica convenio/descuento al transferir e indica el código de reserva.`
+        : 'Indica tu código de reserva en el motivo o comentario al transferir.';
 
       document.getElementById('resumenPago').innerHTML = `
         <strong>Código reserva:</strong> ${reserva.reservaId}<br>
         <strong>Nombre:</strong> ${reserva.nombre}<br>
         <strong>Fecha y horario:</strong> ${reserva.fecha} · ${reserva.horaInicio} - ${reserva.horaFin}<br>
-        <strong>Personas:</strong> ${cant}
-        ${montoTotal !== null ? `<br><strong>Total a pagar:</strong> ${formatearCLP(montoTotal)}` : ''}
+        <strong>Personas:</strong> ${cant} · <strong>Tipo:</strong> ${etiquetaTipo}<br>
+        <strong>Zapatillas:</strong> ${etiquetaZapatillas}
+        ${tieneCodigo ? `<br><strong>Código cliente:</strong> ${reserva.codigoCliente}` : ''}
+        <br><strong>Total transferencia:</strong> ${formatearCLP(totalTransferencia)}
       `;
 
       document.getElementById('datosTransferencia').innerHTML = `
@@ -593,8 +687,8 @@
         <strong>Titular:</strong> ${PAGO_CONFIG.titular}<br>
         <strong>RUT:</strong> ${PAGO_CONFIG.rut}<br>
         <strong>Correo:</strong> ${PAGO_CONFIG.correo}<br>
-        <strong>Referencia / Asunto:</strong> Reserva ${reserva.reservaId}
-        ${montoTotal !== null ? `<br><strong>Monto:</strong> ${formatearCLP(montoTotal)}` : ''}
+        <strong>Motivo / Asunto:</strong> Reserva ${reserva.reservaId} (${cant} ${etiquetaTipo.toLowerCase()}${reserva.arriendoZapatillas === 'si' ? ', zapatillas' : ''})<br>
+        <strong>Monto total a transferir:</strong> ${formatearCLP(totalTransferencia)}
       `;
 
       document.getElementById('btnCopiarTransferencia').textContent = 'Copiar datos de transferencia';
@@ -607,10 +701,9 @@
 
     function copiarDatosTransferencia() {
       if (!ultimaReserva) return;
-      const cant = Number(ultimaReserva.cantidad || 1);
-      const montoTotal = PAGO_CONFIG.precioPorPersona > 0
-        ? PAGO_CONFIG.precioPorPersona * cant
-        : null;
+      const cant = Math.max(1, Number(ultimaReserva.cantidad || 1));
+      const totalTransferencia = calcularTotalTransferencia(ultimaReserva);
+      const etiquetaTipo = ultimaReserva.tipoEntrada === 'estudiante' ? 'Estudiante' : 'Adulto';
 
       const texto = [
         `Banco: ${PAGO_CONFIG.banco}`,
@@ -619,9 +712,9 @@
         `Titular: ${PAGO_CONFIG.titular}`,
         `RUT: ${PAGO_CONFIG.rut}`,
         `Correo: ${PAGO_CONFIG.correo}`,
-        `Asunto: Reserva ${ultimaReserva.reservaId}`,
-        montoTotal !== null ? `Monto: ${formatearCLP(montoTotal)}` : ''
-      ].filter(Boolean).join('\n');
+        `Motivo: Reserva ${ultimaReserva.reservaId} (${cant} ${etiquetaTipo.toLowerCase()}${ultimaReserva.arriendoZapatillas === 'si' ? ', zapatillas' : ''})`,
+        `Total a transferir: ${formatearCLP(totalTransferencia)}`
+      ].join('\n');
 
       navigator.clipboard?.writeText(texto).then(() => {
         const btn = document.getElementById('btnCopiarTransferencia');
@@ -639,102 +732,17 @@
       const comp = document.getElementById('comprobanteReserva');
       comp.style.display = 'none';
 
+      const tipoEntrada = document.getElementById('tipoEntrada').value;
+      const arriendoZapatillas = document.getElementById('arriendoZapatillas').value;
+      const codigoCliente = document.getElementById('codigoCliente').value.trim().toUpperCase();
+
       const payload = {
         action: 'crearReservaWeb',
         data: {
           nombre: document.getElementById('nombre').value.trim(),
           telefono: document.getElementById('telefono').value.trim(),
           cantidad: Number(document.getElementById('cantidad').value),
-          codigoCliente: document.getElementById('codigoCliente').value.trim().toUpperCase(),
-          fecha: document.getElementById('fecha').value,
-          horaInicio: document.getElementById('horaInicio').value,
-          observaciones: document.getElementById('observaciones').value.trim(),
-          sitioWeb: document.getElementById('sitioWeb').value
-        }
-      };
-
-      if (controladorPeticion) {
-        controladorPeticion.abort();
-      }
-      const ctrl = new AbortController();
-      controladorPeticion = ctrl;
-
-      btn.disabled = true;
-      btn.textContent = 'Reservando...';
-
-      try {
-        const res = await api(payload, { signal: ctrl.signal });
-        if (!res || !res.ok) {
-          throw new Error(res?.mensaje || 'No se pudo registrar la reserva.');
-        }
-
-        mostrarMensaje(`¡Reserva confirmada! Código: ${res.reservaId}`, 'exito');
-        comp.innerHTML = `
-          <strong>Comprobante:</strong> ${res.reservaId}<br>
-          <strong>Nombre:</strong> ${res.nombre}<br>
-          <strong>Fecha y horario:</strong> ${res.fecha} · ${res.horaInicio} - ${res.horaFin}<br>
-          <strong>Personas:</strong> ${res.cantidad}
-          <button type="button" class="btn-abrir-pago" onclick="abrirModalPago(ultimaReserva)">
-            Ver opciones de pago (Link / Transferencia)
-          </button>
-        `;
-        comp.style.display = 'block';
-
-        document.getElementById('nombre').value = '';
-        document.getElementById('codigoCliente').value = '';
-        document.getElementById('observaciones').value = '';
-
-        // Abre automáticamente la ventana de pago
-        abrirModalPago(res);
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-        mostrarMensaje(err.message, 'error');
-      } finally {
-        if (controladorPeticion === ctrl) {
-          controladorPeticion = null;
-        }
-        btn.textContent = 'Confirmar Reserva';
-        btn.disabled = !configWeb.activa;
-      }
-    }
-
-    async function api(body, opciones = {}) {
-      const timeout = opciones.timeout || 15000;
-      const controller = new AbortController();
-
-      if (opciones.signal) {
-        if (opciones.signal.aborted) {
-          controller.abort();
-        } else {
-          opciones.signal.addEventListener('abort', () => controller.abort());
-        }
-      }
-
-      const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-      try {
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify(body),
-          signal: controller.signal
-        });
-
-        if (!response.ok) {
-          throw new Error(`Error HTTP ${response.status}`);
-        }
-
-        return await response.json();
-      } finally {
-        clearTimeout(timeoutId);
-      }
-    }
-
-    function mostrarMensaje(texto, tipo) {
-      const msgDiv = document.getElementById('mensajeEstado');
-      msgDiv.textContent = texto;
-      msgDiv.className = `mensaje ${tipo}`;
-      msgDiv.style.display = 'block';
-    }
-  </script>
-</body>
-</html>
+          codigoCliente,
+          tipoEntrada,
+          arriendoZapatillas,
+          fecha: document.getElementBy
