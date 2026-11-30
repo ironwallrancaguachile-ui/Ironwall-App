@@ -57,29 +57,6 @@
       margin: 0 auto 16px;
     }
 
-    .btnHome {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      color: #222;
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
-      border: 1px solid #e8ecef;
-    }
-
-    .logo-btn {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-      transform: scale(1.8);
-      transform-origin: center;
-    }
-
     h1 {
       font-size: 22px;
       font-weight: 700;
@@ -214,6 +191,152 @@
       display: none;
     }
 
+    .btn-abrir-pago {
+      margin-top: 10px;
+      width: 100%;
+      height: 38px;
+      border: 1px solid #191919;
+      background: #ffffff;
+      color: #191919;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-abrir-pago:hover {
+      background: #f3f4f6;
+    }
+
+    /* --- VENTANA / MODAL DE PAGO --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.activo {
+      display: flex;
+    }
+
+    .modal-pago {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+      border: 1px solid #e5e7eb;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .btn-cerrar-modal {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .resumen-pago {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .opcion-pago-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .opcion-pago-titulo {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .opcion-pago-desc {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .btn-link-pago {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
+      background: #191919;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-link-pago:hover {
+      background: #333333;
+    }
+
+    .datos-transferencia {
+      background: #f9fafb;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #1f2937;
+      margin-bottom: 10px;
+    }
+
+    .btn-copiar {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #111827;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copiar:hover {
+      background: #f3f4f6;
+    }
+
     /* Honeypot anti-bots: oculto visualmente sin display:none */
     .campo-trampa {
       position: absolute;
@@ -239,9 +362,7 @@
 
 <body>
   <div class="container">
-    <div class="barraNavegacion">
-
-    </div>
+    <div class="barraNavegacion"></div>
 
     <h1>Reserva tu Entrada AM</h1>
     <p class="subtitulo" id="subtituloHorario">Cargando horario de atención en línea...</p>
@@ -275,7 +396,7 @@
             <input id="nombre" name="nombre" type="text" placeholder="Ej: Janja Garnbret" required>
           </div>
           <div class="campo">
-            <label for="telefono">Teléfono </label>
+            <label for="telefono">Teléfono</label>
             <input id="telefono" name="telefono" type="tel" placeholder="Ej: 912345678" required>
           </div>
         </div>
@@ -308,9 +429,52 @@
     </form>
   </div>
 
+  <!-- VENTANA DE OPCIONES DE PAGO -->
+  <div id="modalPago" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalPago">
+    <div class="modal-pago">
+      <div class="modal-header">
+        <h2 id="tituloModalPago">Opciones de Pago</h2>
+        <button type="button" class="btn-cerrar-modal" onclick="cerrarModalPago()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="resumenPago" class="resumen-pago"></div>
+
+      <!-- Opción 1: Link de pago -->
+      <div class="opcion-pago-card">
+        <div class="opcion-pago-titulo">1. Link de Pago</div>
+        <div class="opcion-pago-desc">Paga en línea con tarjeta o débito a través de tu enlace de cobro.</div>
+        <a id="enlaceLinkPago" href="https://example.com/link-pago-ironwall" target="_blank" rel="noopener noreferrer" class="btn-link-pago">
+          Ir al Link de Pago
+        </a>
+      </div>
+
+      <!-- Opción 2: Transferencia bancaria -->
+      <div class="opcion-pago-card" style="margin-bottom: 0;">
+        <div class="opcion-pago-titulo">2. Transferencia Bancaria</div>
+        <div class="opcion-pago-desc">Indica tu código de reserva en el motivo o comentario al transferir.</div>
+        <div id="datosTransferencia" class="datos-transferencia"></div>
+        <button type="button" id="btnCopiarTransferencia" class="btn-copiar" onclick="copiarDatosTransferencia()">
+          Copiar datos de transferencia
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Reemplaza por la URL /exec de tu implementación de ReservasWeb.gs
     const API_URL = 'https://script.google.com/macros/s/AKfycbyZ6EtFkvWKNv7Jh13zQ7OdSqjKqx8kv-erst4DZ4ojLboC_cndDnnZzIRyUxNNVrAJ/exec';
+
+    // Configura aquí tus datos de pago (puedes poner 0 en PRECIO_POR_PERSONA si no aplica monto fijo)
+    const PAGO_CONFIG = {
+      precioPorPersona: 0,
+      linkPagoUrl: 'https://tu-link-de-pago.cl',
+      banco: 'Banco Estado',
+      tipoCuenta: 'Cuenta RUT',
+      numeroCuenta: '12345678',
+      titular: 'Ironwall Rancagua',
+      rut: '77.123.456-7',
+      correo: 'reservas@ironwall.cl'
+    };
 
     let configWeb = {
       activa: true,
@@ -322,9 +486,11 @@
       diasAbiertos: [1, 2, 3, 4, 5, 6, 7]
     };
 
+    let ultimaReserva = null;
     let controladorPeticion = null;
 
     document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('enlaceLinkPago').href = PAGO_CONFIG.linkPagoUrl;
       await cargarConfiguracionWeb();
     });
 
@@ -397,6 +563,75 @@
       preview.textContent = hora ? `${hora} - ${configWeb.horaFin}` : `--:-- - ${configWeb.horaFin}`;
     }
 
+    function formatearCLP(valor) {
+      return new Intl.NumberFormat('es-CL', {
+        style: 'currency',
+        currency: 'CLP',
+        maximumFractionDigits: 0
+      }).format(valor);
+    }
+
+    function abrirModalPago(reserva) {
+      ultimaReserva = reserva;
+      const cant = Number(reserva.cantidad || 1);
+      const montoTotal = PAGO_CONFIG.precioPorPersona > 0
+        ? PAGO_CONFIG.precioPorPersona * cant
+        : null;
+
+      document.getElementById('resumenPago').innerHTML = `
+        <strong>Código reserva:</strong> ${reserva.reservaId}<br>
+        <strong>Nombre:</strong> ${reserva.nombre}<br>
+        <strong>Fecha y horario:</strong> ${reserva.fecha} · ${reserva.horaInicio} - ${reserva.horaFin}<br>
+        <strong>Personas:</strong> ${cant}
+        ${montoTotal !== null ? `<br><strong>Total a pagar:</strong> ${formatearCLP(montoTotal)}` : ''}
+      `;
+
+      document.getElementById('datosTransferencia').innerHTML = `
+        <strong>Banco:</strong> ${PAGO_CONFIG.banco}<br>
+        <strong>Tipo de cuenta:</strong> ${PAGO_CONFIG.tipoCuenta}<br>
+        <strong>Número de cuenta:</strong> ${PAGO_CONFIG.numeroCuenta}<br>
+        <strong>Titular:</strong> ${PAGO_CONFIG.titular}<br>
+        <strong>RUT:</strong> ${PAGO_CONFIG.rut}<br>
+        <strong>Correo:</strong> ${PAGO_CONFIG.correo}<br>
+        <strong>Referencia / Asunto:</strong> Reserva ${reserva.reservaId}
+        ${montoTotal !== null ? `<br><strong>Monto:</strong> ${formatearCLP(montoTotal)}` : ''}
+      `;
+
+      document.getElementById('btnCopiarTransferencia').textContent = 'Copiar datos de transferencia';
+      document.getElementById('modalPago').classList.add('activo');
+    }
+
+    function cerrarModalPago() {
+      document.getElementById('modalPago').classList.remove('activo');
+    }
+
+    function copiarDatosTransferencia() {
+      if (!ultimaReserva) return;
+      const cant = Number(ultimaReserva.cantidad || 1);
+      const montoTotal = PAGO_CONFIG.precioPorPersona > 0
+        ? PAGO_CONFIG.precioPorPersona * cant
+        : null;
+
+      const texto = [
+        `Banco: ${PAGO_CONFIG.banco}`,
+        `Tipo de cuenta: ${PAGO_CONFIG.tipoCuenta}`,
+        `Cuenta: ${PAGO_CONFIG.numeroCuenta}`,
+        `Titular: ${PAGO_CONFIG.titular}`,
+        `RUT: ${PAGO_CONFIG.rut}`,
+        `Correo: ${PAGO_CONFIG.correo}`,
+        `Asunto: Reserva ${ultimaReserva.reservaId}`,
+        montoTotal !== null ? `Monto: ${formatearCLP(montoTotal)}` : ''
+      ].filter(Boolean).join('\n');
+
+      navigator.clipboard?.writeText(texto).then(() => {
+        const btn = document.getElementById('btnCopiarTransferencia');
+        btn.textContent = '¡Datos copiados!';
+        setTimeout(() => {
+          btn.textContent = 'Copiar datos de transferencia';
+        }, 2000);
+      });
+    }
+
     async function enviarReservaWeb(event) {
       event.preventDefault();
 
@@ -439,12 +674,18 @@
           <strong>Nombre:</strong> ${res.nombre}<br>
           <strong>Fecha y horario:</strong> ${res.fecha} · ${res.horaInicio} - ${res.horaFin}<br>
           <strong>Personas:</strong> ${res.cantidad}
+          <button type="button" class="btn-abrir-pago" onclick="abrirModalPago(ultimaReserva)">
+            Ver opciones de pago (Link / Transferencia)
+          </button>
         `;
         comp.style.display = 'block';
 
         document.getElementById('nombre').value = '';
         document.getElementById('codigoCliente').value = '';
         document.getElementById('observaciones').value = '';
+
+        // Abre automáticamente la ventana de pago
+        abrirModalPago(res);
       } catch (err) {
         if (err.name === 'AbortError') return;
         mostrarMensaje(err.message, 'error');
