@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ironwall | Reservas Web</title>
+  <style>
+    @font-face {
+      font-family: 'Archivo Extra Condensed';
+      src: url("fonts/Archivo_ExtraCondensed-Regular.ttf");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Archivo Extra Condensed';
+      src: url("fonts/Archivo_ExtraCondensed-Bold.ttf");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Boris;
+      src: url("fonts/BorisBlackBloxx.ttf");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef2f7 0%, #f8f9fb 100%);
+      color: #222;
+      padding: 24px 20px 60px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .barraNavegacion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto 16px;
+    }
+
+    .btnHome {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #222;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+      border: 1px solid #e8ecef;
+    }
+
+    .logo-btn {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      transform: scale(1.8);
+      transform-origin: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+      border: 1px solid #e8ecef;
+    }
+
+    .titulo-card {
+      font-size: 13px;
+      font-weight: 700;
+      color: #666;
+      letter-spacing: .5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .grid-2 .campo {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #222;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .horario-preview {
+      display: flex;
+      align-items: center;
+      height: 39px;
+      padding: 0 12px;
+      background: #f4f6f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #111;
+    }
+
+    .btn-reservar {
+      height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      background-color: #191919;
+      color: #ffffff;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .btn-reservar:hover:not(:disabled) {
+      background-color: #333333;
+    }
+
+    .btn-reservar:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .mensaje {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .exito {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .comprobante {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8f9fa;
+      border: 1px solid #e8ecef;
+      font-size: 13px;
+      display: none;
+    }
+
+    /* Honeypot anti-bots: oculto visualmente sin display:none */
+    .campo-trampa {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 40px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="barraNavegacion">
+      <a href="index.html" class="btnHome">
+        <img src="img/logosn.png" alt="Logo" class="logo-btn">
+        <span>← Inicio</span>
+      </a>
+    </div>
+
+    <h1>Reserva tu Entrada AM</h1>
+    <p class="subtitulo" id="subtituloHorario">Cargando horario de atención en línea...</p>
+
+    <form id="formReservaWeb" onsubmit="enviarReservaWeb(event)" novalidate>
+      <div class="card">
+        <div class="titulo-card">1. Día y Hora de Llegada</div>
+        <div class="grid-2">
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required onchange="actualizarVistaHorario()">
+          </div>
+          <div class="campo">
+            <label for="horaInicio">Hora de llegada</label>
+            <select id="horaInicio" name="horaInicio" required onchange="actualizarVistaHorario()">
+              <option value="">Cargando horas...</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo" style="margin-bottom: 0;">
+          <label>Bloque de estadía hasta cierre AM</label>
+          <div id="bloquePreview" class="horario-preview">--:-- - --:--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="titulo-card">2. Tus Datos</div>
+        <div class="grid-2">
+          <div class="campo">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej: Camila Soto" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono (con código de país)</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="Ej: 56912345678" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="cantidad">Cantidad de personas</label>
+            <input id="cantidad" name="cantidad" type="number" min="1" max="8" value="1" required>
+          </div>
+          <div class="campo">
+            <label for="codigoCliente">Código de cliente (opcional)</label>
+            <input id="codigoCliente" name="codigoCliente" type="text" placeholder="Ej: IW104">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observaciones">Observaciones (opcional)</label>
+          <input id="observaciones" name="observaciones" type="text" maxlength="200" placeholder="Ej: Arriendo de zapatillas">
+        </div>
+
+        <div class="campo-trampa" aria-hidden="true">
+          <label for="sitioWeb">Sitio web</label>
+          <input id="sitioWeb" name="sitioWeb" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" id="btnReservar" class="btn-reservar">Confirmar Reserva</button>
+        <div id="mensajeEstado" class="mensaje"></div>
+        <div id="comprobanteReserva" class="comprobante"></div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Reemplaza por la URL /exec de tu implementación de ReservasWeb.gs
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyZ6EtFkvWKNv7Jh13zQ7OdSqjKqx8kv-erst4DZ4ojLboC_cndDnnZzIRyUxNNVrAJ/exec';
+
+    let configWeb = {
+      activa: true,
+      hoy: '',
+      horas: [],
+      horaFin: '14:00',
+      maxPersonas: 8,
+      diasAnticipacion: 14,
+      diasAbiertos: [1, 2, 3, 4, 5, 6, 7]
+    };
+
+    let controladorPeticion = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await cargarConfiguracionWeb();
+    });
+
+    function formatoFechaOffset(baseStr, diasOffset) {
+      const [y, m, d] = baseStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + diasOffset);
+      return [
+        dt.getFullYear(),
+        String(dt.getMonth() + 1).padStart(2, '0'),
+        String(dt.getDate()).padStart(2, '0')
+      ].join('-');
+    }
+
+    async function cargarConfiguracionWeb() {
+      const btn = document.getElementById('btnReservar');
+      const selectHora = document.getElementById('horaInicio');
+      const inputFecha = document.getElementById('fecha');
+      const inputCantidad = document.getElementById('cantidad');
+
+      btn.disabled = true;
+
+      try {
+        const res = await api({ action: 'obtenerConfigWeb' });
+        if (!res || !res.ok) {
+          throw new Error(res?.mensaje || 'No se pudo cargar la configuración.');
+        }
+
+        configWeb = { ...configWeb, ...res };
+
+        const primeraHora = configWeb.horas[0] || '09:00';
+        document.getElementById('subtituloHorario').textContent =
+          `Solo entrada AM (${primeraHora} a ${configWeb.horaFin}) · Hasta ${configWeb.diasAnticipacion} días de anticipación`;
+
+        selectHora.innerHTML = '';
+        configWeb.horas.forEach(h => {
+          const opt = document.createElement('option');
+          opt.value = h;
+          opt.textContent = h;
+          selectHora.appendChild(opt);
+        });
+
+        inputCantidad.max = configWeb.maxPersonas;
+        if (Number(inputCantidad.value) > configWeb.maxPersonas) {
+          inputCantidad.value = configWeb.maxPersonas;
+        }
+
+        const hoyStr = configWeb.hoy || formatoFechaOffset(new Date().toISOString().slice(0, 10), 0);
+        inputFecha.min = hoyStr;
+        inputFecha.max = formatoFechaOffset(hoyStr, configWeb.diasAnticipacion);
+        if (!inputFecha.value) {
+          inputFecha.value = hoyStr;
+        }
+
+        if (!configWeb.activa) {
+          mostrarMensaje('Las reservas en línea no están disponibles por el momento.', 'error');
+          btn.disabled = true;
+          return;
+        }
+
+        btn.disabled = false;
+        actualizarVistaHorario();
+      } catch (err) {
+        mostrarMensaje('Error al cargar configuración: ' + err.message, 'error');
+      }
+    }
+
+    function actualizarVistaHorario() {
+      const hora = document.getElementById('horaInicio').value;
+      const preview = document.getElementById('bloquePreview');
+      preview.textContent = hora ? `${hora} - ${configWeb.horaFin}` : `--:-- - ${configWeb.horaFin}`;
+    }
+
+    async function enviarReservaWeb(event) {
+      event.preventDefault();
+
+      const btn = document.getElementById('btnReservar');
+      const comp = document.getElementById('comprobanteReserva');
+      comp.style.display = 'none';
+
+      const payload = {
+        action: 'crearReservaWeb',
+        data: {
+          nombre: document.getElementById('nombre').value.trim(),
+          telefono: document.getElementById('telefono').value.trim(),
+          cantidad: Number(document.getElementById('cantidad').value),
+          codigoCliente: document.getElementById('codigoCliente').value.trim().toUpperCase(),
+          fecha: document.getElementById('fecha').value,
+          horaInicio: document.getElementById('horaInicio').value,
+          observaciones: document.getElementById('observaciones').value.trim(),
+          sitioWeb: document.getElementById('sitioWeb').value
+        }
+      };
+
+      if (controladorPeticion) {
+        controladorPeticion.abort();
+      }
+      const ctrl = new AbortController();
+      controladorPeticion = ctrl;
+
+      btn.disabled = true;
+      btn.textContent = 'Reservando...';
+
+      try {
+        const res = await api(payload, { signal: ctrl.signal });
+        if (!res || !res.ok) {
+          throw new Error(res?.mensaje || 'No se pudo registrar la reserva.');
+        }
+
+        mostrarMensaje(`¡Reserva confirmada! Código: ${res.reservaId}`, 'exito');
+        comp.innerHTML = `
+          <strong>Comprobante:</strong> ${res.reservaId}<br>
+          <strong>Nombre:</strong> ${res.nombre}<br>
+          <strong>Fecha y horario:</strong> ${res.fecha} · ${res.horaInicio} - ${res.horaFin}<br>
+          <strong>Personas:</strong> ${res.cantidad}
+        `;
+        comp.style.display = 'block';
+
+        document.getElementById('nombre').value = '';
+        document.getElementById('codigoCliente').value = '';
+        document.getElementById('observaciones').value = '';
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        mostrarMensaje(err.message, 'error');
+      } finally {
+        if (controladorPeticion === ctrl) {
+          controladorPeticion = null;
+        }
+        btn.textContent = 'Confirmar Reserva';
+        btn.disabled = !configWeb.activa;
+      }
+    }
+
+    async function api(body, opciones = {}) {
+      const timeout = opciones.timeout || 15000;
+      const controller = new AbortController();
+
+      if (opciones.signal) {
+        if (opciones.signal.aborted) {
+          controller.abort();
+        } else {
+          opciones.signal.addEventListener('abort', () => controller.abort());
+        }
+      }
+
+      const timeoutId = setTimeout(() => controller.abort(), timeout);
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify(body),
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error(`Error HTTP ${response.status}`);
+        }
+
+        return await response.json();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    function mostrarMensaje(texto, tipo) {
+      const msgDiv = document.getElementById('mensajeEstado');
+      msgDiv.textContent = texto;
+      msgDiv.className = `mensaje ${tipo}`;
+      msgDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
