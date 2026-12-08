@@ -176,6 +176,16 @@ function actualizarKPIs(k) {
     if (elIncidentes) elIncidentes.innerHTML = k.incidentes || 0;
     if (elInventario) elInventario.innerHTML = pesos(k.valorInventario);
 
+    const elArriendosMonto = document.getElementById("arriendosMontoHistorico");
+    if (elArriendosMonto) {
+        elArriendosMonto.innerHTML = pesos(k.arriendosMontoHistorico);
+    }
+    
+    const elArriendosUnidades = document.getElementById("arriendosUnidadesHistorico");
+    if (elArriendosUnidades) {
+        elArriendosUnidades.innerHTML =
+            Number(k.arriendosUnidadesHistorico || 0).toLocaleString("es-CL");
+    }
     const selector = document.getElementById("filtroGlobalPeriodo");
 
     if (selector) {
