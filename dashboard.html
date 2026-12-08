@@ -48,7 +48,7 @@
         .historicos {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
             width: 100%;
             margin-top: 5px;
@@ -196,6 +196,18 @@
                         <h3>Visitas mes anterior</h3>
                         <div class="historico-valor" id="visitasMesAnterior">-</div>
                         <small>Visitas del mes calendario anterior</small>
+                    </div>
+                </div>
+                
+                <div class="historico-card">
+                    <div class="historico-icono">👟</div>
+                    <div class="historico-info">
+                        <h3>Arriendo de zapatillas</h3>
+                        <div class="historico-valor" id="arriendosMontoHistorico">$0</div>
+                        <small>
+                            <span id="arriendosUnidadesHistorico">0</span>
+                            unidades arrendadas históricamente
+                        </small>
                     </div>
                 </div>
             </div>
