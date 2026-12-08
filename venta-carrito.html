@@ -201,51 +201,81 @@ function pintarProductos() {
      ******************************************************/
     document.getElementById("producto").addEventListener("change", mostrarStock);
 
-    function mostrarStock(){
+    function mostrarStock() {
         const codigo = document.getElementById("producto").value;
-        const producto = productos.find(function(p){ return p.codigo === codigo; });
+        const producto = productos.find(function(p) {
+            return p.codigo === codigo;
+        });
+    
         const info = document.getElementById("stockInfo");
-
-        if(!producto){
+        const contenedorOperacion = document.getElementById("operacionContainer");
+        const selectorOperacion = document.getElementById("operacion");
+    
+        if (!producto) {
             info.textContent = "";
+            contenedorOperacion.style.display = "none";
             return;
         }
+    
         info.textContent = "Stock disponible: " + producto.stockActual;
+    
+        const esArriendo = String(producto.categoria || '')
+            .trim().toLowerCase() === 'arriendo';
+    
+        contenedorOperacion.style.display = esArriendo ? "block" : "none";
+        selectorOperacion.value = "VENTA";
     }
 
     /******************************************************
      * AGREGAR AL CARRITO
      ******************************************************/
-    function agregarAlCarrito(){
+    function agregarAlCarrito() {
         ocultarMensajes();
+    
         const codigo = document.getElementById("producto").value;
         const cantidad = Number(document.getElementById("cantidad").value);
-
-        if(!codigo){
+    
+        if (!codigo) {
             mostrarError("Selecciona un producto.");
             return;
         }
-
-        if(!cantidad || cantidad <= 0 || !Number.isInteger(cantidad)){
+    
+        if (!cantidad || cantidad <= 0 || !Number.isInteger(cantidad)) {
             mostrarError("La cantidad debe ser un número entero mayor a 0.");
             return;
         }
-
-        const producto = productos.find(function(p){ return p.codigo === codigo; });
-        if(!producto){
+    
+        const producto = productos.find(function(p) {
+            return p.codigo === codigo;
+        });
+    
+        if (!producto) {
             mostrarError("Producto no encontrado.");
             return;
         }
-
-        const existente = carrito.find(function(item){ return item.codigo === codigo; });
+    
+        const esArriendo = String(producto.categoria || '')
+            .trim().toLowerCase() === 'arriendo';
+    
+        const operacion = esArriendo
+            ? document.getElementById("operacion").value
+            : "VENTA";
+    
+        const existente = carrito.find(function(item) {
+            return item.codigo === codigo && item.operacion === operacion;
+        });
+    
         const cantidadActual = existente ? existente.cantidad : 0;
-
-        if(cantidadActual + cantidad > Number(producto.stockActual)){
-            mostrarError("No hay stock suficiente de " + producto.nombre + ". Disponible: " + producto.stockActual);
+    
+        if (cantidadActual + cantidad > Number(producto.stockActual)) {
+            mostrarError(
+                "No hay stock suficiente de " + producto.nombre +
+                ". Disponible: " + producto.stockActual
+            );
             return;
         }
-
-        if(existente){
+    
+        if (existente) {
             existente.cantidad += cantidad;
         } else {
             carrito.push({
@@ -253,14 +283,18 @@ function pintarProductos() {
                 nombre: producto.nombre,
                 cantidad: cantidad,
                 precioVenta: Number(producto.precioVenta) || 0,
-                categoriaFinanzas: producto.categoriaFinanzas || ''
+                categoria: producto.categoria || '',
+                categoriaFinanzas: producto.categoriaFinanzas || '',
+                operacion: operacion
             });
         }
-
+    
         renderCarrito();
+    
         document.getElementById("cantidad").value = 1;
         document.getElementById("producto").value = "";
         document.getElementById("stockInfo").textContent = "";
+        document.getElementById("operacionContainer").style.display = "none";
     }
 
     /******************************************************
@@ -288,7 +322,7 @@ function pintarProductos() {
             div.innerHTML = `
                 <div class="item-info">
                     <div class="item-nombre">${escapeHtml(item.nombre)}</div>
-                    <div class="item-detalle">${item.cantidad} × $${formatearNumero(item.precioVenta)}</div>
+                    <div class="item-detalle">${item.operacion === 'ARRIENDO' ? 'Arriendo' : 'Venta'} — ${item.cantidad} × $${formatearNumero(item.precioVenta)}</div>
                 </div>
                 <div class="item-total">$${formatearNumero(subtotal)}</div>
                 <button class="btnEliminar" onclick="eliminarDelCarrito(${index})">✕</button>
@@ -332,8 +366,12 @@ function pintarProductos() {
         boton.textContent = "Registrando venta...";
 
         try {
-            const items = carrito.map(function(item){
-                return { codigo: item.codigo, cantidad: item.cantidad };
+            const items = carrito.map(function(item) {
+                return {
+                    codigo: item.codigo,
+                    cantidad: item.cantidad,
+                    operacion: item.operacion
+                };
             });
 
             const res = await llamarApi("registrarVentaCarrito", {
