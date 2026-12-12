@@ -1,0 +1,569 @@
+
+<script>
+(() => {
+  'use strict';
+
+  const estado = {
+    catalogos: { tickets: [], productos: [] },
+    pestaña: 'tickets',
+    carrito: [],
+    ticketPendiente: null,
+    procesando: false,
+    solicitudId: null,
+    bloqueoPorError: false
+  };
+
+  const $ = id => document.getElementById(id);
+
+  const alias = {
+    codigo: ['Codigo', 'Código', 'codigo', 'CodigoServicio', 'codigoServicio',
+      'CodigoProducto', 'codigoProducto', 'SKU', 'Sku', 'Id', 'ID'],
+    nombre: ['Nombre', 'nombre', 'NombreServicio', 'nombreServicio',
+      'Descripcion', 'Descripción', 'descripcion', 'Servicio', 'Producto'],
+    precio: ['Precio', 'precio', 'PrecioVenta', 'precioVenta',
+      'Valor', 'valor', 'Monto', 'monto'],
+    precioArriendo: ['PrecioArriendo', 'precioArriendo', 'TarifaArriendo',
+      'tarifaArriendo', 'ValorArriendo', 'valorArriendo'],
+    stock: ['StockActual', 'stockActual', 'Stock', 'stock', 'Existencia', 'existencia'],
+    categoria: ['CategoriaFinanzas', 'categoriaFinanzas', 'Categoria',
+      'Categoría', 'categoria', 'categoría'],
+    usos: ['UsosIncluidos', 'usosIncluidos', 'Usos', 'usos'],
+    vigencia: ['VigenciaDias', 'vigenciaDias']
+  };
+
+  function leer(obj, nombres) {
+    if (!obj || typeof obj !== 'object') return undefined;
+    const claves = Object.keys(obj);
+    for (const nombre of nombres) {
+      const encontrada = claves.find(k => k.toLowerCase() === nombre.toLowerCase());
+      if (encontrada !== undefined && obj[encontrada] !== '' && obj[encontrada] != null) {
+        return obj[encontrada];
+      }
+    }
+    return undefined;
+  }
+
+  function numero(valor) {
+    if (typeof valor === 'number') return Number.isFinite(valor) ? valor : 0;
+    if (valor == null || valor === '') return 0;
+    const limpio = String(valor).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+    const resultado = Number(limpio);
+    return Number.isFinite(resultado) ? resultado : 0;
+  }
+
+  function dinero(valor) {
+    return new Intl.NumberFormat('es-CL', {
+      style: 'currency',
+      currency: 'CLP',
+      maximumFractionDigits: 0
+    }).format(numero(valor));
+  }
+
+  function textoSeguro(valor) {
+    return String(valor == null ? '' : valor).replace(/[&<>"']/g, caracter => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;',
+      '"': '&quot;', "'": '&#39;'
+    })[caracter]);
+  }
+
+  function mostrarMensaje(mensaje, error = false) {
+    const elemento = $('mensaje');
+    elemento.textContent = mensaje;
+    elemento.classList.toggle('error', error);
+    elemento.classList.add('show');
+    window.clearTimeout(mostrarMensaje.temporizador);
+    mostrarMensaje.temporizador = window.setTimeout(
+      () => elemento.classList.remove('show'), 4000
+    );
+  }
+
+  function extraerLista(objeto, posiblesClaves) {
+    if (Array.isArray(objeto)) return objeto;
+    if (!objeto || typeof objeto !== 'object') return [];
+
+    for (const clave of posiblesClaves) {
+      const encontrada = Object.keys(objeto).find(
+        k => k.toLowerCase() === clave.toLowerCase()
+      );
+      if (encontrada && Array.isArray(objeto[encontrada])) {
+        return objeto[encontrada];
+      }
+    }
+    return [];
+  }
+
+  function normalizarRespuesta(respuesta) {
+    let datos = respuesta;
+
+    if (datos && datos.ok === false) {
+      throw new Error(datos.error || 'No se pudieron cargar los catálogos.');
+    }
+    if (datos && datos.data !== undefined) datos = datos.data;
+    if (datos && datos.data !== undefined && !Array.isArray(datos.data)) {
+      datos = datos.data;
+    }
+
+    const servicios = extraerLista(datos, [
+      'servicios', 'tickets', 'pases', 'catalogoServicios', 'catalogoTickets'
+    ]);
+
+    const productos = extraerLista(datos, [
+      'productos', 'inventario', 'articulos', 'artículos', 'catalogoProductos'
+    ]);
+
+    return { servicios, productos };
+  }
+
+  function normalizarItem(origen, tipo) {
+    const codigo = leer(origen, alias.codigo);
+    const nombre = leer(origen, alias.nombre);
+    const precio = leer(origen, alias.precio);
+    const precioArriendo = leer(origen, alias.precioArriendo);
+    const stock = leer(origen, alias.stock);
+    const categoria = leer(origen, alias.categoria);
+
+    return {
+      codigo: String(codigo == null ? '' : codigo).trim(),
+      nombre: String(nombre == null ? codigo || 'Sin nombre' : nombre).trim(),
+      precio: numero(precio),
+      precioArriendo: precioArriendo == null ? null : numero(precioArriendo),
+      stock: stock == null ? null : numero(stock),
+      categoria: categoria == null ? '' : String(categoria),
+      usos: leer(origen, alias.usos),
+      vigencia: leer(origen, alias.vigencia),
+      tipo
+    };
+  }
+
+  function cargarCatalogos() {
+    $('catalogo').innerHTML = '<div class="loading-state">Cargando catálogo...</div>';
+    $('btnRecargar').disabled = true;
+
+    google.script.run
+      .withSuccessHandler(respuesta => {
+        try {
+          const listas = normalizarRespuesta(respuesta);
+
+          estado.catalogos.tickets = listas.servicios
+            .map(item => normalizarItem(item, 'TICKET'))
+            .filter(item => item.codigo && item.nombre);
+
+          estado.catalogos.productos = listas.productos
+            .map(item => normalizarItem(item, 'PRODUCTO'))
+            .filter(item => item.codigo && item.nombre);
+
+          renderCatalogo();
+          $('btnRecargar').disabled = false;
+
+          if (!estado.catalogos.tickets.length && !estado.catalogos.productos.length) {
+            mostrarMensaje('La conexión respondió, pero no se encontraron listas de productos o servicios. Revisa el formato de la respuesta del catálogo.', true);
+          }
+        } catch (error) {
+          $('catalogo').innerHTML =
+            '<div class="empty-state">No se pudo interpretar la respuesta del catálogo.</div>';
+          $('btnRecargar').disabled = false;
+          mostrarMensaje(error.message, true);
+        }
+      })
+      .withFailureHandler(error => {
+        $('catalogo').innerHTML =
+          '<div class="empty-state">No se pudo conectar con los catálogos.</div>';
+        $('btnRecargar').disabled = false;
+        mostrarMensaje(error.message || 'Error cargando catálogos.', true);
+      })
+      .obtenerCatalogosComprasV2();
+  }
+
+  function itemsDePestana() {
+    if (estado.pestaña === 'tickets') return estado.catalogos.tickets;
+    return estado.catalogos.productos.filter(item => {
+      const texto = (item.categoria + ' ' + item.nombre).toLowerCase();
+      const esArriendo = /arriendo|alquiler|renta/.test(texto);
+      return estado.pestaña === 'arriendos' ? esArriendo : !esArriendo;
+    });
+  }
+
+  function renderCatalogo() {
+    const contenedor = $('catalogo');
+    const busqueda = $('buscarCatalogo').value.trim().toLowerCase();
+    const items = itemsDePestana().filter(item =>
+      (item.nombre + ' ' + item.codigo + ' ' + item.categoria)
+        .toLowerCase().includes(busqueda)
+    );
+
+    $('contadorCatalogo').textContent = items.length + ' artículos';
+
+    if (!items.length) {
+      contenedor.innerHTML =
+        '<div class="empty-state">No hay artículos para mostrar en esta sección.</div>';
+      return;
+    }
+
+    contenedor.innerHTML = items.map((item, indice) => {
+      const precio = estado.pestaña === 'arriendos'
+        ? item.precioArriendo
+        : item.precio;
+
+      const precioTexto = precio == null
+        ? (estado.pestaña === 'arriendos' ? 'Ingresar tarifa' : dinero(item.precio))
+        : dinero(precio);
+
+      const stockTexto = item.stock == null
+        ? ''
+        : 'Stock informado: ' + item.stock;
+
+      return `
+        <article class="product-card">
+          <div>
+            <h3>${textoSeguro(item.nombre)}</h3>
+            <div class="product-meta">
+              Código: ${textoSeguro(item.codigo)}
+              ${item.categoria ? ' · ' + textoSeguro(item.categoria) : ''}
+            </div>
+          </div>
+          <div class="product-card-bottom">
+            <span class="product-price">${precioTexto}</span>
+            <button class="button button-primary" type="button"
+              data-add="${indice}">Agregar</button>
+          </div>
+          ${stockTexto ? `<div class="stock-label">${textoSeguro(stockTexto)}</div>` : ''}
+        </article>`;
+    }).join('');
+
+    contenedor.querySelectorAll('[data-add]').forEach(boton => {
+      boton.addEventListener('click', () => {
+        const item = items[Number(boton.dataset.add)];
+        if (estado.pestaña === 'tickets') {
+          abrirModalBeneficiario(item);
+        } else {
+          agregarProducto(item, estado.pestaña === 'arriendos' ? 'ARRIENDO' : 'VENTA');
+        }
+      });
+    });
+  }
+
+  function abrirModalBeneficiario(item) {
+    estado.ticketPendiente = item;
+    $('beneficiarioId').value = '';
+    $('modalBeneficiario').classList.remove('hidden');
+    $('beneficiarioId').focus();
+  }
+
+  function cerrarModalBeneficiario() {
+    $('modalBeneficiario').classList.add('hidden');
+    estado.ticketPendiente = null;
+  }
+
+  function confirmarTicket() {
+    const item = estado.ticketPendiente;
+    const beneficiarioId = $('beneficiarioId').value.trim();
+
+    if (!item) return;
+    if (!beneficiarioId) {
+      mostrarMensaje('Debes ingresar el ID del beneficiario registrado.', true);
+      return;
+    }
+    if (!(item.precio >= 0)) {
+      mostrarMensaje('El ticket no tiene un precio válido en el catálogo.', true);
+      return;
+    }
+
+    estado.carrito.push({
+      tipoItem: 'TICKET',
+      codigo: item.codigo,
+      descripcion: item.nombre,
+      cantidad: 1,
+      precioUnitario: item.precio,
+      beneficiarioId,
+      operacion: 'VENTA'
+    });
+
+    cerrarModalBeneficiario();
+    renderCarrito();
+    mostrarMensaje('Ticket agregado al carrito.');
+  }
+
+  function agregarProducto(item, operacion) {
+    let precio;
+
+    if (operacion === 'ARRIENDO') {
+      if (item.precioArriendo != null && item.precioArriendo >= 0) {
+        precio = item.precioArriendo;
+      } else {
+        const ingresado = window.prompt(
+          'Ingresa el precio del arriendo para "' + item.nombre + '" (CLP):'
+        );
+        if (ingresado === null) return;
+        precio = numero(ingresado);
+        if (!ingresado.trim() || precio < 0) {
+          mostrarMensaje('Debes ingresar una tarifa de arriendo válida.', true);
+          return;
+        }
+      }
+    } else {
+      precio = item.precio;
+      if (!(precio >= 0)) {
+        mostrarMensaje('El producto no tiene un precio de venta válido.', true);
+        return;
+      }
+    }
+
+    const existente = estado.carrito.find(linea =>
+      linea.tipoItem === 'PRODUCTO' &&
+      linea.codigo === item.codigo &&
+      linea.operacion === operacion &&
+      linea.precioUnitario === precio
+    );
+
+    if (existente) {
+      existente.cantidad += 1;
+    } else {
+      estado.carrito.push({
+        tipoItem: 'PRODUCTO',
+        codigo: item.codigo,
+        descripcion: item.nombre,
+        cantidad: 1,
+        precioUnitario: precio,
+        beneficiarioId: '',
+        operacion
+      });
+    }
+
+    renderCarrito();
+    mostrarMensaje(operacion === 'ARRIENDO'
+      ? 'Arriendo agregado al carrito.'
+      : 'Producto agregado al carrito.');
+  }
+
+  function renderCarrito() {
+    const lista = $('listaCarrito');
+    const vacio = $('carritoVacio');
+    const cantidad = estado.carrito.reduce((suma, item) => suma + item.cantidad, 0);
+    const total = estado.carrito.reduce(
+      (suma, item) => suma + item.cantidad * item.precioUnitario, 0
+    );
+
+    $('cantidadCarrito').textContent = cantidad;
+    $('totalCompra').textContent = dinero(total);
+    $('btnProcesar').disabled = !estado.carrito.length ||
+      estado.procesando || estado.bloqueoPorError;
+    $('btnVaciar').disabled = !estado.carrito.length || estado.procesando;
+
+    vacio.classList.toggle('hidden', estado.carrito.length > 0);
+
+    lista.innerHTML = estado.carrito.map((item, indice) => {
+      const subtotal = item.cantidad * item.precioUnitario;
+      const tipo = item.tipoItem === 'TICKET'
+        ? 'Ticket · Beneficiario: ' + textoSeguro(item.beneficiarioId)
+        : (item.operacion === 'ARRIENDO' ? 'Arriendo de equipo' : 'Venta de producto');
+
+      return `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-name">${textoSeguro(item.descripcion)}</div>
+              <div class="cart-item-sub">${tipo}</div>
+              <div class="cart-item-sub">${dinero(item.precioUnitario)} c/u</div>
+            </div>
+            <div class="cart-item-price">${dinero(subtotal)}</div>
+          </div>
+          <div class="cart-item-controls">
+            <div class="quantity-control">
+              <button type="button" data-minus="${indice}" aria-label="Restar">−</button>
+              <span>${item.cantidad}</span>
+              <button type="button" data-plus="${indice}" aria-label="Sumar">+</button>
+            </div>
+            <button class="remove-item" type="button" data-remove="${indice}">Eliminar</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    lista.querySelectorAll('[data-minus]').forEach(boton => {
+      boton.addEventListener('click', () => cambiarCantidad(Number(boton.dataset.minus), -1));
+    });
+    lista.querySelectorAll('[data-plus]').forEach(boton => {
+      boton.addEventListener('click', () => cambiarCantidad(Number(boton.dataset.plus), 1));
+    });
+    lista.querySelectorAll('[data-remove]').forEach(boton => {
+      boton.addEventListener('click', () => eliminarItem(Number(boton.dataset.remove)));
+    });
+  }
+
+  function cambiarCantidad(indice, cambio) {
+    const item = estado.carrito[indice];
+    if (!item || item.tipoItem === 'TICKET') return;
+
+    item.cantidad += cambio;
+    if (item.cantidad <= 0) estado.carrito.splice(indice, 1);
+    renderCarrito();
+  }
+
+  function eliminarItem(indice) {
+    if (estado.procesando) return;
+    estado.carrito.splice(indice, 1);
+    renderCarrito();
+  }
+
+  function vaciarCarrito() {
+    if (estado.procesando) return;
+    if (!window.confirm('¿Seguro que deseas vaciar el carrito?')) return;
+    estado.carrito = [];
+    renderCarrito();
+  }
+
+  function validarFormulario() {
+    if (!$('nombreCliente').value.trim()) {
+      mostrarMensaje('Ingresa el nombre del comprador.', true);
+      $('nombreCliente').focus();
+      return false;
+    }
+    if (!$('medioPago').value) {
+      mostrarMensaje('Selecciona el medio de pago.', true);
+      $('medioPago').focus();
+      return false;
+    }
+    if (!$('responsable').value.trim()) {
+      mostrarMensaje('Ingresa el responsable de la operación.', true);
+      $('responsable').focus();
+      return false;
+    }
+    if (!estado.carrito.length) {
+      mostrarMensaje('El carrito está vacío.', true);
+      return false;
+    }
+    return true;
+  }
+
+  function crearSolicitudId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'IW-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12);
+  }
+
+  function procesarCompra() {
+    if (estado.procesando || estado.bloqueoPorError) return;
+    if (!validarFormulario()) return;
+
+    const total = estado.carrito.reduce(
+      (suma, item) => suma + item.cantidad * item.precioUnitario, 0
+    );
+
+    const resumen = estado.carrito.map(item =>
+      item.cantidad + ' × ' + item.descripcion
+    ).join('\n');
+
+    if (!window.confirm(
+      '¿Confirmas esta compra?\n\n' + resumen +
+      '\n\nTOTAL: ' + dinero(total)
+    )) return;
+
+    estado.solicitudId = crearSolicitudId();
+
+    const payload = {
+      solicitudId: estado.solicitudId,
+      clienteId: $('clienteId').value.trim(),
+      nombreCliente: $('nombreCliente').value.trim(),
+      medioPago: $('medioPago').value,
+      responsable: $('responsable').value.trim(),
+      observaciones: $('observaciones').value.trim(),
+      items: estado.carrito.map(item => ({
+        tipoItem: item.tipoItem,
+        codigo: item.codigo,
+        descripcion: item.descripcion,
+        cantidad: item.cantidad,
+        precioUnitario: item.precioUnitario,
+        beneficiarioId: item.beneficiarioId,
+        operacion: item.operacion
+      }))
+    };
+
+    estado.procesando = true;
+    $('btnProcesar').disabled = true;
+    $('btnVaciar').disabled = true;
+    $('btnProcesar').textContent = 'Procesando compra...';
+
+    google.script.run
+      .withSuccessHandler(respuesta => {
+        estado.procesando = false;
+        $('btnProcesar').textContent = 'Confirmar compra';
+
+        if (!respuesta || respuesta.ok === false) {
+          estado.bloqueoPorError = true;
+          renderCarrito();
+          mostrarMensaje(
+            (respuesta && respuesta.error) ||
+            'La operación no pudo confirmarse. Revisa el registro antes de intentar otra compra.',
+            true
+          );
+          $('btnProcesar').textContent = 'Requiere revisión';
+          return;
+        }
+
+        const datos = respuesta.data || respuesta;
+        const compraId = datos.compraId || datos.CompraId || '';
+
+        mostrarMensaje(
+          'Compra registrada correctamente' +
+          (compraId ? ' · ' + compraId : '')
+        );
+
+        estado.carrito = [];
+        estado.solicitudId = null;
+        estado.bloqueoPorError = false;
+
+        $('nombreCliente').value = '';
+        $('clienteId').value = '';
+        $('medioPago').value = '';
+        $('observaciones').value = '';
+        renderCarrito();
+      })
+      .withFailureHandler(error => {
+        estado.procesando = false;
+        estado.bloqueoPorError = true;
+        $('btnProcesar').textContent = 'Requiere revisión';
+        renderCarrito();
+        $('btnProcesar').disabled = true;
+        mostrarMensaje(
+          'No se pudo confirmar la respuesta del servidor. No repitas la compra: revisa su estado con el responsable del sistema. ' +
+          (error && error.message ? error.message : ''),
+          true
+        );
+      })
+      .procesarCompraV2(payload);
+  }
+
+  function cambiarPestana(pestana) {
+    estado.pestaña = pestana;
+    document.querySelectorAll('.tab').forEach(boton => {
+      boton.classList.toggle('active', boton.dataset.tab === pestana);
+    });
+    $('buscarCatalogo').value = '';
+    renderCatalogo();
+  }
+
+  function iniciar() {
+    $('btnRecargar').addEventListener('click', cargarCatalogos);
+    $('buscarCatalogo').addEventListener('input', renderCatalogo);
+    $('btnProcesar').addEventListener('click', procesarCompra);
+    $('btnVaciar').addEventListener('click', vaciarCarrito);
+
+    $('cerrarModal').addEventListener('click', cerrarModalBeneficiario);
+    $('cancelarBeneficiario').addEventListener('click', cerrarModalBeneficiario);
+    $('confirmarBeneficiario').addEventListener('click', confirmarTicket);
+
+    $('beneficiarioId').addEventListener('keydown', evento => {
+      if (evento.key === 'Enter') confirmarTicket();
+    });
+
+    document.querySelectorAll('.tab').forEach(boton => {
+      boton.addEventListener('click', () => cambiarPestana(boton.dataset.tab));
+    });
+
+    renderCarrito();
+    cargarCatalogos();
+  }
+
+  document.addEventListener('DOMContentLoaded', iniciar);
+})();
+</script>
