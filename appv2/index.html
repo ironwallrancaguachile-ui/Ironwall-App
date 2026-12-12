@@ -1,161 +1,124 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ironwall | Compras V2</title>
   <?!= include('estilos'); ?>
 </head>
+
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">IW</div>
-        <div>
-          <div class="brand-name">IRONWALL</div>
-          <div class="brand-subtitle">SISTEMA DE COMPRAS</div>
-        </div>
-      </div>
-      <div class="top-status">
-        <span class="status-dot"></span>
-        Compras V2
-      </div>
-    </header>
-
-    <main class="main-layout">
-      <section class="workspace">
-        <div class="page-heading">
-          <div>
-            <p class="eyebrow">PUNTO DE VENTA</p>
-            <h1>Nueva compra</h1>
-            <p class="muted">Agrega tickets, productos y arriendos a una misma compra.</p>
-          </div>
-          <button class="button button-light" id="btnRecargar" type="button">
-            ↻ Actualizar catálogo
-          </button>
-        </div>
-
-        <section class="buyer-panel panel">
-          <div class="section-heading">
-            <div>
-              <h2>Datos de la compra</h2>
-              <p class="muted">Un comprador y un medio de pago para toda la operación.</p>
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <label class="field">
-              <span>Nombre del comprador *</span>
-              <input id="nombreCliente" type="text" placeholder="Nombre del comprador" autocomplete="off">
-            </label>
-            <label class="field">
-              <span>ID del comprador (opcional)</span>
-              <input id="clienteId" type="text" placeholder="ID de cliente">
-            </label>
-            <label class="field">
-              <span>Medio de pago *</span>
-              <select id="medioPago">
-                <option value="">Seleccionar medio de pago</option>
-                <option value="Efectivo">Efectivo</option>
-                <option value="Transferencia">Transferencia</option>
-                <option value="Mercado Pago">Mercado Pago</option>
-                <option value="Tarjeta">Tarjeta</option>
-                <option value="Otro">Otro</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Responsable *</span>
-              <input id="responsable" type="text" placeholder="Nombre del trabajador">
-            </label>
-            <label class="field field-wide">
-              <span>Observaciones</span>
-              <input id="observaciones" type="text" placeholder="Observaciones opcionales">
-            </label>
-          </div>
-        </section>
-
-        <section class="catalog-panel panel">
-          <div class="section-heading">
-            <div>
-              <h2>Catálogo</h2>
-              <p class="muted">Selecciona qué deseas agregar a la compra.</p>
-            </div>
-          </div>
-
-          <nav class="tabs" aria-label="Categorías de compra">
-            <button class="tab active" data-tab="tickets" type="button">Tickets</button>
-            <button class="tab" data-tab="productos" type="button">Tienda</button>
-            <button class="tab" data-tab="arriendos" type="button">Arriendo de equipos</button>
-          </nav>
-
-          <div class="catalog-toolbar">
-            <input id="buscarCatalogo" type="search" placeholder="Buscar en el catálogo..." autocomplete="off">
-            <span id="contadorCatalogo" class="muted small"></span>
-          </div>
-
-          <div id="catalogo" class="catalog-grid">
-            <div class="loading-state">Cargando catálogo...</div>
-          </div>
-        </section>
-      </section>
-
-      <aside class="cart-panel panel">
-        <div class="cart-heading">
-          <div>
-            <p class="eyebrow">RESUMEN</p>
-            <h2>Carrito</h2>
-          </div>
-          <span id="cantidadCarrito" class="cart-count">0</span>
-        </div>
-
-        <div id="carritoVacio" class="empty-cart">
-          <div class="empty-icon">＋</div>
-          <strong>Tu carrito está vacío</strong>
-          <span>Agrega tickets, productos o arriendos.</span>
-        </div>
-
-        <div id="listaCarrito" class="cart-items"></div>
-
-        <div class="cart-bottom">
-          <div class="total-row">
-            <span>Total de la compra</span>
-            <strong id="totalCompra">$0</strong>
-          </div>
-          <button id="btnProcesar" class="button button-primary button-block" type="button" disabled>
-            Confirmar compra
-          </button>
-          <button id="btnVaciar" class="button button-ghost button-block" type="button" disabled>
-            Vaciar carrito
-          </button>
-          <p class="security-note">La compra se registra como una sola operación. Los tickets no realizan el check-in automáticamente.</p>
-        </div>
-      </aside>
-    </main>
-
-    <div id="mensaje" class="toast" role="status" aria-live="polite"></div>
-
-    <div id="modalBeneficiario" class="modal-backdrop hidden">
-      <div class="modal">
-        <div class="modal-heading">
-          <div>
-            <p class="eyebrow">ASIGNACIÓN DE TICKET</p>
-            <h2>Beneficiario registrado</h2>
-          </div>
-          <button id="cerrarModal" class="icon-button" type="button" aria-label="Cerrar">×</button>
-        </div>
-        <p class="muted">Ingresa el ID del cliente registrado que utilizará este ticket. El sistema de Clientes validará el beneficiario al procesar la compra.</p>
-        <label class="field">
-          <span>ID del beneficiario *</span>
-          <input id="beneficiarioId" type="text" placeholder="ID del cliente registrado">
-        </label>
-        <div class="modal-actions">
-          <button id="cancelarBeneficiario" class="button button-ghost" type="button">Cancelar</button>
-          <button id="confirmarBeneficiario" class="button button-primary" type="button">Agregar ticket</button>
-        </div>
+  <header class="header">
+    <div class="marca">
+      <img src="https://TU_URL_DEL_LOGO" alt="Ironwall" onerror="this.style.display='none'">
+      <div class="tituloMarca">
+        <h1 class="logoTexto">IRONWALL</h1>
+        <h2>Rancagua</h2>
+        <div class="sub">Sistema de Compras V2</div>
+        <div class="sub2">Tickets • Tienda • Arriendo de equipos</div>
       </div>
     </div>
-  </div>
+    <div class="infoSistema">
+      <div id="fechaActual"></div>
+      <div id="horaActual"></div>
+      <div>Compras centralizadas</div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel datosCompra">
+      <h2>Datos de la compra</h2>
+      <div class="formGrid">
+        <label>
+          Nombre del comprador
+          <input id="nombreCliente" type="text" placeholder="Nombre del comprador">
+        </label>
+        <label>
+          ID del comprador (opcional)
+          <input id="clienteId" type="text" placeholder="ID cliente">
+        </label>
+        <label>
+          Medio de pago
+          <select id="medioPago">
+            <option value="">Seleccionar medio de pago</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Mercado Pago">Mercado Pago</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+        <label>
+          Responsable
+          <input id="responsable" type="text" placeholder="Nombre del trabajador">
+        </label>
+      </div>
+      <label>
+        Observaciones
+        <input id="observaciones" type="text" placeholder="Observaciones opcionales">
+      </label>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab activo" data-tab="tickets" onclick="cambiarTab('tickets')">🎟️ Tickets</button>
+      <button class="tab" data-tab="tienda" onclick="cambiarTab('tienda')">📦 Tienda</button>
+      <button class="tab" data-tab="arriendos" onclick="cambiarTab('arriendos')">🧗 Arriendos</button>
+    </nav>
+
+    <section id="panelTickets" class="panel catalogoPanel">
+      <div class="panelTitulo">
+        <h2>Tickets y pases</h2>
+        <span id="estadoTickets" class="estado">Cargando...</span>
+      </div>
+      <input id="buscarTicket" class="buscador" type="search" placeholder="Buscar ticket o servicio..." oninput="renderTickets()">
+      <div id="catalogoTickets" class="catalogo">
+        <div class="vacio">Cargando servicios...</div>
+      </div>
+    </section>
+
+    <section id="panelTienda" class="panel catalogoPanel oculto">
+      <div class="panelTitulo">
+        <h2>Productos de tienda</h2>
+        <span id="estadoTienda" class="estado">Cargando...</span>
+      </div>
+      <input id="buscarProducto" class="buscador" type="search" placeholder="Buscar producto..." oninput="renderProductos('VENTA')">
+      <div id="catalogoTienda" class="catalogo">
+        <div class="vacio">Cargando productos...</div>
+      </div>
+    </section>
+
+    <section id="panelArriendos" class="panel catalogoPanel oculto">
+      <div class="panelTitulo">
+        <h2>Arriendo de equipos</h2>
+        <span id="estadoArriendos" class="estado">Cargando...</span>
+      </div>
+      <input id="buscarArriendo" class="buscador" type="search" placeholder="Buscar equipo..." oninput="renderProductos('ARRIENDO')">
+      <div id="catalogoArriendos" class="catalogo">
+        <div class="vacio">Cargando equipos...</div>
+      </div>
+    </section>
+
+    <section class="panel carritoPanel">
+      <div class="panelTitulo">
+        <h2>Carrito de compra</h2>
+        <button class="btnSecundario" onclick="vaciarCarrito()">Vaciar carrito</button>
+      </div>
+      <div id="carrito">
+        <div class="vacio">Todavía no hay artículos agregados.</div>
+      </div>
+      <div class="totalBox">
+        <span>Total de la compra</span>
+        <strong id="totalCompra">$0</strong>
+      </div>
+      <button id="btnProcesar" class="btnPrincipal" onclick="confirmarCompra()">
+        CONFIRMAR COMPRA
+      </button>
+      <div id="mensaje" class="mensaje" role="status"></div>
+    </section>
+  </main>
+
+  <footer>Ironwall Compras V2 | Rancagua</footer>
 
   <?!= include('javascript'); ?>
 </body>
