@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,11 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ironwall | Compras V2</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
-
   <style>
+    @font-face {
+      font-family: 'Archivo Extra Condensed';
+      src: url("fonts/Archivo_ExtraCondensed-Regular.ttf");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Archivo Extra Condensed';
+      src: url("fonts/Archivo_ExtraCondensed-Bold.ttf");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Boris;
+      src: url("fonts/BorisBlackBloxx.ttf");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Archivo;
+      src: url("fonts/Archivo-Regular.ttf");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Archivo;
+      src: url("fonts/Archivo-SemiBold.ttf");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Archivo;
+      src: url("fonts/Archivo-Bold.ttf");
+      font-weight: 700;
+      font-display: swap;
+    }
+
     :root {
       --navy: #101e2c;
       --navy2: #172b3d;
@@ -33,9 +70,12 @@
       background: var(--bg);
       color: var(--text);
       font-family: Archivo, sans-serif;
+      font-weight: 400;
     }
 
-    button, input, select, textarea { font: inherit; }
+    button, input, select, textarea {
+      font: inherit;
+    }
 
     .header {
       background: var(--navy);
@@ -49,9 +89,9 @@
     }
 
     .brand {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: 32px;
-      letter-spacing: 2px;
+      font-family: Boris, sans-serif;
+      font-size: 29px;
+      letter-spacing: 1px;
     }
 
     .brand span { color: var(--turquoise); }
@@ -79,8 +119,11 @@
 
     h1 {
       margin: 0;
-      font-size: 23px;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 27px;
       color: var(--navy);
+      text-transform: uppercase;
     }
 
     .subtitle {
@@ -115,8 +158,11 @@
 
     .panel-head h2 {
       margin: 0;
-      font-size: 16px;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
       color: var(--navy);
+      text-transform: uppercase;
     }
 
     .panel-body { padding: 18px; }
@@ -135,8 +181,9 @@
       padding: 11px 17px;
       border-radius: 8px;
       cursor: pointer;
+      font-family: 'Archivo Extra Condensed', sans-serif;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 15px;
       transition: .15s;
     }
 
@@ -158,7 +205,10 @@
       background: #fbfcfd;
     }
 
-    .search:focus, input:focus, select:focus, textarea:focus {
+    .search:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: var(--turquoise-dark);
       box-shadow: 0 0 0 3px rgba(39,197,192,.12);
       outline: none;
@@ -187,16 +237,18 @@
     }
 
     .item-category {
-      font-size: 10px;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 14px;
       color: var(--turquoise-dark);
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .7px;
+      letter-spacing: .5px;
     }
 
     .item-name {
+      font-family: Archivo, sans-serif;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       margin: 9px 0 6px;
       color: var(--navy);
     }
@@ -209,7 +261,7 @@
 
     .item-price {
       font-size: 19px;
-      font-weight: 800;
+      font-weight: 700;
       margin-top: auto;
       padding-top: 13px;
       color: var(--navy);
@@ -220,8 +272,9 @@
       border-radius: 8px;
       padding: 11px 15px;
       cursor: pointer;
+      font-family: 'Archivo Extra Condensed', sans-serif;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 15px;
       transition: .15s;
     }
 
@@ -243,6 +296,7 @@
       background: #fff0f0;
       color: var(--red);
       padding: 7px 10px;
+      font-size: 13px;
     }
 
     .btn:disabled {
@@ -255,7 +309,7 @@
     .cart-count {
       background: var(--turquoise);
       color: var(--navy);
-      font-weight: 800;
+      font-weight: 700;
       border-radius: 20px;
       padding: 5px 10px;
       font-size: 11px;
@@ -287,20 +341,23 @@
     }
 
     .cart-item-name {
-      font-weight: 700;
+      font-family: Archivo, sans-serif;
+      font-weight: 600;
       font-size: 13px;
       color: var(--navy);
     }
 
     .cart-item-type {
       color: var(--muted);
-      font-size: 10px;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
       margin-top: 4px;
       text-transform: uppercase;
     }
 
     .cart-item-price {
-      font-weight: 800;
+      font-weight: 700;
       font-size: 13px;
       white-space: nowrap;
     }
@@ -343,19 +400,126 @@
     }
 
     .beneficiary label {
-      font-size: 10px;
-      font-weight: 800;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--navy);
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .beneficiary input {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 9px;
+      padding: 10px;
       font-size: 12px;
+      background: white;
+    }
+
+    .beneficiary-search-wrap {
+      position: relative;
+    }
+
+    .beneficiary-hint {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .beneficiary-results {
+      position: absolute;
+      z-index: 50;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 210px;
+      overflow-y: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 22px rgba(16,30,44,.14);
+    }
+
+    .beneficiary-result {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #edf1f3;
+      background: white;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .beneficiary-result:last-child {
+      border-bottom: 0;
+    }
+
+    .beneficiary-result:hover {
+      background: #f0fbfa;
+    }
+
+    .beneficiary-result-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .beneficiary-result-code {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .beneficiary-message {
+      padding: 11px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .beneficiary-selected {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid #b9e9e6;
+      border-radius: 8px;
+      background: #f0fbfa;
+    }
+
+    .beneficiary-selected-info {
+      min-width: 0;
+    }
+
+    .beneficiary-selected-name {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .beneficiary-selected-code {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .beneficiary-change {
+      flex-shrink: 0;
+      border: 0;
+      background: transparent;
+      color: var(--turquoise-dark);
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px;
     }
 
     .section-ticket {
@@ -368,8 +532,11 @@
 
     .section-ticket h3 {
       margin: 0 0 5px;
-      font-size: 13px;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
       color: var(--navy);
+      text-transform: uppercase;
     }
 
     .section-ticket p {
@@ -391,13 +558,16 @@
 
     .field label {
       display: block;
-      font-size: 10px;
-      font-weight: 800;
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--navy);
       margin-bottom: 6px;
     }
 
-    .field input, .field select, .field textarea {
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -426,14 +596,23 @@
       gap: 10px;
     }
 
-    .total-label { font-size: 12px; color: #c6d2dc; }
-    .total-value { font-size: 25px; font-weight: 800; }
+    .total-label {
+      font-family: 'Archivo Extra Condensed', sans-serif;
+      font-size: 16px;
+      color: #c6d2dc;
+      font-weight: 700;
+    }
+
+    .total-value {
+      font-size: 25px;
+      font-weight: 700;
+    }
 
     .btn-checkout {
       width: 100%;
       margin-top: 13px;
       padding: 14px;
-      font-size: 13px;
+      font-size: 17px;
     }
 
     .status {
@@ -489,7 +668,7 @@
     @media (max-width: 600px) {
       .container { padding: 13px; }
       .header { padding: 14px; }
-      .brand { font-size: 27px; }
+      .brand { font-size: 25px; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -561,7 +740,6 @@
           <div class="cart-empty">Todavía no hay artículos en el carrito.</div>
         </div>
 
-        <!-- SOLO SE MUESTRA CUANDO EXISTE AL MENOS UN TICKET -->
         <section id="bloqueIdentificacion" class="section-ticket hidden">
           <h3>Identificación de la compra</h3>
           <p>
@@ -595,11 +773,10 @@
 
           <div class="small-note">
             El comprador puede pagar tickets para otras personas.
-            Cada ticket debe tener asignado su propio RUT de beneficiario.
+            Cada ticket debe tener asignado su propio beneficiario registrado.
           </div>
         </section>
 
-        <!-- PARA COMPRAS SIN TICKETS -->
         <section id="bloquePagoSimple" class="hidden">
           <div class="field">
             <label for="medioPagoSimple">Medio de pago *</label>
@@ -670,6 +847,10 @@ let tabActual = 'tickets';
 let solicitudActual = null;
 let procesando = false;
 
+// Control de búsquedas independientes por ticket.
+const temporizadoresBeneficiarios = {};
+const tokensBeneficiarios = {};
+
 
 /* =========================================================
    UTILIDADES
@@ -699,6 +880,11 @@ function escaparHTML(valor) {
     '"': '&quot;',
     "'": '&#039;'
   })[caracter]);
+}
+
+// Convierte valores en literales JavaScript seguros para atributos HTML.
+function argumentoJS(valor) {
+  return escaparHTML(JSON.stringify(String(valor ?? '')));
 }
 
 function generarSolicitudId() {
@@ -1016,7 +1202,7 @@ function renderCatalogo() {
         <button
           class="btn btn-primary"
           ${!precioValido || sinStock ? 'disabled' : ''}
-          onclick="agregarAlCarrito('${escaparHTML(codigo)}','${tipo}')"
+          onclick="agregarAlCarrito(${argumentoJS(codigo)},'${tipo}')"
         >
           ${sinStock ? 'Sin stock' : 'AGREGAR'}
         </button>
@@ -1071,6 +1257,8 @@ function agregarAlCarrito(codigo, tipo) {
       cantidad: 1,
       precioUnitario: precio,
       beneficiarioId: '',
+      beneficiarioNombre: '',
+      busquedaBeneficiario: '',
       operacion: 'VENTA'
     });
   } else {
@@ -1139,17 +1327,200 @@ function cambiarCantidad(uid, cambio) {
 }
 
 function eliminarDelCarrito(uid) {
+  if (temporizadoresBeneficiarios[uid]) {
+    clearTimeout(temporizadoresBeneficiarios[uid]);
+    delete temporizadoresBeneficiarios[uid];
+  }
+
+  delete tokensBeneficiarios[uid];
+
   carrito = carrito.filter(item => item.uid !== uid);
   renderCarrito();
 }
 
-function actualizarBeneficiario(uid, valor) {
-  const item = carrito.find(elemento => elemento.uid === uid);
 
-  if (item && item.tipoItem === 'TICKET') {
-    item.beneficiarioId = valor.trim();
+/* =========================================================
+   BÚSQUEDA DE BENEFICIARIOS
+========================================================= */
+
+function buscarBeneficiarios(uid, termino) {
+  const item = carrito.find(elemento =>
+    elemento.uid === uid && elemento.tipoItem === 'TICKET'
+  );
+
+  if (!item) return;
+
+  termino = String(termino || '').trim();
+
+  // Al modificar el texto, se invalida cualquier selección anterior.
+  item.beneficiarioId = '';
+  item.beneficiarioNombre = '';
+  item.busquedaBeneficiario = termino;
+
+  const resultados = document.getElementById(
+    'resultadosBeneficiario_' + uid
+  );
+
+  if (!resultados) return;
+
+  if (temporizadoresBeneficiarios[uid]) {
+    clearTimeout(temporizadoresBeneficiarios[uid]);
   }
+
+  const token = (tokensBeneficiarios[uid] || 0) + 1;
+  tokensBeneficiarios[uid] = token;
+
+  if (termino.length < 2) {
+    resultados.innerHTML = `
+      <div class="beneficiary-message">
+        Escribe al menos 2 caracteres para buscar un cliente.
+      </div>
+    `;
+    resultados.classList.remove('hidden');
+    return;
+  }
+
+  resultados.innerHTML = `
+    <div class="beneficiary-message">
+      Buscando clientes...
+    </div>
+  `;
+  resultados.classList.remove('hidden');
+
+  temporizadoresBeneficiarios[uid] = setTimeout(async () => {
+    try {
+      const respuesta = await llamarApiCompras(
+        'buscarBeneficiariosComprasV2',
+        { termino: termino }
+      );
+
+      const data = desenvolverRespuesta(respuesta);
+      const lista = Array.isArray(data) ? data : [];
+
+      // Ignora respuestas antiguas si el usuario siguió escribiendo.
+      if (tokensBeneficiarios[uid] !== token) return;
+
+      const itemActual = carrito.find(elemento =>
+        elemento.uid === uid && elemento.tipoItem === 'TICKET'
+      );
+
+      if (
+        !itemActual ||
+        itemActual.busquedaBeneficiario !== termino
+      ) {
+        return;
+      }
+
+      const contenedor = document.getElementById(
+        'resultadosBeneficiario_' + uid
+      );
+
+      if (!contenedor) return;
+
+      if (!lista.length) {
+        contenedor.innerHTML = `
+          <div class="beneficiary-message">
+            No se encontraron clientes con ese nombre o código.
+          </div>
+        `;
+        contenedor.classList.remove('hidden');
+        return;
+      }
+
+      contenedor.innerHTML = lista.map(cliente => {
+        const id = String(cliente.idCliente ?? '');
+        const nombre = String(cliente.nombre ?? '');
+        const apellido = String(cliente.apellido ?? '');
+        const nombreCompleto = (nombre + ' ' + apellido).trim();
+
+        return `
+          <button
+            type="button"
+            class="beneficiary-result"
+            onmousedown="event.preventDefault()"
+            onclick="seleccionarBeneficiario(
+              ${argumentoJS(uid)},
+              ${argumentoJS(id)},
+              ${argumentoJS(nombre)},
+              ${argumentoJS(apellido)}
+            )"
+          >
+            <span class="beneficiary-result-name">
+              ${escaparHTML(nombreCompleto || 'Cliente sin nombre')}
+            </span>
+            <span class="beneficiary-result-code">
+              ${escaparHTML(id)}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      contenedor.classList.remove('hidden');
+
+    } catch (error) {
+      console.error('Error buscando beneficiarios:', error);
+
+      if (tokensBeneficiarios[uid] !== token) return;
+
+      const contenedor = document.getElementById(
+        'resultadosBeneficiario_' + uid
+      );
+
+      if (contenedor) {
+        contenedor.innerHTML = `
+          <div class="beneficiary-message">
+            No fue posible buscar clientes. ${escaparHTML(error.message)}
+          </div>
+        `;
+        contenedor.classList.remove('hidden');
+      }
+    }
+  }, 300);
 }
+
+function seleccionarBeneficiario(uid, idCliente, nombre, apellido) {
+  const item = carrito.find(elemento =>
+    elemento.uid === uid && elemento.tipoItem === 'TICKET'
+  );
+
+  if (!item) return;
+
+  if (temporizadoresBeneficiarios[uid]) {
+    clearTimeout(temporizadoresBeneficiarios[uid]);
+    delete temporizadoresBeneficiarios[uid];
+  }
+
+  tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
+
+  item.beneficiarioId = String(idCliente || '').trim();
+  item.beneficiarioNombre =
+    (String(nombre || '') + ' ' + String(apellido || '')).trim();
+  item.busquedaBeneficiario = '';
+
+  renderCarrito();
+  ocultarMensaje();
+}
+
+function limpiarBeneficiario(uid) {
+  const item = carrito.find(elemento =>
+    elemento.uid === uid && elemento.tipoItem === 'TICKET'
+  );
+
+  if (!item) return;
+
+  item.beneficiarioId = '';
+  item.beneficiarioNombre = '';
+  item.busquedaBeneficiario = '';
+
+  tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
+
+  renderCarrito();
+}
+
+
+/* =========================================================
+   RENDERIZAR CARRITO
+========================================================= */
 
 function renderCarrito() {
   const contenedor = document.getElementById('carrito');
@@ -1182,6 +1553,67 @@ function renderCarrito() {
       const subtotal = item.cantidad * item.precioUnitario;
       const esTicket = item.tipoItem === 'TICKET';
 
+      let bloqueBeneficiario = '';
+
+      if (esTicket) {
+        if (item.beneficiarioId) {
+          bloqueBeneficiario = `
+            <div class="beneficiary">
+              <label>BENEFICIARIO ASIGNADO</label>
+
+              <div class="beneficiary-selected">
+                <div class="beneficiary-selected-info">
+                  <div class="beneficiary-selected-name">
+                    ${escaparHTML(item.beneficiarioNombre)}
+                  </div>
+                  <div class="beneficiary-selected-code">
+                    Código: ${escaparHTML(item.beneficiarioId)}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="beneficiary-change"
+                  onclick="limpiarBeneficiario(${argumentoJS(item.uid)})"
+                >
+                  CAMBIAR
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          bloqueBeneficiario = `
+            <div class="beneficiary">
+              <label>BUSCAR BENEFICIARIO *</label>
+
+              <div class="beneficiary-search-wrap">
+                <input
+                  type="search"
+                  autocomplete="off"
+                  value="${escaparHTML(item.busquedaBeneficiario || '')}"
+                  placeholder="Nombre, apellido o código de cliente..."
+                  oninput="buscarBeneficiarios(${argumentoJS(item.uid)},this.value)"
+                >
+
+                <div
+                  id="resultadosBeneficiario_${escaparHTML(item.uid)}"
+                  class="beneficiary-results hidden"
+                >
+                  <div class="beneficiary-message">
+                    Escribe al menos 2 caracteres para buscar.
+                  </div>
+                </div>
+              </div>
+
+              <div class="beneficiary-hint">
+                Busca por nombre, apellido, nombre completo o código de cliente.
+                Debes seleccionar una persona de los resultados.
+              </div>
+            </div>
+          `;
+        }
+      }
+
       return `
         <div class="cart-item">
           <div class="cart-item-top">
@@ -1201,34 +1633,22 @@ function renderCarrito() {
                 ? '<span class="small-note">1 ticket · 1 beneficiario</span>'
                 : `
                   <div class="quantity-control">
-                    <button onclick="cambiarCantidad('${item.uid}',-1)">−</button>
+                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)">−</button>
                     <span>${item.cantidad}</span>
-                    <button onclick="cambiarCantidad('${item.uid}',1)">+</button>
+                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},1)">+</button>
                   </div>
                 `
             }
 
-            <button class="btn btn-danger" onclick="eliminarDelCarrito('${item.uid}')">
+            <button
+              class="btn btn-danger"
+              onclick="eliminarDelCarrito(${argumentoJS(item.uid)})"
+            >
               Quitar
             </button>
           </div>
 
-          ${
-            esTicket
-              ? `
-                <div class="beneficiary">
-                  <label>RUT DEL BENEFICIARIO REGISTRADO *</label>
-                  <input
-                    type="text"
-                    value="${escaparHTML(item.beneficiarioId)}"
-                    placeholder="RUT de la persona que utilizará este ticket"
-                    onchange="actualizarBeneficiario('${item.uid}',this.value)"
-                    oninput="actualizarBeneficiario('${item.uid}',this.value)"
-                  >
-                </div>
-              `
-              : ''
-          }
+          ${bloqueBeneficiario}
         </div>
       `;
     }).join('');
@@ -1292,7 +1712,7 @@ function validarCompra() {
     );
 
     if (ticketsSinBeneficiario.length) {
-      return 'Debes asignar un RUT de beneficiario a cada ticket.';
+      return 'Debes buscar y seleccionar un cliente registrado para cada ticket.';
     }
   }
 
@@ -1356,7 +1776,7 @@ async function confirmarCompra() {
       cantidad: item.cantidad,
       precioUnitario: item.precioUnitario,
 
-      // Cada ticket conserva su propio beneficiario.
+      // Envía el ID del cliente seleccionado, no el texto escrito.
       beneficiarioId: item.tipoItem === 'TICKET'
         ? item.beneficiarioId.trim()
         : '',
@@ -1382,6 +1802,16 @@ async function confirmarCompra() {
       (resultado?.compraId ? ' Folio: ' + resultado.compraId : ''),
       'success'
     );
+
+    // Limpia temporizadores y búsquedas pendientes.
+    Object.keys(temporizadoresBeneficiarios).forEach(uid => {
+      clearTimeout(temporizadoresBeneficiarios[uid]);
+      delete temporizadoresBeneficiarios[uid];
+    });
+
+    Object.keys(tokensBeneficiarios).forEach(uid => {
+      delete tokensBeneficiarios[uid];
+    });
 
     carrito = [];
     solicitudActual = null;
