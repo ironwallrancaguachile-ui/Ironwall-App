@@ -120,33 +120,44 @@
       .item-card{padding:11px}.item-price{font-size:16px}
       .tab{flex:1;padding:10px 7px}
     }
+
 /* =========================================================
-   COMPRAS V2 - TARJETAS AJUSTADAS AL CONTENIDO
+   COMPRAS V2 - TARJETAS MINIMALISTAS HORIZONTALES
 ========================================================= */
 
 .item-card {
-  padding: 9px 11px !important;
-  gap: 0 !important;
-  min-height: unset !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  grid-template-rows: auto auto auto auto;
+  column-gap: 9px !important;
+  row-gap: 2px !important;
+  align-items: center;
+
+  padding: 9px 10px !important;
+  min-height: 0 !important;
   height: auto !important;
-  justify-content: flex-start !important;
   border-radius: 9px;
 }
 
 /* Categoría */
 .item-category {
+  grid-column: 1;
+  grid-row: 1;
   font-size: 9px !important;
   line-height: 1.1;
-  margin: 0 0 4px !important;
+  margin: 0 !important;
 }
 
 /* Nombre */
 .item-name {
+  grid-column: 1;
+  grid-row: 2;
   font-size: 13px !important;
   line-height: 1.2;
-  margin: 0 0 4px !important;
-  min-height: unset !important;
+  margin: 2px 0 !important;
+  min-height: 0 !important;
   height: auto !important;
+
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -156,35 +167,53 @@
 
 /* Stock y detalles */
 .item-detail {
+  grid-column: 1;
+  grid-row: 3;
   font-size: 10px !important;
   line-height: 1.2;
-  margin: 0 0 3px !important;
+  margin: 0 !important;
 }
 
-/* Precio: ya no se empuja al fondo */
+/* Precio */
 .item-price {
-  font-size: 15px !important;
+  grid-column: 1;
+  grid-row: 4;
+  font-size: 14px !important;
   line-height: 1.15;
-  margin: 3px 0 5px !important;
+  margin: 3px 0 0 !important;
   padding: 0 !important;
 }
 
-/* Botón agregar */
+/* Botón + */
 .item-card .btn {
+  grid-column: 2;
+  grid-row: 1 / 5;
   align-self: center;
-  width: auto;
-  min-height: 0;
-  padding: 5px 10px !important;
-  font-size: 15px !important;
-  line-height: 1.1;
-  margin: 2px 0 0 !important;
-  border-radius: 6px;
+  justify-self: center;
+
+  width: 29px;
+  height: 29px;
+  min-height: 29px;
+  padding: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: Archivo, sans-serif;
+  font-size: 19px !important;
+  line-height: 1;
+  font-weight: 600;
+
+  margin: 0 !important;
+  border-radius: 7px;
 }
 
 /* Catálogo */
 .catalog-grid {
   align-items: start;
 }
+
 
     
   </style>
