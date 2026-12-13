@@ -192,7 +192,7 @@
             Cada ticket debe tener asignado su propio beneficiario.
           </p>
 
-          <div class="field">
+          <div class="field" id="campoMedioPagoTickets">
             <label for="medioPago">Medio de pago *</label>
             <select id="medioPago">
               <option value="">Seleccionar...</option>
@@ -628,7 +628,7 @@ function renderCatalogo() {
       ? ''
       : 'Stock disponible: ' + stock;
 
-    const precioValido = Number.isFinite(precio) && precio > 0;
+    const precioValido = Number.isFinite(precio) && (tipo === 'TICKET' ? precio >= 0 : precio > 0);
 
     let detalle = '';
 
@@ -663,7 +663,7 @@ function renderCatalogo() {
         </div>
 
         <div class="item-price">
-          ${precioValido ? formatoMoneda(precio) : 'Precio no disponible'}
+          ${precioValido ? (tipo === 'TICKET' && precio === 0 ? 'GRATUITO' : formatoMoneda(precio)): 'Precio no disponible'}
         </div>
 
         <button
@@ -703,10 +703,10 @@ function agregarAlCarrito(codigo, tipo) {
   const precio = obtenerPrecio(articulo, tipo);
   const stock = obtenerStock(articulo);
 
-  if (!Number.isFinite(precio) || precio <= 0) {
-    mostrarMensaje('El artículo no tiene un precio válido.', 'error');
-    return;
-  }
+  if (!Number.isFinite(precio) || (tipo === 'TICKET' ? precio < 0 : precio <= 0)) {
+      mostrarMensaje('El artículo no tiene un precio válido.', 'error');
+      return;
+    }
 
   if (tipo !== 'TICKET' && stock !== null && stock <= 0) {
     mostrarMensaje('No hay disponibilidad de este artículo.', 'error');
@@ -988,6 +988,11 @@ function renderCarrito() {
     item => item.tipoItem === 'TICKET'
   );
 
+  document.getElementById('campoMedioPagoTickets').classList.toggle(
+    'hidden',
+    calcularTotalPagado() === 0
+  );
+
   document.getElementById('bloqueIdentificacion').classList.toggle(
     'hidden', !tieneTickets
   );
@@ -1128,6 +1133,16 @@ function calcularTotal() {
   );
 }
 
+function calcularTotalPagado() {
+  return carrito.reduce((total, item) => {
+    return total + (
+      item.precioUnitario > 0
+        ? item.cantidad * item.precioUnitario
+        : 0
+    );
+  }, 0);
+}
+
 
 /* =========================================================
    VALIDACIÓN
@@ -1142,13 +1157,15 @@ function validarCompra() {
     item => item.tipoItem === 'TICKET'
   );
 
+  const totalPagado = calcularTotalPagado();
+
   const medioPago = tieneTickets
     ? document.getElementById('medioPago').value
     : document.getElementById('medioPagoSimple').value;
 
   const responsable = document.getElementById('responsable').value;
 
-  if (!medioPago) {
+  if (totalPagado > 0 && !medioPago) {
     return 'Debes seleccionar el medio de pago.';
   }
 
@@ -1165,10 +1182,6 @@ function validarCompra() {
     if (ticketsSinBeneficiario.length) {
       return 'Debes seleccionar un beneficiario para cada ticket.';
     }
-  }
-
-  if (calcularTotal() <= 0) {
-    return 'El total de la compra debe ser mayor que cero.';
   }
 
   return null;
