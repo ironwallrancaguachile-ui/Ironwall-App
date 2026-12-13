@@ -6,8 +6,517 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ironwall | Compras V2</title>
 <style>
-  
+@font-face {
+  font-family: 'Archivo';
+  src: url('fonts/Archivo-Regular.ttf');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('fonts/Archivo-SemiBold.ttf');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('fonts/Archivo-Bold.ttf');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Archivo Extra Condensed';
+  src: url('fonts/Archivo_ExtraCondensed-Bold.ttf');
+  font-weight: 700;
+}
+@font-face {
+  font-family: Boris;
+  src: url('fonts/BorisBlackBloxx.ttf');
+}
+
+:root {
+  --azul: #163b50;
+  --turquesa: #16a6a1;
+  --fondo: #eef2f7;
+  --texto: #252a2e;
+  --gris: #69747c;
+  --borde: #e3e8ec;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Archivo', sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #eef2f7 0%, #f8f9fb 100%);
+  color: var(--texto);
+  padding: 0 20px 25px;
+}
+
+.header {
+  max-width: 1450px;
+  margin: auto;
+  padding: 12px 25px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marca img {
+  width: 170px;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+.tituloMarca h1 {
+  font-family: Boris, sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.tituloMarca h2 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.sub {
+  color: #666;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.sub2 {
+  font-family: 'Archivo Extra Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: .5px;
+  color: #68747b;
+}
+
+.infoSistema {
+  border-left: 2px solid var(--borde);
+  padding-left: 20px;
+  color: #68747b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.contenedor {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e8ecef;
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.035);
+}
+
+.panel h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #59636b;
+}
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #dce2e7;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+  color: #252a2e;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--turquesa);
+  box-shadow: 0 0 0 2px rgba(22,166,161,.1);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.tab {
+  border: 1px solid #dfe5e9;
+  background: #fff;
+  padding: 14px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tab:hover {
+  border-color: var(--turquesa);
+}
+
+.tab.activo {
+  background: var(--azul);
+  color: #fff;
+  border-color: var(--azul);
+}
+
+.panelTitulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panelTitulo h2 {
+  margin-bottom: 12px;
+}
+
+.estado {
+  color: #71808a;
+  font-size: 12px;
+}
+
+.buscador {
+  margin-bottom: 15px;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.producto {
+  border: 1px solid #e5e9ec;
+  border-radius: 10px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  background: #fff;
+  transition: .2s;
+}
+
+.producto:hover {
+  transform: translateY(-2px);
+  border-color: #cbd8df;
+  box-shadow: 0 5px 13px rgba(0,0,0,.06);
+}
+
+.productoNombre {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.productoDetalle {
+  color: #78838a;
+  font-size: 11px;
+}
+
+.productoPrecio {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.producto button {
+  margin-top: auto;
+}
+
+.btnAgregar {
+  background: var(--turquesa);
+  border: 0;
+  color: white;
+  border-radius: 7px;
+  padding: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btnAgregar:hover {
+  filter: brightness(.94);
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: 25px 10px;
+  text-align: center;
+  color: #879198;
+  font-size: 13px;
+}
+
+.carritoItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 110px 35px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.carritoNombre {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carritoDetalle {
+  font-size: 11px;
+  color: #7c878e;
+  margin-top: 3px;
+}
+
+.cantidadControl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cantidadControl button,
+.btnEliminar {
+  border: 1px solid #dfe5e9;
+  background: #f7f9fa;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.cantidadControl span {
+  min-width: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.subtotal {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btnEliminar {
+  color: #c34c4c;
+}
+
+.totalBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid var(--borde);
+  margin-top: 15px;
+  padding: 18px 0;
+  font-weight: 600;
+}
+
+.totalBox strong {
+  font-size: 26px;
+  color: var(--azul);
+  font-variant-numeric: tabular-nums;
+}
+
+.btnPrincipal {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 9px;
+  background: var(--azul);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btnPrincipal:hover {
+  background: #20536d;
+}
+
+.btnPrincipal:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.btnSecundario {
+  border: 1px solid #dfe5e9;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mensaje {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.mensaje.error {
+  color: #bd4141;
+}
+
+.mensaje.exito {
+  color: #18845d;
+}
+
+.oculto {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  color: #9aa2a7;
+  font-size: 11px;
+  margin: 25px 0 10px;
+}
+
+@media (max-width: 900px) {
+  .catalogo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .formGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0 12px 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 5px 15px;
+    gap: 12px;
+  }
+
+  .marca img {
+    width: 115px;
+    max-height: 85px;
+  }
+
+  .tituloMarca h1 {
+    font-size: 25px;
+  }
+
+  .tituloMarca h2 {
+    font-size: 17px;
+  }
+
+  .sub {
+    font-size: 12px;
+  }
+
+  .sub2 {
+    font-size: 10px;
+  }
+
+  .infoSistema {
+    border-left: 0;
+    border-top: 1px solid var(--borde);
+    padding: 7px 0 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tabs {
+    gap: 6px;
+  }
+
+  .tab {
+    padding: 12px 5px;
+    font-size: 12px;
+  }
+
+  .catalogo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .producto {
+    padding: 10px;
+  }
+
+  .productoNombre {
+    font-size: 12px;
+  }
+
+  .productoPrecio {
+    font-size: 15px;
+  }
+
+  .carritoItem {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .carritoItem .subtotal {
+    text-align: left;
+  }
+
+  .carritoItem .btnEliminar {
+    justify-self: end;
+  }
+
+  .totalBox strong {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
+
 </head>
 
 <body>
