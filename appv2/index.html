@@ -1,644 +1,660 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ironwall | Compras V2</title>
-<style>
-@font-face {
-  font-family: 'Archivo';
-  src: url('fonts/Archivo-Regular.ttf');
-  font-weight: 400;
-}
-@font-face {
-  font-family: 'Archivo';
-  src: url('fonts/Archivo-SemiBold.ttf');
-  font-weight: 600;
-}
-@font-face {
-  font-family: 'Archivo';
-  src: url('fonts/Archivo-Bold.ttf');
-  font-weight: 700;
-}
-@font-face {
-  font-family: 'Archivo Extra Condensed';
-  src: url('fonts/Archivo_ExtraCondensed-Bold.ttf');
-  font-weight: 700;
-}
-@font-face {
-  font-family: Boris;
-  src: url('fonts/BorisBlackBloxx.ttf');
-}
-
-:root {
-  --azul: #163b50;
-  --turquesa: #16a6a1;
-  --fondo: #eef2f7;
-  --texto: #252a2e;
-  --gris: #69747c;
-  --borde: #e3e8ec;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Archivo', sans-serif;
-}
-
-body {
-  background: linear-gradient(180deg, #eef2f7 0%, #f8f9fb 100%);
-  color: var(--texto);
-  padding: 0 20px 25px;
-}
-
-.header {
-  max-width: 1450px;
-  margin: auto;
-  padding: 12px 25px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.marca {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.marca img {
-  width: 170px;
-  max-height: 110px;
-  object-fit: contain;
-}
-
-.tituloMarca h1 {
-  font-family: Boris, sans-serif;
-  font-size: 36px;
-  letter-spacing: 2px;
-  line-height: 1;
-}
-
-.tituloMarca h2 {
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.sub {
-  color: #666;
-  font-size: 14px;
-  margin-top: 4px;
-}
-
-.sub2 {
-  font-family: 'Archivo Extra Condensed', sans-serif;
-  font-size: 13px;
-  letter-spacing: .5px;
-  color: #68747b;
-}
-
-.infoSistema {
-  border-left: 2px solid var(--borde);
-  padding-left: 20px;
-  color: #68747b;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.contenedor {
-  max-width: 1250px;
-  margin: auto;
-}
-
-.panel {
-  background: #fff;
-  border: 1px solid #e8ecef;
-  border-radius: 13px;
-  padding: 20px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.035);
-}
-
-.panel h2 {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 15px;
-}
-
-.formGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #59636b;
-}
-
-input, select {
-  width: 100%;
-  min-width: 0;
-  height: 42px;
-  border: 1px solid #dce2e7;
-  border-radius: 8px;
-  padding: 0 12px;
-  background: #fff;
-  color: #252a2e;
-  font-size: 14px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: var(--turquesa);
-  box-shadow: 0 0 0 2px rgba(22,166,161,.1);
-}
-
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.tab {
-  border: 1px solid #dfe5e9;
-  background: #fff;
-  padding: 14px 10px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.tab:hover {
-  border-color: var(--turquesa);
-}
-
-.tab.activo {
-  background: var(--azul);
-  color: #fff;
-  border-color: var(--azul);
-}
-
-.panelTitulo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.panelTitulo h2 {
-  margin-bottom: 12px;
-}
-
-.estado {
-  color: #71808a;
-  font-size: 12px;
-}
-
-.buscador {
-  margin-bottom: 15px;
-}
-
-.catalogo {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.producto {
-  border: 1px solid #e5e9ec;
-  border-radius: 10px;
-  padding: 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  background: #fff;
-  transition: .2s;
-}
-
-.producto:hover {
-  transform: translateY(-2px);
-  border-color: #cbd8df;
-  box-shadow: 0 5px 13px rgba(0,0,0,.06);
-}
-
-.productoNombre {
-  font-size: 14px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.productoDetalle {
-  color: #78838a;
-  font-size: 11px;
-}
-
-.productoPrecio {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--azul);
-}
-
-.producto button {
-  margin-top: auto;
-}
-
-.btnAgregar {
-  background: var(--turquesa);
-  border: 0;
-  color: white;
-  border-radius: 7px;
-  padding: 9px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.btnAgregar:hover {
-  filter: brightness(.94);
-}
-
-.vacio {
-  grid-column: 1 / -1;
-  padding: 25px 10px;
-  text-align: center;
-  color: #879198;
-  font-size: 13px;
-}
-
-.carritoItem {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 100px 110px 35px;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid #edf0f2;
-}
-
-.carritoNombre {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.carritoDetalle {
-  font-size: 11px;
-  color: #7c878e;
-  margin-top: 3px;
-}
-
-.cantidadControl {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cantidadControl button,
-.btnEliminar {
-  border: 1px solid #dfe5e9;
-  background: #f7f9fa;
-  border-radius: 6px;
-  width: 28px;
-  height: 28px;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.cantidadControl span {
-  min-width: 18px;
-  text-align: center;
-  font-size: 13px;
-}
-
-.subtotal {
-  text-align: right;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.btnEliminar {
-  color: #c34c4c;
-}
-
-.totalBox {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 2px solid var(--borde);
-  margin-top: 15px;
-  padding: 18px 0;
-  font-weight: 600;
-}
-
-.totalBox strong {
-  font-size: 26px;
-  color: var(--azul);
-  font-variant-numeric: tabular-nums;
-}
-
-.btnPrincipal {
-  width: 100%;
-  min-height: 50px;
-  border: none;
-  border-radius: 9px;
-  background: var(--azul);
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.btnPrincipal:hover {
-  background: #20536d;
-}
-
-.btnPrincipal:disabled {
-  opacity: .55;
-  cursor: wait;
-}
-
-.btnSecundario {
-  border: 1px solid #dfe5e9;
-  border-radius: 7px;
-  padding: 8px 12px;
-  background: #fff;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.mensaje {
-  margin-top: 12px;
-  font-size: 13px;
-  text-align: center;
-  white-space: pre-line;
-}
-
-.mensaje.error {
-  color: #bd4141;
-}
-
-.mensaje.exito {
-  color: #18845d;
-}
-
-.oculto {
-  display: none !important;
-}
-
-footer {
-  text-align: center;
-  color: #9aa2a7;
-  font-size: 11px;
-  margin: 25px 0 10px;
-}
-
-@media (max-width: 900px) {
-  .catalogo {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .formGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 0 12px 20px;
-  }
-
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 8px 5px 15px;
-    gap: 12px;
-  }
-
-  .marca img {
-    width: 115px;
-    max-height: 85px;
-  }
-
-  .tituloMarca h1 {
-    font-size: 25px;
-  }
-
-  .tituloMarca h2 {
-    font-size: 17px;
-  }
-
-  .sub {
-    font-size: 12px;
-  }
-
-  .sub2 {
-    font-size: 10px;
-  }
-
-  .infoSistema {
-    border-left: 0;
-    border-top: 1px solid var(--borde);
-    padding: 7px 0 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 10px;
-  }
-
-  .panel {
-    padding: 14px;
-    border-radius: 10px;
-  }
-
-  .formGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .tabs {
-    gap: 6px;
-  }
-
-  .tab {
-    padding: 12px 5px;
-    font-size: 12px;
-  }
-
-  .catalogo {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .producto {
-    padding: 10px;
-  }
-
-  .productoNombre {
-    font-size: 12px;
-  }
-
-  .productoPrecio {
-    font-size: 15px;
-  }
-
-  .carritoItem {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-
-  .carritoItem .subtotal {
-    text-align: left;
-  }
-
-  .carritoItem .btnEliminar {
-    justify-self: end;
-  }
-
-  .totalBox strong {
-    font-size: 22px;
-  }
-}
-
-@media (max-width: 380px) {
-  .formGrid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101e2c;
+      --navy2: #172b3d;
+      --turquoise: #27c5c0;
+      --turquoise-dark: #159c9a;
+      --bg: #edf2f5;
+      --white: #fff;
+      --text: #203040;
+      --muted: #748391;
+      --border: #dce5e9;
+      --red: #d94b54;
+      --green: #168b69;
+      --shadow: 0 8px 24px rgba(16,30,44,.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Archivo, sans-serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .header {
+      background: var(--navy);
+      color: white;
+      padding: 17px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+    }
+
+    .brand span { color: var(--turquoise); }
+
+    .header-info {
+      color: #c4d1da;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 1450px;
+      margin: auto;
+      padding: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 23px;
+      color: var(--navy);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 17px 19px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .panel-body { padding: 18px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      padding: 11px 17px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      transition: .15s;
+    }
+
+    .tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .tab:hover { border-color: var(--turquoise); }
+
+    .search {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      margin-bottom: 15px;
+      background: #fbfcfd;
+    }
+
+    .search:focus, input:focus, select:focus, textarea:focus {
+      border-color: var(--turquoise-dark);
+      box-shadow: 0 0 0 3px rgba(39,197,192,.12);
+      outline: none;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      min-height: 165px;
+      background: white;
+      transition: .15s;
+    }
+
+    .item-card:hover {
+      border-color: var(--turquoise);
+      transform: translateY(-2px);
+    }
+
+    .item-category {
+      font-size: 10px;
+      color: var(--turquoise-dark);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 9px 0 6px;
+      color: var(--navy);
+    }
+
+    .item-detail {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .item-price {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: auto;
+      padding-top: 13px;
+      color: var(--navy);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      transition: .15s;
+    }
+
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover { background: #52d8d2; }
+
+    .btn-dark {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-dark:hover { background: var(--navy2); }
+
+    .btn-danger {
+      background: #fff0f0;
+      color: var(--red);
+      padding: 7px 10px;
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .item-card .btn { margin-top: 12px; }
+
+    .cart-count {
+      background: var(--turquoise);
+      color: var(--navy);
+      font-weight: 800;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 11px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 12px;
+      font-size: 13px;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .cart-item-type {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .cart-item-price {
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .quantity-control button {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 6px;
+      width: 27px;
+      height: 27px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .quantity-control span {
+      min-width: 15px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .beneficiary {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .beneficiary label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .beneficiary input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px;
+      font-size: 12px;
+    }
+
+    .section-ticket {
+      margin-bottom: 16px;
+      padding: 14px;
+      background: #f0fbfa;
+      border: 1px solid #b9e9e6;
+      border-radius: 9px;
+    }
+
+    .section-ticket h3 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .section-ticket p {
+      margin: 0 0 12px;
+      color: #547078;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field { margin-bottom: 11px; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px;
+      font-size: 12px;
+      background: white;
+    }
+
+    .field textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .total-box {
+      background: var(--navy);
+      color: white;
+      padding: 17px;
+      border-radius: 9px;
+      margin-top: 15px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .total-label { font-size: 12px; color: #c6d2dc; }
+    .total-value { font-size: 25px; font-weight: 800; }
+
+    .btn-checkout {
+      width: 100%;
+      margin-top: 13px;
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status.error {
+      display: block;
+      color: #9e3038;
+      background: #fff0f0;
+      border: 1px solid #f4c7ca;
+    }
+
+    .status.success {
+      display: block;
+      color: #126c50;
+      background: #eaf8f1;
+      border: 1px solid #b9e7d1;
+    }
+
+    .status.info {
+      display: block;
+      color: #285b79;
+      background: #eef7fc;
+      border: 1px solid #c8e1f0;
+    }
+
+    .loading, .empty-results {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px;
+      font-size: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    .small-note {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 13px; }
+      .header { padding: 14px; }
+      .brand { font-size: 27px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .item-card { padding: 11px; }
+      .item-price { font-size: 16px; }
+      .tab { flex: 1; padding: 10px 7px; }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="header">
-    <div class="marca">
-      <img src="img/logosn.png" alt="Ironwall" onerror="this.style.display='none'">
-      <div class="tituloMarca">
-        <h1 class="logoTexto">IRONWALL</h1>
-        <h2>Rancagua</h2>
-        <div class="sub">Sistema de Compras V2</div>
-        <div class="sub2">Tickets • Tienda • Arriendo de equipos</div>
-      </div>
+
+<header class="header">
+  <div class="brand">IRONWALL <span>COMPRAS</span></div>
+  <div class="header-info">
+    Sistema de ventas y arriendos<br>
+    <span id="fechaHora"></span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="topbar">
+    <div>
+      <h1>Nueva compra</h1>
+      <div class="subtitle">Agrega tickets, productos y arriendos en una sola operación.</div>
     </div>
-    <div class="infoSistema">
-      <div id="fechaActual"></div>
-      <div id="horaActual"></div>
-      <div>Compras centralizadas</div>
-    </div>
-  </header>
+    <button class="btn btn-dark" onclick="cargarCatalogos(true)">Actualizar catálogo</button>
+  </div>
 
-  <main class="contenedor">
-    <section class="panel datosCompra">
-      <h2>Datos de la compra</h2>
-      <div class="formGrid">
-        <label>
-          Nombre del comprador
-          <input id="nombreCliente" type="text" placeholder="Nombre del comprador">
-        </label>
-        <label>
-          ID del comprador (opcional)
-          <input id="clienteId" type="text" placeholder="ID cliente">
-        </label>
-        <label>
-          Medio de pago
-          <select id="medioPago">
-            <option value="">Seleccionar medio de pago</option>
-            <option value="Efectivo">Efectivo</option>
-            <option value="Transferencia">Transferencia</option>
-            <option value="Mercado Pago">Mercado Pago</option>
-            <option value="Tarjeta">Tarjeta</option>
-            <option value="Otro">Otro</option>
-          </select>
-        </label>
-        <label>
-          Responsable
-          <input id="responsable" type="text" placeholder="Nombre del trabajador">
-        </label>
+  <div class="layout">
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Catálogo</h2>
+        <span class="small-note" id="estadoCatalogo">Cargando...</span>
       </div>
-      <label>
-        Observaciones
-        <input id="observaciones" type="text" placeholder="Observaciones opcionales">
-      </label>
-    </section>
 
-    <nav class="tabs">
-      <button class="tab activo" data-tab="tickets" onclick="cambiarTab('tickets')">🎟️ Tickets</button>
-      <button class="tab" data-tab="tienda" onclick="cambiarTab('tienda')">📦 Tienda</button>
-      <button class="tab" data-tab="arriendos" onclick="cambiarTab('arriendos')">🧗 Arriendos</button>
-    </nav>
+      <div class="panel-body">
+        <div class="tabs">
+          <button class="tab active" data-tab="tickets" onclick="cambiarTab('tickets')">TICKETS</button>
+          <button class="tab" data-tab="tienda" onclick="cambiarTab('tienda')">TIENDA</button>
+          <button class="tab" data-tab="arriendos" onclick="cambiarTab('arriendos')">ARRIENDOS</button>
+        </div>
 
-    <section id="panelTickets" class="panel catalogoPanel">
-      <div class="panelTitulo">
-        <h2>Tickets y pases</h2>
-        <span id="estadoTickets" class="estado">Cargando...</span>
-      </div>
-      <input id="buscarTicket" class="buscador" type="search" placeholder="Buscar ticket o servicio..." oninput="renderTickets()">
-      <div id="catalogoTickets" class="catalogo">
-        <div class="vacio">Cargando servicios...</div>
+        <input
+          class="search"
+          id="buscarCatalogo"
+          type="search"
+          placeholder="Buscar en el catálogo..."
+          oninput="renderCatalogo()"
+        >
+
+        <div id="catalogoTickets" class="catalog-grid"></div>
+        <div id="catalogoTienda" class="catalog-grid hidden"></div>
+        <div id="catalogoArriendos" class="catalog-grid hidden"></div>
       </div>
     </section>
 
-    <section id="panelTienda" class="panel catalogoPanel oculto">
-      <div class="panelTitulo">
-        <h2>Productos de tienda</h2>
-        <span id="estadoTienda" class="estado">Cargando...</span>
-      </div>
-      <input id="buscarProducto" class="buscador" type="search" placeholder="Buscar producto..." oninput="renderProductos('VENTA')">
-      <div id="catalogoTienda" class="catalogo">
-        <div class="vacio">Cargando productos...</div>
-      </div>
-    </section>
-
-    <section id="panelArriendos" class="panel catalogoPanel oculto">
-      <div class="panelTitulo">
-        <h2>Arriendo de equipos</h2>
-        <span id="estadoArriendos" class="estado">Cargando...</span>
-      </div>
-      <input id="buscarArriendo" class="buscador" type="search" placeholder="Buscar equipo..." oninput="renderProductos('ARRIENDO')">
-      <div id="catalogoArriendos" class="catalogo">
-        <div class="vacio">Cargando equipos...</div>
-      </div>
-    </section>
-
-    <section class="panel carritoPanel">
-      <div class="panelTitulo">
+    <aside class="panel">
+      <div class="panel-head">
         <h2>Carrito de compra</h2>
-        <button class="btnSecundario" onclick="vaciarCarrito()">Vaciar carrito</button>
+        <span class="cart-count" id="cantidadCarrito">0 artículos</span>
       </div>
-      <div id="carrito">
-        <div class="vacio">Todavía no hay artículos agregados.</div>
-      </div>
-      <div class="totalBox">
-        <span>Total de la compra</span>
-        <strong id="totalCompra">$0</strong>
-      </div>
-      <button id="btnProcesar" class="btnPrincipal" onclick="confirmarCompra()">
-        CONFIRMAR COMPRA
-      </button>
-      <div id="mensaje" class="mensaje" role="status"></div>
-    </section>
-  </main>
 
-  <footer>Ironwall Compras V2 | Rancagua</footer>
+      <div class="panel-body">
 
- 
+        <div id="carrito" class="cart-list">
+          <div class="cart-empty">Todavía no hay artículos en el carrito.</div>
+        </div>
+
+        <!-- SOLO SE MUESTRA CUANDO EXISTE AL MENOS UN TICKET -->
+        <section id="bloqueIdentificacion" class="section-ticket hidden">
+          <h3>Identificación de la compra</h3>
+          <p>
+            Esta compra contiene tickets. Identifica a quien paga y asigna
+            cada ticket a su beneficiario registrado.
+          </p>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="nombreCliente">Nombre del comprador / pagador *</label>
+              <input id="nombreCliente" type="text" placeholder="Nombre de quien realiza el pago">
+            </div>
+
+            <div class="field">
+              <label for="clienteId">RUT del comprador (opcional)</label>
+              <input id="clienteId" type="text" placeholder="RUT">
+            </div>
+
+            <div class="field">
+              <label for="medioPago">Medio de pago *</label>
+              <select id="medioPago">
+                <option value="">Seleccionar...</option>
+                <option value="EFECTIVO">Efectivo</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
+                <option value="DEBITO">Débito</option>
+                <option value="CREDITO">Crédito</option>
+                <option value="MERCADO PAGO">Mercado Pago</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="small-note">
+            El comprador puede pagar tickets para otras personas.
+            Cada ticket debe tener asignado su propio RUT de beneficiario.
+          </div>
+        </section>
+
+        <!-- PARA COMPRAS SIN TICKETS -->
+        <section id="bloquePagoSimple" class="hidden">
+          <div class="field">
+            <label for="medioPagoSimple">Medio de pago *</label>
+            <select id="medioPagoSimple">
+              <option value="">Seleccionar...</option>
+              <option value="EFECTIVO">Efectivo</option>
+              <option value="TRANSFERENCIA">Transferencia</option>
+              <option value="DEBITO">Débito</option>
+              <option value="CREDITO">Crédito</option>
+              <option value="MERCADO PAGO">Mercado Pago</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="field">
+          <label for="responsable">Responsable de la venta *</label>
+          <input id="responsable" type="text" placeholder="Nombre del staff">
+        </div>
+
+        <div class="field">
+          <label for="observaciones">Observaciones</label>
+          <textarea id="observaciones" placeholder="Observaciones opcionales..."></textarea>
+        </div>
+
+        <div class="total-box">
+          <div class="total-line">
+            <span class="total-label">TOTAL DE LA COMPRA</span>
+            <span class="total-value" id="totalCompra">$0</span>
+          </div>
+        </div>
+
+        <button
+          id="btnProcesar"
+          class="btn btn-primary btn-checkout"
+          onclick="confirmarCompra()"
+        >
+          PROCESAR COMPRA
+        </button>
+
+        <div id="mensajeEstado" class="status"></div>
+
+        <div class="small-note">
+          La compra se procesa como una única operación con un solo medio de pago.
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</main>
+
 <script>
-'use strict';
-
-/* =====================================================
-   IRONWALL - COMPRAS V2
-   Conexión central mediante fetch()
-===================================================== */
+/* =========================================================
+   CONFIGURACIÓN
+========================================================= */
 
 const API_URL_COMPRAS =
   'https://script.google.com/macros/s/AKfycbySsMLqRBu-IPgSpZ0pSBY8EqN4trquR-z0k-FKB0n-PZnl-iMtzxg_AfJXhmCznBheQg/exec';
@@ -650,15 +666,100 @@ let catalogos = {
 };
 
 let carrito = [];
+let tabActual = 'tickets';
 let solicitudActual = null;
 let procesando = false;
 
-const $ = id => document.getElementById(id);
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+
+function formatoMoneda(valor) {
+  return new Intl.NumberFormat('es-CL', {
+    style: 'currency',
+    currency: 'CLP',
+    maximumFractionDigits: 0
+  }).format(Number(valor) || 0);
+}
+
+function normalizarTexto(valor) {
+  return String(valor ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function escaparHTML(valor) {
+  return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[caracter]);
+}
+
+function generarSolicitudId() {
+  return 'COMP-' + Date.now() + '-' +
+    Math.random().toString(36).substring(2, 9).toUpperCase();
+}
+
+function mostrarMensaje(mensaje, tipo = 'info') {
+  const elemento = document.getElementById('mensajeEstado');
+  elemento.className = 'status ' + tipo;
+  elemento.textContent = mensaje;
+}
+
+function ocultarMensaje() {
+  const elemento = document.getElementById('mensajeEstado');
+  elemento.className = 'status';
+  elemento.textContent = '';
+}
+
+function actualizarFechaHora() {
+  document.getElementById('fechaHora').textContent =
+    new Date().toLocaleString('es-CL');
+}
+
+function extraerArray(objeto, claves) {
+  if (Array.isArray(objeto)) return objeto;
+
+  if (!objeto || typeof objeto !== 'object') return [];
+
+  for (const clave of claves) {
+    if (Array.isArray(objeto[clave])) return objeto[clave];
+  }
+
+  return [];
+}
+
+function desenvolverRespuesta(valor) {
+  let actual = valor;
+
+  for (let i = 0; i < 4; i++) {
+    if (!actual || typeof actual !== 'object') break;
+
+    if (actual.ok === false) {
+      throw new Error(actual.error || actual.mensaje || 'Error del servidor.');
+    }
+
+    if (actual.data !== undefined) {
+      actual = actual.data;
+      continue;
+    }
+
+    break;
+  }
+
+  return actual;
+}
 
 
-/* =====================================================
-   CONEXIÓN API CENTRAL
-===================================================== */
+/* =========================================================
+   CONEXIÓN CON COMPRAS V2
+========================================================= */
 
 async function llamarApiCompras(action, payload = {}) {
   const respuesta = await fetch(API_URL_COMPRAS, {
@@ -678,25 +779,20 @@ async function llamarApiCompras(action, payload = {}) {
 
   try {
     resultado = JSON.parse(texto);
-  } catch (e) {
+  } catch (error) {
     throw new Error(
-      'El servidor no devolvió una respuesta JSON válida. ' +
-      'Verifica la implementación de Compras V2.'
+      'El servidor de Compras V2 no devolvió JSON válido. ' +
+      texto.substring(0, 180)
     );
   }
 
   if (!respuesta.ok) {
-    throw new Error(
-      resultado.error ||
-      'Error HTTP ' + respuesta.status
-    );
+    throw new Error('Error HTTP ' + respuesta.status);
   }
 
   if (!resultado || resultado.ok === false) {
     throw new Error(
-      resultado && resultado.error
-        ? resultado.error
-        : 'El servidor rechazó la operación.'
+      resultado?.error || resultado?.mensaje || 'La operación no fue aceptada.'
     );
   }
 
@@ -704,692 +800,554 @@ async function llamarApiCompras(action, payload = {}) {
 }
 
 
-/* =====================================================
-   UTILIDADES
-===================================================== */
-
-function valor(obj, claves, defecto = '') {
-  if (!obj || typeof obj !== 'object') return defecto;
-
-  for (const clave of claves) {
-    if (
-      obj[clave] !== undefined &&
-      obj[clave] !== null &&
-      obj[clave] !== ''
-    ) {
-      return obj[clave];
-    }
-  }
-
-  const mapa = {};
-
-  Object.keys(obj).forEach(k => {
-    mapa[k.toLowerCase().replace(/[\s_\-]/g, '')] = obj[k];
-  });
-
-  for (const clave of claves) {
-    const normalizada = clave.toLowerCase().replace(/[\s_\-]/g, '');
-
-    if (
-      mapa[normalizada] !== undefined &&
-      mapa[normalizada] !== null &&
-      mapa[normalizada] !== ''
-    ) {
-      return mapa[normalizada];
-    }
-  }
-
-  return defecto;
-}
-
-
-function numero(valorEntrada) {
-  if (typeof valorEntrada === 'number') return valorEntrada;
-
-  let texto = String(valorEntrada || '0')
-    .replace(/\$/g, '')
-    .replace(/\s/g, '');
-
-  if (texto.includes('.') && texto.includes(',')) {
-    texto = texto.replace(/\./g, '').replace(',', '.');
-  } else if (texto.includes(',')) {
-    texto = texto.replace(',', '.');
-  }
-
-  const n = Number(texto);
-
-  return Number.isFinite(n) ? n : 0;
-}
-
-
-function normalizarServicio(s) {
-  return {
-    codigo: String(valor(s, [
-      'Codigo',
-      'CodigoServicio',
-      'codigoServicio',
-      'codigo',
-      'ID'
-    ])).trim(),
-
-    nombre: String(valor(s, [
-      'Nombre',
-      'NombreServicio',
-      'nombreServicio',
-      'Descripcion',
-      'Servicio'
-    ])).trim(),
-
-    precio: numero(valor(s, [
-      'Precio',
-      'precio',
-      'PrecioVenta',
-      'Valor'
-    ], 0)),
-
-    categoria: String(valor(s, [
-      'CategoriaFinanzas',
-      'categoriaFinanzas',
-      'Categoria',
-      'categoria'
-    ], 'Tickets')),
-
-    usos: valor(s, [
-      'UsosIncluidos',
-      'usosIncluidos'
-    ], ''),
-
-    vigencia: valor(s, [
-      'VigenciaDias',
-      'vigenciaDias'
-    ], '')
-  };
-}
-
-
-function normalizarProducto(p) {
-  return {
-    codigo: String(valor(p, [
-      'Codigo',
-      'CodigoProducto',
-      'codigoProducto',
-      'codigo',
-      'SKU',
-      'Sku'
-    ])).trim(),
-
-    nombre: String(valor(p, [
-      'Nombre',
-      'nombre',
-      'Descripcion',
-      'descripcion'
-    ])).trim(),
-
-    precio: numero(valor(p, [
-      'PrecioVenta',
-      'precioVenta',
-      'Precio',
-      'precio',
-      'Valor'
-    ], 0)),
-
-    precioArriendo: numero(valor(p, [
-      'PrecioArriendo',
-      'precioArriendo',
-      'ValorArriendo',
-      'valorArriendo'
-    ], 0)),
-
-    stock: numero(valor(p, [
-      'StockActual',
-      'stockActual',
-      'Stock',
-      'stock',
-      'CantidadDisponible'
-    ], 0)),
-
-    categoria: String(valor(p, [
-      'CategoriaFinanzas',
-      'categoriaFinanzas',
-      'Categoria',
-      'categoria'
-    ], 'Tienda'))
-  };
-}
-
-
-function extraerArray(obj, claves) {
-  if (Array.isArray(obj)) return obj;
-
-  for (const clave of claves) {
-    if (obj && Array.isArray(obj[clave])) {
-      return obj[clave];
-    }
-  }
-
-  return [];
-}
-
-
-/* =====================================================
+/* =========================================================
    CARGA DE CATÁLOGOS
-===================================================== */
+========================================================= */
 
-async function cargarCatalogos() {
-  $('estadoTickets').textContent = 'Cargando...';
-  $('estadoTienda').textContent = 'Cargando...';
-  $('estadoArriendos').textContent = 'Cargando...';
+async function cargarCatalogos(mostrarAviso = false) {
+  const estado = document.getElementById('estadoCatalogo');
+
+  estado.textContent = 'Cargando...';
 
   try {
-    const resp = await llamarApiCompras(
-      'obtenerCatalogosComprasV2'
-    );
-
-    const data = resp.data || resp;
+    const respuesta = await llamarApiCompras('obtenerCatalogosComprasV2');
+    const data = desenvolverRespuesta(respuesta);
 
     catalogos.servicios = extraerArray(data, [
-      'servicios',
-      'tickets',
-      'pases',
-      'Servicios',
-      'Tickets'
-    ])
-      .map(normalizarServicio)
-      .filter(x => x.codigo && x.nombre);
-
-    catalogos.productos = extraerArray(data, [
-      'productos',
-      'inventario',
-      'Productos',
-      'items'
-    ])
-      .map(normalizarProducto)
-      .filter(x => x.codigo && x.nombre);
-
-    catalogos.categorias = extraerArray(data, [
-      'categorias',
-      'Categorias',
-      'categorías'
+      'servicios', 'Servicios', 'tickets', 'Tickets', 'pases', 'Pases'
     ]);
 
-    $('estadoTickets').textContent =
-      catalogos.servicios.length + ' servicios';
+    catalogos.productos = extraerArray(data, [
+      'productos', 'Productos', 'inventario', 'Inventario', 'items'
+    ]);
 
-    $('estadoTienda').textContent =
+    catalogos.categorias = extraerArray(data, [
+      'categorias', 'Categorias', 'categorías'
+    ]);
+
+    estado.textContent =
+      catalogos.servicios.length + ' tickets · ' +
       catalogos.productos.length + ' productos';
 
-    $('estadoArriendos').textContent =
-      catalogos.productos.length + ' equipos';
+    renderCatalogo();
 
-    renderTickets();
-    renderProductos('VENTA');
-    renderProductos('ARRIENDO');
+    if (mostrarAviso) {
+      mostrarMensaje('Catálogos actualizados correctamente.', 'success');
+    }
 
-  } catch (e) {
-    console.error('Error cargando catálogos:', e);
-    mostrarErrorCarga(e.message);
+  } catch (error) {
+    console.error('Error cargando catálogos:', error);
+    estado.textContent = 'Error al cargar';
+
+    mostrarMensaje(
+      'No fue posible cargar los catálogos: ' + error.message,
+      'error'
+    );
   }
 }
 
 
-function mostrarErrorCarga(mensaje) {
-  [
-    'catalogoTickets',
-    'catalogoTienda',
-    'catalogoArriendos'
-  ].forEach(id => {
-    $(id).innerHTML =
-      '<div class="vacio">No se pudo cargar el catálogo. ' +
-      escapar(mensaje) +
-      '</div>';
-  });
+/* =========================================================
+   NORMALIZACIÓN DE ARTÍCULOS
+========================================================= */
 
-  [
-    'estadoTickets',
-    'estadoTienda',
-    'estadoArriendos'
-  ].forEach(id => {
-    $(id).textContent = 'Error de carga';
-  });
+function obtenerCodigo(item) {
+  return String(
+    item.codigo ?? item.Codigo ??
+    item.id ?? item.ID ??
+    item.codigoServicio ?? item.codigoProducto ?? ''
+  );
+}
+
+function obtenerNombre(item) {
+  return String(
+    item.nombre ?? item.Nombre ??
+    item.descripcion ?? item.Descripcion ??
+    item.producto ?? item.servicio ?? 'Artículo sin nombre'
+  );
+}
+
+function obtenerPrecio(item, tipo) {
+  if (tipo === 'ARRIENDO') {
+    return Number(
+      item.precioArriendo ??
+      item.PrecioArriendo ??
+      item.precio_arriendo ??
+      0
+    );
+  }
+
+  return Number(
+    item.precio ??
+    item.Precio ??
+    item.precioVenta ??
+    item.PrecioVenta ??
+    0
+  );
+}
+
+function obtenerStock(item) {
+  const valor = item.stock ?? item.Stock ?? item.disponibles ?? item.Disponibles;
+  return valor === undefined || valor === null || valor === ''
+    ? null
+    : Number(valor);
 }
 
 
-/* =====================================================
-   PESTAÑAS
-===================================================== */
+/* =========================================================
+   PESTAÑAS Y CATÁLOGO
+========================================================= */
 
 function cambiarTab(tab) {
-  const paneles = {
-    tickets: 'panelTickets',
-    tienda: 'panelTienda',
-    arriendos: 'panelArriendos'
-  };
+  tabActual = tab;
 
-  Object.keys(paneles).forEach(k => {
-    $(paneles[k]).classList.toggle('oculto', k !== tab);
+  document.querySelectorAll('.tab').forEach(boton => {
+    boton.classList.toggle('active', boton.dataset.tab === tab);
   });
 
-  document.querySelectorAll('.tab').forEach(btn => {
-    btn.classList.toggle(
-      'activo',
-      btn.dataset.tab === tab
-    );
-  });
-}
-
-
-/* =====================================================
-   CATÁLOGO DE TICKETS
-===================================================== */
-
-function renderTickets() {
-  const filtro = $('buscarTicket').value.toLowerCase().trim();
-
-  const lista = catalogos.servicios.filter(s =>
-    (s.nombre + ' ' + s.codigo)
-      .toLowerCase()
-      .includes(filtro)
+  document.getElementById('catalogoTickets').classList.toggle(
+    'hidden', tab !== 'tickets'
   );
 
-  $('catalogoTickets').innerHTML = lista.length
-    ? lista.map((s, i) => `
-      <article class="producto">
-        <div class="productoNombre">
-          ${escapar(s.nombre)}
-        </div>
-
-        <div class="productoDetalle">
-          Código: ${escapar(s.codigo)}
-        </div>
-
-        <div class="productoPrecio">
-          ${moneda(s.precio)}
-        </div>
-
-        <button class="btnAgregar" onclick="agregarTicket(${i})">
-          Agregar ticket
-        </button>
-      </article>
-    `).join('')
-    : '<div class="vacio">No hay servicios que coincidan.</div>';
-
-  window.listaTicketsVisible = lista;
-}
-
-
-/* =====================================================
-   CATÁLOGO DE PRODUCTOS Y ARRIENDOS
-===================================================== */
-
-function renderProductos(operacion) {
-  const esVenta = operacion === 'VENTA';
-
-  const filtro = $(
-    esVenta ? 'buscarProducto' : 'buscarArriendo'
-  ).value.toLowerCase().trim();
-
-  const lista = catalogos.productos.filter(p =>
-    (p.nombre + ' ' + p.codigo)
-      .toLowerCase()
-      .includes(filtro)
+  document.getElementById('catalogoTienda').classList.toggle(
+    'hidden', tab !== 'tienda'
   );
 
-  const destino = esVenta
-    ? 'catalogoTienda'
-    : 'catalogoArriendos';
+  document.getElementById('catalogoArriendos').classList.toggle(
+    'hidden', tab !== 'arriendos'
+  );
 
-  $(destino).innerHTML = lista.length
-    ? lista.map((p, i) => {
-        const precio = esVenta
-          ? p.precio
-          : p.precioArriendo;
+  document.getElementById('buscarCatalogo').value = '';
 
-        return `
-          <article class="producto">
-            <div class="productoNombre">
-              ${escapar(p.nombre)}
-            </div>
+  renderCatalogo();
+}
 
-            <div class="productoDetalle">
-              Código: ${escapar(p.codigo)}
-            </div>
+function renderCatalogo() {
+  const busqueda = normalizarTexto(
+    document.getElementById('buscarCatalogo').value
+  );
 
-            <div class="productoDetalle">
-              ${
-                esVenta
-                  ? 'Stock registrado: ' + p.stock
-                  : 'Arriendo de equipo'
-              }
-            </div>
+  let lista = [];
+  let tipo = '';
 
-            <div class="productoPrecio">
-              ${
-                precio > 0
-                  ? moneda(precio)
-                  : (
-                      esVenta
-                        ? 'Precio no disponible'
-                        : 'Ingresar precio'
-                    )
-              }
-            </div>
-
-            <button
-              class="btnAgregar"
-              onclick="agregarProducto(
-                '${esVenta ? 'VENTA' : 'ARRIENDO'}',
-                ${i}
-              )">
-              Agregar
-            </button>
-          </article>
-        `;
-      }).join('')
-    : '<div class="vacio">No hay productos que coincidan.</div>';
-
-  if (esVenta) {
-    window.listaProductosVenta = lista;
+  if (tabActual === 'tickets') {
+    lista = catalogos.servicios;
+    tipo = 'TICKET';
+  } else if (tabActual === 'tienda') {
+    lista = catalogos.productos;
+    tipo = 'VENTA';
   } else {
-    window.listaProductosArriendo = lista;
+    lista = catalogos.productos;
+    tipo = 'ARRIENDO';
   }
-}
 
-
-/* =====================================================
-   AGREGAR TICKETS
-===================================================== */
-
-function agregarTicket(indice) {
-  if (procesando) return;
-
-  const s = window.listaTicketsVisible[indice];
-
-  if (!s) return;
-
-  const beneficiarioId = prompt(
-    'Ingresa el ID del cliente registrado que recibirá este pase:'
+  const contenedor = document.getElementById(
+    tabActual === 'tickets'
+      ? 'catalogoTickets'
+      : tabActual === 'tienda'
+        ? 'catalogoTienda'
+        : 'catalogoArriendos'
   );
 
-  if (!beneficiarioId || !beneficiarioId.trim()) {
-    alert(
-      'El ticket debe quedar asignado a un cliente registrado.'
+  const filtrados = lista.filter(item => {
+    const texto = normalizarTexto(
+      obtenerNombre(item) + ' ' +
+      obtenerCodigo(item) + ' ' +
+      (item.categoria ?? item.Categoria ?? '')
     );
+
+    return texto.includes(busqueda);
+  });
+
+  if (!filtrados.length) {
+    contenedor.innerHTML =
+      '<div class="empty-results">No hay artículos disponibles.</div>';
     return;
   }
 
-  carrito.push({
-    tipoItem: 'TICKET',
-    codigo: s.codigo,
-    descripcion: s.nombre,
-    cantidad: 1,
-    precioUnitario: s.precio,
-    beneficiarioId: beneficiarioId.trim(),
-    operacion: 'VENTA'
-  });
+  contenedor.innerHTML = filtrados.map(item => {
+    const codigo = obtenerCodigo(item);
+    const nombre = obtenerNombre(item);
+    const precio = obtenerPrecio(item, tipo);
+    const stock = obtenerStock(item);
 
-  invalidarSolicitud();
+    const stockTexto = stock === null
+      ? ''
+      : 'Stock disponible: ' + stock;
+
+    const precioValido = Number.isFinite(precio) && precio > 0;
+
+    let detalle = '';
+
+    if (tipo === 'TICKET') {
+      const usos = item.usos ?? item.Usos;
+      const vigencia = item.vigencia ?? item.Vigencia;
+
+      if (usos) detalle += 'Usos: ' + escaparHTML(usos) + ' · ';
+      if (vigencia) detalle += 'Vigencia: ' + escaparHTML(vigencia);
+    } else {
+      detalle = escaparHTML(
+        item.categoria ?? item.Categoria ?? stockTexto
+      );
+    }
+
+    if (tipo === 'ARRIENDO' && !precioValido) {
+      detalle = 'No tiene precio de arriendo configurado.';
+    }
+
+    const sinStock = tipo !== 'TICKET' && stock !== null && stock <= 0;
+
+    return `
+      <article class="item-card">
+        <div class="item-category">
+          ${tipo === 'TICKET' ? 'Ticket' : tipo === 'VENTA' ? 'Tienda' : 'Arriendo'}
+        </div>
+
+        <div class="item-name">${escaparHTML(nombre)}</div>
+
+        <div class="item-detail">
+          ${detalle || stockTexto || ' '}
+        </div>
+
+        <div class="item-price">
+          ${precioValido ? formatoMoneda(precio) : 'Precio no disponible'}
+        </div>
+
+        <button
+          class="btn btn-primary"
+          ${!precioValido || sinStock ? 'disabled' : ''}
+          onclick="agregarAlCarrito('${escaparHTML(codigo)}','${tipo}')"
+        >
+          ${sinStock ? 'Sin stock' : 'AGREGAR'}
+        </button>
+      </article>
+    `;
+  }).join('');
+}
+
+
+/* =========================================================
+   CARRITO
+========================================================= */
+
+function buscarArticuloCatalogo(codigo, tipo) {
+  const lista = tipo === 'TICKET'
+    ? catalogos.servicios
+    : catalogos.productos;
+
+  return lista.find(item => obtenerCodigo(item) === String(codigo));
+}
+
+function agregarAlCarrito(codigo, tipo) {
+  const articulo = buscarArticuloCatalogo(codigo, tipo);
+
+  if (!articulo) {
+    mostrarMensaje('No se encontró el artículo en el catálogo.', 'error');
+    return;
+  }
+
+  const nombre = obtenerNombre(articulo);
+  const precio = obtenerPrecio(articulo, tipo);
+  const stock = obtenerStock(articulo);
+
+  if (!Number.isFinite(precio) || precio <= 0) {
+    mostrarMensaje('El artículo no tiene un precio válido.', 'error');
+    return;
+  }
+
+  if (tipo !== 'TICKET' && stock !== null && stock <= 0) {
+    mostrarMensaje('No hay disponibilidad de este artículo.', 'error');
+    return;
+  }
+
+  // Los tickets se agregan individualmente para asignar
+  // un beneficiario distinto a cada uno.
+  if (tipo === 'TICKET') {
+    carrito.push({
+      uid: generarSolicitudId(),
+      tipoItem: 'TICKET',
+      codigo: String(codigo),
+      descripcion: nombre,
+      cantidad: 1,
+      precioUnitario: precio,
+      beneficiarioId: '',
+      operacion: 'VENTA'
+    });
+  } else {
+    const operacion = tipo === 'ARRIENDO' ? 'ARRIENDO' : 'VENTA';
+
+    const existente = carrito.find(item =>
+      item.tipoItem === tipo &&
+      item.codigo === String(codigo) &&
+      item.operacion === operacion
+    );
+
+    const cantidadActual = existente ? existente.cantidad : 0;
+
+    if (
+      stock !== null &&
+      tipo === 'VENTA' &&
+      cantidadActual + 1 > stock
+    ) {
+      mostrarMensaje('No hay stock suficiente para agregar otra unidad.', 'error');
+      return;
+    }
+
+    if (existente) {
+      existente.cantidad++;
+    } else {
+      carrito.push({
+        uid: generarSolicitudId(),
+        tipoItem: tipo,
+        codigo: String(codigo),
+        descripcion: nombre,
+        cantidad: 1,
+        precioUnitario: precio,
+        beneficiarioId: '',
+        operacion: operacion
+      });
+    }
+  }
+
+  ocultarMensaje();
   renderCarrito();
 }
 
+function cambiarCantidad(uid, cambio) {
+  const item = carrito.find(elemento => elemento.uid === uid);
+  if (!item || item.tipoItem === 'TICKET') return;
 
-/* =====================================================
-   AGREGAR PRODUCTOS
-===================================================== */
+  const nuevaCantidad = item.cantidad + cambio;
 
-function agregarProducto(operacion, indice) {
-  if (procesando) return;
-
-  const lista = operacion === 'VENTA'
-    ? window.listaProductosVenta
-    : window.listaProductosArriendo;
-
-  const p = lista && lista[indice];
-
-  if (!p) return;
-
-  let precio = operacion === 'VENTA'
-    ? p.precio
-    : p.precioArriendo;
-
-  if (operacion === 'VENTA' && precio <= 0) {
-    alert(
-      'Este producto no tiene un precio de venta válido en el catálogo.'
-    );
+  if (nuevaCantidad <= 0) {
+    eliminarDelCarrito(uid);
     return;
   }
 
-  if (operacion === 'ARRIENDO' && precio <= 0) {
-    const ingresado = prompt(
-      'El catálogo no informa un precio de arriendo para ' +
-      p.nombre +
-      '. Ingresa el valor unitario del arriendo:'
-    );
+  if (item.tipoItem === 'VENTA') {
+    const articulo = buscarArticuloCatalogo(item.codigo, 'VENTA');
+    const stock = articulo ? obtenerStock(articulo) : null;
 
-    if (ingresado === null) return;
-
-    precio = numero(ingresado);
-
-    if (precio <= 0) {
-      alert(
-        'Debes ingresar un precio de arriendo mayor que cero.'
-      );
+    if (stock !== null && nuevaCantidad > stock) {
+      mostrarMensaje('La cantidad supera el stock disponible.', 'error');
       return;
     }
   }
 
-  carrito.push({
-    tipoItem: 'PRODUCTO',
-    codigo: p.codigo,
-    descripcion: p.nombre,
-    cantidad: 1,
-    precioUnitario: precio,
-    beneficiarioId: '',
-    operacion: operacion
-  });
-
-  invalidarSolicitud();
+  item.cantidad = nuevaCantidad;
   renderCarrito();
 }
 
+function eliminarDelCarrito(uid) {
+  carrito = carrito.filter(item => item.uid !== uid);
+  renderCarrito();
+}
 
-/* =====================================================
-   MODIFICAR CANTIDADES
-===================================================== */
+function actualizarBeneficiario(uid, valor) {
+  const item = carrito.find(elemento => elemento.uid === uid);
 
-function cambiarCantidad(indice, cambio) {
-  if (procesando) return;
-
-  const item = carrito[indice];
-
-  if (!item) return;
-
-  const nueva = item.cantidad + cambio;
-
-  if (nueva <= 0) {
-    carrito.splice(indice, 1);
-  } else {
-    item.cantidad = nueva;
+  if (item && item.tipoItem === 'TICKET') {
+    item.beneficiarioId = valor.trim();
   }
-
-  invalidarSolicitud();
-  renderCarrito();
 }
-
-
-function eliminarItem(indice) {
-  if (procesando) return;
-
-  carrito.splice(indice, 1);
-
-  invalidarSolicitud();
-  renderCarrito();
-}
-
-
-function vaciarCarrito() {
-  if (procesando) return;
-  if (!carrito.length) return;
-
-  if (!confirm('¿Quieres quitar todos los artículos del carrito?')) {
-    return;
-  }
-
-  carrito = [];
-
-  invalidarSolicitud();
-  renderCarrito();
-}
-
-
-/* =====================================================
-   RENDERIZAR CARRITO
-===================================================== */
 
 function renderCarrito() {
-  const contenedor = $('carrito');
+  const contenedor = document.getElementById('carrito');
+
+  const tieneTickets = carrito.some(item => item.tipoItem === 'TICKET');
+
+  document.getElementById('bloqueIdentificacion').classList.toggle(
+    'hidden', !tieneTickets
+  );
+
+  document.getElementById('bloquePagoSimple').classList.toggle(
+    'hidden', tieneTickets || carrito.length === 0
+  );
+
+  if (!tieneTickets) {
+    document.getElementById('nombreCliente').value = '';
+    document.getElementById('clienteId').value = '';
+    document.getElementById('medioPago').value = '';
+  }
+
+  if (tieneTickets) {
+    document.getElementById('medioPagoSimple').value = '';
+  }
 
   if (!carrito.length) {
     contenedor.innerHTML =
-      '<div class="vacio">Todavía no hay artículos agregados.</div>';
+      '<div class="cart-empty">Todavía no hay artículos en el carrito.</div>';
   } else {
-    contenedor.innerHTML = carrito.map((item, i) => `
-      <div class="carritoItem">
-        <div>
-          <div class="carritoNombre">
-            ${escapar(item.descripcion)}
+    contenedor.innerHTML = carrito.map(item => {
+      const subtotal = item.cantidad * item.precioUnitario;
+      const esTicket = item.tipoItem === 'TICKET';
+
+      return `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-name">${escaparHTML(item.descripcion)}</div>
+              <div class="cart-item-type">
+                ${esTicket ? 'TICKET' : item.tipoItem === 'VENTA' ? 'TIENDA' : 'ARRIENDO'}
+              </div>
+            </div>
+
+            <div class="cart-item-price">${formatoMoneda(subtotal)}</div>
           </div>
 
-          <div class="carritoDetalle">
+          <div class="cart-item-controls">
             ${
-              item.tipoItem === 'TICKET'
-                ? 'Ticket'
-                : item.operacion === 'ARRIENDO'
-                  ? 'Arriendo de equipo'
-                  : 'Venta de producto'
+              esTicket
+                ? '<span class="small-note">1 ticket · 1 beneficiario</span>'
+                : `
+                  <div class="quantity-control">
+                    <button onclick="cambiarCantidad('${item.uid}',-1)">−</button>
+                    <span>${item.cantidad}</span>
+                    <button onclick="cambiarCantidad('${item.uid}',1)">+</button>
+                  </div>
+                `
             }
-            · ${moneda(item.precioUnitario)} c/u
 
-            ${
-              item.beneficiarioId
-                ? '<br>Beneficiario: ' +
-                  escapar(item.beneficiarioId)
-                : ''
-            }
+            <button class="btn btn-danger" onclick="eliminarDelCarrito('${item.uid}')">
+              Quitar
+            </button>
           </div>
-        </div>
 
-        <div class="cantidadControl">
-          <button onclick="cambiarCantidad(${i}, -1)">−</button>
-          <span>${item.cantidad}</span>
-          <button onclick="cambiarCantidad(${i}, 1)">+</button>
+          ${
+            esTicket
+              ? `
+                <div class="beneficiary">
+                  <label>RUT DEL BENEFICIARIO REGISTRADO *</label>
+                  <input
+                    type="text"
+                    value="${escaparHTML(item.beneficiarioId)}"
+                    placeholder="RUT de la persona que utilizará este ticket"
+                    onchange="actualizarBeneficiario('${item.uid}',this.value)"
+                    oninput="actualizarBeneficiario('${item.uid}',this.value)"
+                  >
+                </div>
+              `
+              : ''
+          }
         </div>
-
-        <div class="subtotal">
-          ${moneda(item.precioUnitario * item.cantidad)}
-        </div>
-
-        <button
-          class="btnEliminar"
-          onclick="eliminarItem(${i})">
-          ×
-        </button>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
-  const total = carrito.reduce(
-    (suma, item) =>
-      suma + item.precioUnitario * item.cantidad,
+  const cantidad = carrito.reduce((total, item) => total + item.cantidad, 0);
+  const total = calcularTotal();
+
+  document.getElementById('cantidadCarrito').textContent =
+    cantidad + (cantidad === 1 ? ' artículo' : ' artículos');
+
+  document.getElementById('totalCompra').textContent = formatoMoneda(total);
+
+  document.getElementById('btnProcesar').disabled =
+    carrito.length === 0 || procesando;
+}
+
+function calcularTotal() {
+  return carrito.reduce(
+    (total, item) => total + item.cantidad * item.precioUnitario,
     0
   );
-
-  $('totalCompra').textContent = moneda(total);
 }
 
 
-function invalidarSolicitud() {
-  if (!procesando) {
-    solicitudActual = null;
+/* =========================================================
+   VALIDACIÓN
+========================================================= */
+
+function validarCompra() {
+  if (!carrito.length) {
+    return 'El carrito está vacío.';
   }
+
+  const tieneTickets = carrito.some(item => item.tipoItem === 'TICKET');
+
+  const responsable = document.getElementById('responsable').value.trim();
+
+  if (!responsable) {
+    return 'Debes ingresar el responsable de la venta.';
+  }
+
+  const medioPago = tieneTickets
+    ? document.getElementById('medioPago').value
+    : document.getElementById('medioPagoSimple').value;
+
+  if (!medioPago) {
+    return 'Debes seleccionar el medio de pago.';
+  }
+
+  if (tieneTickets) {
+    const nombreCliente = document.getElementById('nombreCliente').value.trim();
+
+    if (!nombreCliente) {
+      return 'Debes ingresar el nombre de quien paga los tickets.';
+    }
+
+    const ticketsSinBeneficiario = carrito.filter(item =>
+      item.tipoItem === 'TICKET' &&
+      !String(item.beneficiarioId || '').trim()
+    );
+
+    if (ticketsSinBeneficiario.length) {
+      return 'Debes asignar un RUT de beneficiario a cada ticket.';
+    }
+  }
+
+  if (calcularTotal() <= 0) {
+    return 'El total de la compra debe ser mayor que cero.';
+  }
+
+  return null;
 }
 
 
-/* =====================================================
-   CONFIRMAR COMPRA
-===================================================== */
+/* =========================================================
+   PROCESAR COMPRA
+========================================================= */
 
 async function confirmarCompra() {
   if (procesando) return;
 
-  const nombreCliente = $('nombreCliente').value.trim();
-  const clienteId = $('clienteId').value.trim();
-  const medioPago = $('medioPago').value;
-  const responsable = $('responsable').value.trim();
+  ocultarMensaje();
 
-  if (!nombreCliente) {
-    alert('Ingresa el nombre del comprador.');
-    $('nombreCliente').focus();
+  const errorValidacion = validarCompra();
+
+  if (errorValidacion) {
+    mostrarMensaje(errorValidacion, 'error');
     return;
   }
 
-  if (!medioPago) {
-    alert('Selecciona el medio de pago.');
-    $('medioPago').focus();
-    return;
-  }
+  const tieneTickets = carrito.some(item => item.tipoItem === 'TICKET');
 
-  if (!responsable) {
-    alert('Ingresa el responsable de la operación.');
-    $('responsable').focus();
-    return;
-  }
+  const medioPago = tieneTickets
+    ? document.getElementById('medioPago').value
+    : document.getElementById('medioPagoSimple').value;
 
-  if (!carrito.length) {
-    alert('El carrito está vacío.');
-    return;
-  }
-
-  if (
-    carrito.some(
-      i => i.tipoItem === 'TICKET' && !i.beneficiarioId
-    )
-  ) {
-    alert(
-      'Todos los tickets deben tener un beneficiario registrado.'
-    );
-    return;
-  }
-
-  const total = carrito.reduce(
-    (suma, item) =>
-      suma + item.precioUnitario * item.cantidad,
-    0
-  );
-
-  if (total <= 0) {
-    alert('El total de la compra debe ser mayor que cero.');
-    return;
-  }
-
-  if (!confirm(
-    '¿Confirmas esta compra?\n\n' +
-    'Total: ' + moneda(total) +
-    '\nArtículos: ' + carrito.length
-  )) {
-    return;
-  }
-
+  // Mantiene el mismo identificador si se reintenta una operación
+  // que falló desde el frontend.
   if (!solicitudActual) {
-    solicitudActual = crearSolicitudId();
+    solicitudActual = generarSolicitudId();
   }
 
   const payload = {
     solicitudId: solicitudActual,
-    clienteId: clienteId,
-    nombreCliente: nombreCliente,
+
+    clienteId: tieneTickets
+      ? document.getElementById('clienteId').value.trim()
+      : '',
+
+    nombreCliente: tieneTickets
+      ? document.getElementById('nombreCliente').value.trim()
+      : '',
+
     medioPago: medioPago,
-    responsable: responsable,
-    observaciones: $('observaciones').value.trim(),
+
+    responsable: document.getElementById('responsable').value.trim(),
+
+    observaciones: document.getElementById('observaciones').value.trim(),
 
     items: carrito.map(item => ({
       tipoItem: item.tipoItem,
@@ -1397,257 +1355,77 @@ async function confirmarCompra() {
       descripcion: item.descripcion,
       cantidad: item.cantidad,
       precioUnitario: item.precioUnitario,
-      beneficiarioId: item.beneficiarioId,
+
+      // Cada ticket conserva su propio beneficiario.
+      beneficiarioId: item.tipoItem === 'TICKET'
+        ? item.beneficiarioId.trim()
+        : '',
+
       operacion: item.operacion
     }))
   };
 
   procesando = true;
 
-  $('btnProcesar').disabled = true;
-  $('btnProcesar').textContent = 'PROCESANDO COMPRA...';
+  const boton = document.getElementById('btnProcesar');
+  boton.disabled = true;
+  boton.textContent = 'PROCESANDO...';
 
-  mostrarMensaje(
-    'Procesando compra. No cierres esta ventana.',
-    ''
-  );
+  mostrarMensaje('Procesando compra. No cierres esta pantalla.', 'info');
 
   try {
-    const resp = await llamarApiCompras(
-      'procesarCompraV2',
-      payload
-    );
-
-    const resultado = resp.data || resp;
+    const respuesta = await llamarApiCompras('procesarCompraV2', payload);
+    const resultado = desenvolverRespuesta(respuesta);
 
     mostrarMensaje(
-      'Compra registrada correctamente.\n' +
-      'ID: ' +
-      (
-        resultado.compraId ||
-        resultado.CompraId ||
-        'Registrada'
-      ),
-      'exito'
+      'Compra procesada correctamente.' +
+      (resultado?.compraId ? ' Folio: ' + resultado.compraId : ''),
+      'success'
     );
 
     carrito = [];
     solicitudActual = null;
 
+    document.getElementById('nombreCliente').value = '';
+    document.getElementById('clienteId').value = '';
+    document.getElementById('medioPago').value = '';
+    document.getElementById('medioPagoSimple').value = '';
+    document.getElementById('responsable').value = '';
+    document.getElementById('observaciones').value = '';
+
     renderCarrito();
 
-    $('nombreCliente').value = '';
-    $('clienteId').value = '';
-    $('medioPago').value = '';
-    $('observaciones').value = '';
+  } catch (error) {
+    console.error('Error procesando compra:', error);
 
-    await cargarCatalogos();
-
-  } catch (err) {
-    console.error('Error procesando compra:', err);
-
+    // No se borra el carrito ni el ID de solicitud.
+    // Así se evita perder la operación y se puede revisar/reintentar.
     mostrarMensaje(
-      'No se pudo confirmar el resultado de la operación.\n' +
-      'No vuelvas a iniciar otra compra. Conserva esta sesión ' +
-      'y solicita revisión.\n' +
-      (err && err.message ? err.message : ''),
+      'No se pudo confirmar la compra: ' + error.message +
+      ' El carrito se mantiene para evitar perder los datos. ' +
+      'Antes de volver a procesar, verifica que la compra no haya quedado registrada.',
       'error'
     );
 
-    /*
-      IMPORTANTE:
-      No se vacía el carrito ni se cambia solicitudActual.
-      Si el servidor procesó la compra pero falló la respuesta,
-      se conserva el mismo identificador para evitar duplicados.
-    */
-
   } finally {
     procesando = false;
-
-    $('btnProcesar').disabled = false;
-    $('btnProcesar').textContent = 'CONFIRMAR COMPRA';
+    boton.disabled = carrito.length === 0;
+    boton.textContent = 'PROCESAR COMPRA';
   }
 }
 
 
-/* =====================================================
-   IDENTIFICADOR DE SOLICITUD
-===================================================== */
-
-function crearSolicitudId() {
-  if (window.crypto && crypto.randomUUID) {
-    return 'SOL-' + crypto.randomUUID();
-  }
-
-  return 'SOL-' + Date.now() + '-' +
-    Math.random().toString(36).substring(2, 12);
-}
-
-
-/* =====================================================
-   MENSAJES Y FORMATO
-===================================================== */
-
-function mostrarMensaje(texto, tipo) {
-  $('mensaje').textContent = texto;
-  $('mensaje').className = 'mensaje ' + tipo;
-}
-
-
-function moneda(valor) {
-  return '$' + Math.round(numero(valor))
-    .toLocaleString('es-CL');
-}
-
-
-function escapar(texto) {
-  return String(texto ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[c]);
-}
-
-
-/* =====================================================
-   RELOJ
-===================================================== */
-
-function actualizarReloj() {
-  const ahora = new Date();
-
-  $('fechaActual').textContent =
-    '📅 ' + ahora.toLocaleDateString('es-CL', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-
-  $('horaActual').textContent =
-    '🕒 ' + ahora.toLocaleTimeString('es-CL');
-}
-
-
-/* =====================================================
-   DIAGNÓSTICO DE INTEGRIDAD HTML
-===================================================== */
-
-function diagnosticarHTMLComprasV2() {
-  const resultados = [];
-
-  function revisarElemento(id, obligatorio = true) {
-    const existe = document.getElementById(id) !== null;
-
-    resultados.push({
-      elemento: id,
-      estado: existe ? 'OK' : (obligatorio ? 'ERROR' : 'AVISO'),
-      detalle: existe
-        ? 'Elemento encontrado'
-        : 'No existe en index.html'
-    });
-  }
-
-  [
-    'catalogoTickets',
-    'catalogoTienda',
-    'catalogoArriendos',
-    'carrito',
-    'totalCompra',
-    'btnProcesar'
-  ].forEach(id => revisarElemento(id));
-
-  [
-    'estadoTickets',
-    'estadoTienda',
-    'estadoArriendos',
-    'buscarTicket',
-    'buscarProducto',
-    'buscarArriendo'
-  ].forEach(id => revisarElemento(id, false));
-
-  resultados.push({
-    elemento: 'API_URL_COMPRAS',
-    estado: API_URL_COMPRAS.endsWith('/exec') ? 'OK' : 'ERROR',
-    detalle: API_URL_COMPRAS
-  });
-
-  resultados.push({
-    elemento: 'llamarApiCompras',
-    estado: typeof llamarApiCompras === 'function' ? 'OK' : 'ERROR',
-    detalle: 'Función de conexión central'
-  });
-
-  document.querySelectorAll('[onclick]').forEach((elemento, i) => {
-    const evento = elemento.getAttribute('onclick');
-
-    const coincidencias = evento.match(
-      /(?:window\.)?([a-zA-Z_$][\w$]*)\s*\(/g
-    ) || [];
-
-    coincidencias.forEach(llamada => {
-      const nombre = llamada
-        .replace('window.', '')
-        .replace('(', '');
-
-      if (['if', 'for', 'while', 'switch'].includes(nombre)) {
-        return;
-      }
-
-      const existe = typeof window[nombre] === 'function';
-
-      resultados.push({
-        elemento: 'onclick #' + (i + 1) + ': ' + nombre,
-        estado: existe ? 'OK' : 'AVISO',
-        detalle: existe
-          ? 'Función disponible'
-          : 'No se encontró como función global'
-      });
-    });
-  });
-
-  const errores = resultados.filter(r => r.estado === 'ERROR');
-  const avisos = resultados.filter(r => r.estado === 'AVISO');
-
-  console.group('IRONWALL - TEST HTML COMPRAS V2');
-  console.table(resultados);
-  console.log('Elementos revisados:', resultados.length);
-  console.log('Errores:', errores.length);
-  console.log('Avisos:', avisos.length);
-  console.log(
-    errores.length === 0
-      ? 'ESTRUCTURA BÁSICA HTML: CORRECTA'
-      : 'ESTRUCTURA HTML: REQUIERE CORRECCIONES'
-  );
-  console.groupEnd();
-
-  return {
-    correcto: errores.length === 0,
-    errores,
-    avisos,
-    resultados
-  };
-}
-
-
-/* =====================================================
+/* =========================================================
    INICIO
-===================================================== */
+========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  actualizarReloj();
-  setInterval(actualizarReloj, 1000);
+  actualizarFechaHora();
+  setInterval(actualizarFechaHora, 30000);
 
   renderCarrito();
   cargarCatalogos();
 });
-
-window.addEventListener('load', () => {
-  diagnosticarHTMLComprasV2();
-});
-
 </script>
 
 </body>
