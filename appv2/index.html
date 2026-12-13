@@ -575,6 +575,7 @@ function cambiarTab(tab) {
   renderCatalogo();
 }
 
+
 function renderCatalogo() {
   const busqueda = normalizarTexto(
     document.getElementById('buscarCatalogo').value
@@ -586,11 +587,21 @@ function renderCatalogo() {
   if (tabActual === 'tickets') {
     lista = catalogos.servicios;
     tipo = 'TICKET';
+
   } else if (tabActual === 'tienda') {
-    lista = catalogos.productos;
+    lista = catalogos.productos.filter(item =>
+      normalizarTexto(
+        item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
+      ) === 'tienda'
+    );
     tipo = 'VENTA';
+
   } else {
-    lista = catalogos.productos;
+    lista = catalogos.productos.filter(item =>
+      normalizarTexto(
+        item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
+      ) === 'equipamiento'
+    );
     tipo = 'ARRIENDO';
   }
 
@@ -628,7 +639,8 @@ function renderCatalogo() {
       ? ''
       : 'Stock disponible: ' + stock;
 
-    const precioValido = Number.isFinite(precio) && (tipo === 'TICKET' ? precio >= 0 : precio > 0);
+    const precioValido = Number.isFinite(precio) &&
+      (tipo === 'TICKET' ? precio >= 0 : precio > 0);
 
     let detalle = '';
 
@@ -653,7 +665,7 @@ function renderCatalogo() {
     return `
       <article class="item-card">
         <div class="item-category">
-          ${tipo === 'TICKET' ? 'Ticket' : tipo === 'VENTA' ? 'Tienda' : 'Arriendo'}
+          ${tipo === 'TICKET' ? 'Ticket' : tipo === 'VENTA' ? 'Tienda' : 'Equipamiento'}
         </div>
 
         <div class="item-name">${escaparHTML(nombre)}</div>
@@ -663,7 +675,11 @@ function renderCatalogo() {
         </div>
 
         <div class="item-price">
-          ${precioValido ? (tipo === 'TICKET' && precio === 0 ? 'GRATUITO' : formatoMoneda(precio)): 'Precio no disponible'}
+          ${precioValido
+            ? (tipo === 'TICKET' && precio === 0
+                ? 'GRATUITO'
+                : formatoMoneda(precio))
+            : 'Precio no disponible'}
         </div>
 
         <button
@@ -677,6 +693,7 @@ function renderCatalogo() {
     `;
   }).join('');
 }
+
 
 
 /* =========================================================
