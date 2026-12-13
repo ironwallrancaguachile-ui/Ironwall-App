@@ -214,7 +214,46 @@
   align-items: start;
 }
 
+/* =========================================================
+   COMPRAS V2 - ESTADO VISUAL DE TARJETAS SELECCIONADAS
+========================================================= */
 
+/* Tarjeta seleccionada */
+.item-card.is-selected {
+  background: #eafafa !important;
+  border: 1.5px solid var(--turquoise) !important;
+  box-shadow: 0 2px 8px rgba(0, 150, 145, 0.13);
+  transition: background .2s, border .2s, box-shadow .2s;
+}
+
+/* Categoría de tarjeta seleccionada */
+.item-card.is-selected .item-category {
+  color: var(--turquoise-dark);
+}
+
+/* Botón con cantidad seleccionada */
+.item-card.is-selected .btn {
+  background: var(--navy);
+  color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Animación breve al seleccionar */
+@keyframes itemSeleccionado {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.item-card.is-added {
+  animation: itemSeleccionado .22s ease;
+}
     
   </style>
 </head>
