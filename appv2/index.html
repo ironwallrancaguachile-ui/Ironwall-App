@@ -596,11 +596,11 @@ if (tabActual === 'tickets') {
   );
   tipo = 'VENTA';
 
-} else if (tabActual === 'arriendos') {
+} else if (tabActual === 'arriendo') {
   lista = catalogos.productos.filter(item =>
     normalizarTexto(
       item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
-    ) === 'equipamiento'
+    ) === 'arriendo'
   );
   tipo = 'ARRIENDO';
 }
