@@ -677,13 +677,10 @@ function obtenerNombre(item) {
 ========================================================= */
 
 function obtenerPrecio(item, tipo) {
-
-  // Precio fijo de arriendo.
   if (tipo === 'ARRIENDO') {
     return 3000;
   }
 
-  // Tickets y tienda.
   return Number(
     item.precioVenta ??
     item.PrecioVenta ??
@@ -699,8 +696,6 @@ function obtenerPrecio(item, tipo) {
 ========================================================= */
 
 function obtenerStock(item) {
-
-  // El campo principal del inventario es stockActual.
   const valor =
     item.stockActual ??
     item.StockActual ??
@@ -720,6 +715,29 @@ function obtenerStock(item) {
   const stock = Number(valor);
 
   return Number.isFinite(stock) ? stock : null;
+}
+
+
+/* =========================================================
+   CANTIDAD SELECCIONADA POR ARTÍCULO
+========================================================= */
+
+function obtenerCantidadSeleccionada(codigo, tipo) {
+
+  const codigoBuscado = String(codigo);
+
+  return carrito.reduce((total, item) => {
+
+    if (
+      item.tipoItem !== tipo ||
+      String(item.codigo) !== codigoBuscado
+    ) {
+      return total;
+    }
+
+    return total + Number(item.cantidad || 0);
+
+  }, 0);
 }
 
 
@@ -771,23 +789,14 @@ function renderCatalogo() {
   let lista = [];
   let tipo = '';
 
-  // -----------------------------------------
   // TICKETS
-  // -----------------------------------------
-
   if (tabActual === 'tickets') {
-
     lista = catalogos.servicios;
     tipo = 'TICKET';
-
   }
 
-  // -----------------------------------------
   // TIENDA
-  // -----------------------------------------
-
   else if (tabActual === 'tienda') {
-
     lista = catalogos.productos.filter(item =>
       normalizarTexto(
         item.CategoriaFinanzas ??
@@ -797,15 +806,10 @@ function renderCatalogo() {
     );
 
     tipo = 'VENTA';
-
   }
 
-  // -----------------------------------------
   // ARRIENDOS
-  // -----------------------------------------
-
   else if (tabActual === 'arriendos') {
-
     lista = catalogos.productos.filter(item =>
       normalizarTexto(
         item.CategoriaFinanzas ??
@@ -817,10 +821,6 @@ function renderCatalogo() {
     tipo = 'ARRIENDO';
   }
 
-  // -----------------------------------------
-  // CONTENEDOR
-  // -----------------------------------------
-
   const contenedor = document.getElementById(
     tabActual === 'tickets'
       ? 'catalogoTickets'
@@ -828,10 +828,6 @@ function renderCatalogo() {
         ? 'catalogoTienda'
         : 'catalogoArriendos'
   );
-
-  // -----------------------------------------
-  // BÚSQUEDA
-  // -----------------------------------------
 
   const filtrados = lista.filter(item => {
 
@@ -845,16 +841,11 @@ function renderCatalogo() {
   });
 
   if (!filtrados.length) {
-
     contenedor.innerHTML =
       '<div class="empty-results">No hay artículos disponibles.</div>';
 
     return;
   }
-
-  // -----------------------------------------
-  // TARJETAS
-  // -----------------------------------------
 
   contenedor.innerHTML = filtrados.map(item => {
 
@@ -865,34 +856,22 @@ function renderCatalogo() {
 
     const esTicket = tipo === 'TICKET';
     const esVenta = tipo === 'VENTA';
-    const esArriendo = tipo === 'ARRIENDO';
 
-    // ---------------------------------------
     // STOCK VISIBLE
-    // ---------------------------------------
-
     let stockTexto = '';
 
     if (!esTicket) {
-
       stockTexto = stock === null
         ? 'Stock no disponible'
         : 'Unidades en inventario: ' + stock;
-
     }
 
-    // ---------------------------------------
-    // VALIDACIÓN DEL PRECIO
-    // ---------------------------------------
-
+    // VALIDAR PRECIO
     const precioValido =
       Number.isFinite(precio) &&
       (esTicket ? precio >= 0 : precio > 0);
 
-    // ---------------------------------------
     // DETALLES
-    // ---------------------------------------
-
     let detalle = '';
 
     if (esTicket) {
@@ -911,58 +890,54 @@ function renderCatalogo() {
       }
 
     } else {
-
-      // Tienda y arriendos muestran stock físico.
       detalle = escaparHTML(stockTexto);
-
     }
 
-    // ---------------------------------------
     // SIN STOCK
-    // ---------------------------------------
-
     const sinStock =
       !esTicket &&
       stock !== null &&
       stock <= 0;
 
-    // ---------------------------------------
     // CATEGORÍA
-    // ---------------------------------------
-
     const categoriaTexto = esTicket
       ? 'Ticket'
       : esVenta
         ? 'Tienda'
         : 'Arriendo';
 
-    // ---------------------------------------
-    // PRECIO VISIBLE
-    // ---------------------------------------
-
+    // PRECIO
     let precioTexto = 'Precio no disponible';
 
     if (precioValido) {
-
       precioTexto =
         esTicket && precio === 0
           ? 'GRATUITO'
           : formatoMoneda(precio);
-
     }
 
-    // ---------------------------------------
-    // BOTÓN
-    // ---------------------------------------
+    // CANTIDAD SELECCIONADA
+    const cantidadSeleccionada =
+      obtenerCantidadSeleccionada(codigo, tipo);
 
+    const seleccionado = cantidadSeleccionada > 0;
+
+    // BOTÓN
     const botonDeshabilitado =
       !precioValido || sinStock;
 
-    const botonTexto =
-      sinStock ? 'Sin stock' : '+';
+    const botonTexto = sinStock
+      ? 'Sin stock'
+      : seleccionado
+        ? cantidadSeleccionada
+        : '+';
 
     return `
-      <article class="item-card">
+      <article
+        class="item-card ${seleccionado ? 'is-selected' : ''}"
+        data-codigo="${escaparHTML(codigo)}"
+        data-tipo="${tipo}"
+      >
 
         <div class="item-category">
           ${categoriaTexto}
@@ -992,6 +967,38 @@ function renderCatalogo() {
     `;
 
   }).join('');
+}
+
+
+/* =========================================================
+   ANIMACIÓN DE TARJETA AGREGADA
+========================================================= */
+
+function animarTarjetaAgregada(codigo, tipo) {
+
+  const tarjetas = document.querySelectorAll(
+    '.item-card[data-codigo][data-tipo]'
+  );
+
+  tarjetas.forEach(tarjeta => {
+
+    if (
+      tarjeta.dataset.codigo === String(codigo) &&
+      tarjeta.dataset.tipo === tipo
+    ) {
+
+      // Reiniciar animación si se agrega varias veces.
+      tarjeta.classList.remove('is-added');
+
+      void tarjeta.offsetWidth;
+
+      tarjeta.classList.add('is-added');
+
+      setTimeout(() => {
+        tarjeta.classList.remove('is-added');
+      }, 300);
+    }
+  });
 }
 
 
@@ -1027,45 +1034,32 @@ function agregarAlCarrito(codigo, tipo) {
   const precio = obtenerPrecio(articulo, tipo);
   const stock = obtenerStock(articulo);
 
-  // -----------------------------------------
   // VALIDAR PRECIO
-  // -----------------------------------------
-
   if (
     !Number.isFinite(precio) ||
     (tipo === 'TICKET' ? precio < 0 : precio <= 0)
   ) {
-
     mostrarMensaje(
       'El artículo no tiene un precio válido.',
       'error'
     );
-
     return;
   }
 
-  // -----------------------------------------
   // VALIDAR EXISTENCIA FÍSICA
-  // -----------------------------------------
-
   if (
     tipo !== 'TICKET' &&
     stock !== null &&
     stock <= 0
   ) {
-
     mostrarMensaje(
       'No hay disponibilidad de este artículo.',
       'error'
     );
-
     return;
   }
 
-  // -----------------------------------------
   // TICKETS
-  // -----------------------------------------
-
   if (tipo === 'TICKET') {
 
     carrito.push({
@@ -1083,10 +1077,7 @@ function agregarAlCarrito(codigo, tipo) {
 
   }
 
-  // -----------------------------------------
   // TIENDA Y ARRIENDOS
-  // -----------------------------------------
-
   else {
 
     const operacion =
@@ -1101,25 +1092,20 @@ function agregarAlCarrito(codigo, tipo) {
     const cantidadActual =
       existente ? existente.cantidad : 0;
 
-    // Solo Tienda tiene límite de unidades por stock.
-    // Arriendos no descuenta ni limita inventario.
-
+    // Solo Tienda tiene límite por stock.
     if (
       stock !== null &&
       tipo === 'VENTA' &&
       cantidadActual + 1 > stock
     ) {
-
       mostrarMensaje(
         'No hay stock suficiente para agregar otra unidad.',
         'error'
       );
-
       return;
     }
 
     if (existente) {
-
       existente.cantidad++;
 
     } else {
@@ -1139,7 +1125,13 @@ function agregarAlCarrito(codigo, tipo) {
   }
 
   ocultarMensaje();
+
+  // Actualizar catálogo y carrito.
+  renderCatalogo();
   renderCarrito();
+
+  // Animar la tarjeta que se acaba de agregar.
+  animarTarjetaAgregada(codigo, tipo);
 }
 
 
@@ -1158,10 +1150,7 @@ function cambiarCantidad(uid, cambio) {
     return;
   }
 
-  // -----------------------------------------
   // SOLO LIMITAR TIENDA
-  // -----------------------------------------
-
   if (item.tipoItem === 'VENTA') {
 
     const articulo = buscarArticuloCatalogo(
@@ -1174,19 +1163,17 @@ function cambiarCantidad(uid, cambio) {
       : null;
 
     if (stock !== null && nuevaCantidad > stock) {
-
       mostrarMensaje(
         'La cantidad supera el stock disponible.',
         'error'
       );
-
       return;
     }
   }
 
-  // Arriendos no tienen límite de cantidad por stock.
   item.cantidad = nuevaCantidad;
 
+  renderCatalogo();
   renderCarrito();
 }
 
@@ -1200,10 +1187,16 @@ function eliminarDelCarrito(uid) {
 
   delete tokensBeneficiarios[uid];
 
+  const itemEliminado = carrito.find(
+    item => item.uid === uid
+  );
+
   carrito = carrito.filter(
     item => item.uid !== uid
   );
 
+  // Actualizar estado visual de las tarjetas.
+  renderCatalogo();
   renderCarrito();
 }
 
@@ -1754,8 +1747,6 @@ async function confirmarCompra() {
 
     solicitudId: solicitudActual,
 
-    // Se mantienen estas propiedades por compatibilidad
-    // con el backend existente.
     clienteId: '',
     nombreCliente: '',
 
@@ -1831,6 +1822,8 @@ async function confirmarCompra() {
     document.getElementById('responsable').value = '';
     document.getElementById('observaciones').value = '';
 
+    // Restablecer también el estado visual del catálogo.
+    renderCatalogo();
     renderCarrito();
 
   } catch (error) {
@@ -1873,6 +1866,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 </script>
+
 
 </body>
 </html>
