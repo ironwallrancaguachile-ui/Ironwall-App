@@ -120,32 +120,33 @@
       .item-card{padding:11px}.item-price{font-size:16px}
       .tab{flex:1;padding:10px 7px}
     }
-  /* =========================================================
-   COMPRAS V2 - TARJETAS COMPACTAS
+/* =========================================================
+   COMPRAS V2 - TARJETAS AJUSTADAS AL CONTENIDO
 ========================================================= */
 
 .item-card {
-  padding: 10px 11px !important;
-  gap: 5px !important;
-  min-height: 0 !important;
+  padding: 9px 11px !important;
+  gap: 0 !important;
+  min-height: unset !important;
   height: auto !important;
-  justify-content: flex-start;
-  border-radius: 10px;
+  justify-content: flex-start !important;
+  border-radius: 9px;
 }
 
 /* Categoría */
 .item-category {
-  font-size: 9px;
-  line-height: 1.2;
-  margin: 0;
+  font-size: 9px !important;
+  line-height: 1.1;
+  margin: 0 0 4px !important;
 }
 
 /* Nombre */
 .item-name {
-  font-size: 13px;
-  line-height: 1.25;
-  min-height: 0;
-  margin: 0;
+  font-size: 13px !important;
+  line-height: 1.2;
+  margin: 0 0 4px !important;
+  min-height: unset !important;
+  height: auto !important;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -153,32 +154,39 @@
   overflow-wrap: anywhere;
 }
 
-/* Detalles y stock */
+/* Stock y detalles */
 .item-detail {
-  font-size: 10px;
+  font-size: 10px !important;
   line-height: 1.2;
-  margin: 0;
+  margin: 0 0 3px !important;
 }
 
-/* Precio */
+/* Precio: ya no se empuja al fondo */
 .item-price {
-  font-size: 14px;
-  line-height: 1.2;
-  margin: 2px 0 0;
+  font-size: 15px !important;
+  line-height: 1.15;
+  margin: 3px 0 5px !important;
+  padding: 0 !important;
 }
 
-/* Agregar */
-.item-card .btn-primary {
+/* Botón agregar */
+.item-card .btn {
+  align-self: flex-end;
   width: auto;
-  min-width: 0;
   min-height: 0;
-  padding: 5px 10px;
-  font-size: 10px;
-  line-height: 1.2;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+  line-height: 1.1;
+  margin: 2px 0 0 !important;
   border-radius: 6px;
-  margin: 3px 0 0 auto;
-}    
+}
 
+/* Catálogo */
+.catalog-grid {
+  align-items: start;
+}
+
+    
   </style>
 </head>
 
