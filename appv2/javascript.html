@@ -580,4 +580,114 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCarrito();
   cargarCatalogos();
 });
+
+  
+/* =====================================================
+   TEST DE INTEGRIDAD HTML - COMPRAS V2
+   No modifica datos ni ejecuta compras.
+===================================================== */
+
+function diagnosticarHTMLComprasV2() {
+  const resultados = [];
+
+  function revisarElemento(id, obligatorio = true) {
+    const existe = document.getElementById(id) !== null;
+    resultados.push({
+      elemento: id,
+      estado: existe ? 'OK' : (obligatorio ? 'ERROR' : 'AVISO'),
+      detalle: existe
+        ? 'Elemento encontrado'
+        : 'No existe en index.html'
+    });
+  }
+
+  // Elementos principales de la interfaz
+  [
+    'catalogoTickets',
+    'catalogoTienda',
+    'catalogoArriendos',
+    'carrito',
+    'totalCompra',
+    'btnProcesar'
+  ].forEach(id => revisarElemento(id));
+
+  // Indicadores y búsquedas: opcionales según la versión instalada
+  [
+    'estadoTickets',
+    'estadoTienda',
+    'estadoArriendos',
+    'buscarTicket',
+    'buscarProducto',
+    'buscarArriendo'
+  ].forEach(id => revisarElemento(id, false));
+
+  // Verificar conexión con Google Apps Script
+  const googleDisponible =
+    typeof google !== 'undefined' &&
+    google.script &&
+    google.script.run;
+
+  resultados.push({
+    elemento: 'google.script.run',
+    estado: googleDisponible ? 'OK' : 'ERROR',
+    detalle: googleDisponible
+      ? 'Disponible'
+      : 'No está disponible'
+  });
+
+  // Revisar botones con eventos onclick
+  document.querySelectorAll('[onclick]').forEach((elemento, i) => {
+    const evento = elemento.getAttribute('onclick');
+    const coincidencias = evento.match(
+      /(?:window\.)?([a-zA-Z_$][\w$]*)\s*\(/g
+    ) || [];
+
+    coincidencias.forEach(llamada => {
+      const nombre = llamada
+        .replace('window.', '')
+        .replace('(', '');
+
+      if (['if', 'for', 'while', 'switch'].includes(nombre)) return;
+
+      const existe = typeof window[nombre] === 'function';
+
+      resultados.push({
+        elemento: 'onclick #' + (i + 1) + ': ' + nombre,
+        estado: existe ? 'OK' : 'AVISO',
+        detalle: existe
+          ? 'Función disponible'
+          : 'No se encontró como función global'
+      });
+    });
+  });
+
+  const errores = resultados.filter(r => r.estado === 'ERROR');
+  const avisos = resultados.filter(r => r.estado === 'AVISO');
+
+  console.group('IRONWALL - TEST HTML COMPRAS V2');
+  console.table(resultados);
+  console.log('Elementos revisados:', resultados.length);
+  console.log('Errores:', errores.length);
+  console.log('Avisos:', avisos.length);
+  console.log(
+    errores.length === 0
+      ? 'ESTRUCTURA BÁSICA HTML: CORRECTA'
+      : 'ESTRUCTURA HTML: REQUIERE CORRECCIONES'
+  );
+  console.groupEnd();
+
+  return {
+    correcto: errores.length === 0,
+    errores,
+    avisos,
+    resultados
+  };
+}
+
+// Ejecutar el test cuando el HTML esté cargado
+window.addEventListener('load', () => {
+  diagnosticarHTMLComprasV2();
+});
+
+  
 </script>
