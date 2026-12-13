@@ -584,26 +584,26 @@ function renderCatalogo() {
   let lista = [];
   let tipo = '';
 
-  if (tabActual === 'tickets') {
-    lista = catalogos.servicios;
-    tipo = 'TICKET';
+if (tabActual === 'tickets') {
+  lista = catalogos.servicios;
+  tipo = 'TICKET';
 
-  } else if (tabActual === 'tienda') {
-    lista = catalogos.productos.filter(item =>
-      normalizarTexto(
-        item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
-      ) === 'tienda'
-    );
-    tipo = 'VENTA';
+} else if (tabActual === 'tienda') {
+  lista = catalogos.productos.filter(item =>
+    normalizarTexto(
+      item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
+    ) === 'tienda'
+  );
+  tipo = 'VENTA';
 
-  } else {
-    lista = catalogos.productos.filter(item =>
-      normalizarTexto(
-        item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
-      ) === 'equipamiento'
-    );
-    tipo = 'ARRIENDO';
-  }
+} else if (tabActual === 'arriendos') {
+  lista = catalogos.productos.filter(item =>
+    normalizarTexto(
+      item.CategoriaFinanzas ?? item.categoriaFinanzas ?? ''
+    ) === 'equipamiento'
+  );
+  tipo = 'ARRIENDO';
+}
 
   const contenedor = document.getElementById(
     tabActual === 'tickets'
