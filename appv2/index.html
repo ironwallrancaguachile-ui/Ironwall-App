@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,675 +7,118 @@
   <title>Ironwall | Compras V2</title>
 
   <style>
-    @font-face {
-      font-family: 'Archivo Extra Condensed';
-      src: url("fonts/Archivo_ExtraCondensed-Regular.ttf");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Archivo Extra Condensed';
-      src: url("fonts/Archivo_ExtraCondensed-Bold.ttf");
-      font-weight: 700;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Boris;
-      src: url("fonts/BorisBlackBloxx.ttf");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Archivo;
-      src: url("fonts/Archivo-Regular.ttf");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Archivo;
-      src: url("fonts/Archivo-SemiBold.ttf");
-      font-weight: 600;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Archivo;
-      src: url("fonts/Archivo-Bold.ttf");
-      font-weight: 700;
-      font-display: swap;
-    }
-
-    :root {
-      --navy: #101e2c;
-      --navy2: #172b3d;
-      --turquoise: #27c5c0;
-      --turquoise-dark: #159c9a;
-      --bg: #edf2f5;
-      --white: #fff;
-      --text: #203040;
-      --muted: #748391;
-      --border: #dce5e9;
-      --red: #d94b54;
-      --green: #168b69;
-      --shadow: 0 8px 24px rgba(16,30,44,.08);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Archivo, sans-serif;
-      font-weight: 400;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    .header {
-      background: var(--navy);
-      color: white;
-      padding: 17px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: Boris, sans-serif;
-      font-size: 29px;
-      letter-spacing: 1px;
-    }
-
-    .brand span { color: var(--turquoise); }
-
-    .header-info {
-      color: #c4d1da;
-      font-size: 12px;
-      text-align: right;
-    }
-
-    .container {
-      max-width: 1450px;
-      margin: auto;
-      padding: 22px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 27px;
-      color: var(--navy);
-      text-transform: uppercase;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 390px;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .panel-head {
-      padding: 17px 19px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .panel-head h2 {
-      margin: 0;
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      color: var(--navy);
-      text-transform: uppercase;
-    }
-
-    .panel-body { padding: 18px; }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
-    }
-
-    .tab {
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--navy);
-      padding: 11px 17px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      transition: .15s;
-    }
-
-    .tab.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: white;
-    }
-
-    .tab:hover { border-color: var(--turquoise); }
-
-    .search {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      margin-bottom: 15px;
-      background: #fbfcfd;
-    }
-
-    .search:focus,
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--turquoise-dark);
-      box-shadow: 0 0 0 3px rgba(39,197,192,.12);
-      outline: none;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 12px;
-    }
-
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      min-height: 165px;
-      background: white;
-      transition: .15s;
-    }
-
-    .item-card:hover {
-      border-color: var(--turquoise);
-      transform: translateY(-2px);
-    }
-
-    .item-category {
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 14px;
-      color: var(--turquoise-dark);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
-
-    .item-name {
-      font-family: Archivo, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      margin: 9px 0 6px;
-      color: var(--navy);
-    }
-
-    .item-detail {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .item-price {
-      font-size: 19px;
-      font-weight: 700;
-      margin-top: auto;
-      padding-top: 13px;
-      color: var(--navy);
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 11px 15px;
-      cursor: pointer;
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      transition: .15s;
-    }
-
-    .btn-primary {
-      background: var(--turquoise);
-      color: var(--navy);
-    }
-
-    .btn-primary:hover { background: #52d8d2; }
-
-    .btn-dark {
-      background: var(--navy);
-      color: white;
-    }
-
-    .btn-dark:hover { background: var(--navy2); }
-
-    .btn-danger {
-      background: #fff0f0;
-      color: var(--red);
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-
-    .btn:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-    }
-
-    .item-card .btn { margin-top: 12px; }
-
-    .cart-count {
-      background: var(--turquoise);
-      color: var(--navy);
-      font-weight: 700;
-      border-radius: 20px;
-      padding: 5px 10px;
-      font-size: 11px;
-    }
-
-    .cart-empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 35px 12px;
-      font-size: 13px;
-    }
-
-    .cart-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cart-item {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 12px;
-    }
-
-    .cart-item-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cart-item-name {
-      font-family: Archivo, sans-serif;
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--navy);
-    }
-
-    .cart-item-type {
-      color: var(--muted);
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 4px;
-      text-transform: uppercase;
-    }
-
-    .cart-item-price {
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .cart-item-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .quantity-control {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .quantity-control button {
-      border: 1px solid var(--border);
-      background: white;
-      border-radius: 6px;
-      width: 27px;
-      height: 27px;
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    .quantity-control span {
-      min-width: 15px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .beneficiary {
-      margin-top: 12px;
-      padding-top: 11px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .beneficiary label {
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      display: block;
-      margin-bottom: 7px;
-    }
-
-    .beneficiary input {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 10px;
-      font-size: 12px;
-      background: white;
-    }
-
-    .beneficiary-search-wrap {
-      position: relative;
-    }
-
-    .beneficiary-hint {
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.4;
-      margin-top: 6px;
-    }
-
-    .beneficiary-results {
-      position: absolute;
-      z-index: 50;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      max-height: 210px;
-      overflow-y: auto;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 8px 22px rgba(16,30,44,.14);
-    }
-
-    .beneficiary-result {
-      display: block;
-      width: 100%;
-      border: 0;
-      border-bottom: 1px solid #edf1f3;
-      background: white;
-      padding: 10px 12px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--navy);
-    }
-
-    .beneficiary-result:last-child {
-      border-bottom: 0;
-    }
-
-    .beneficiary-result:hover {
-      background: #f0fbfa;
-    }
-
-    .beneficiary-result-name {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .beneficiary-result-code {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 3px;
-    }
-
-    .beneficiary-message {
-      padding: 11px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .beneficiary-selected {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px;
-      border: 1px solid #b9e9e6;
-      border-radius: 8px;
-      background: #f0fbfa;
-    }
-
-    .beneficiary-selected-info {
-      min-width: 0;
-    }
-
-    .beneficiary-selected-name {
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .beneficiary-selected-code {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 3px;
-    }
-
-    .beneficiary-change {
-      flex-shrink: 0;
-      border: 0;
-      background: transparent;
-      color: var(--turquoise-dark);
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 5px;
-    }
-
-    .section-ticket {
-      margin-bottom: 16px;
-      padding: 14px;
-      background: #f0fbfa;
-      border: 1px solid #b9e9e6;
-      border-radius: 9px;
-    }
-
-    .section-ticket h3 {
-      margin: 0 0 5px;
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--navy);
-      text-transform: uppercase;
-    }
-
-    .section-ticket p {
-      margin: 0 0 12px;
-      color: #547078;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .field { margin-bottom: 11px; }
-
-    .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      display: block;
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 10px;
-      font-size: 12px;
-      background: white;
-    }
-
-    .field textarea {
-      min-height: 60px;
-      resize: vertical;
-    }
-
-    .total-box {
-      background: var(--navy);
-      color: white;
-      padding: 17px;
-      border-radius: 9px;
-      margin-top: 15px;
-    }
-
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .total-label {
-      font-family: 'Archivo Extra Condensed', sans-serif;
-      font-size: 16px;
-      color: #c6d2dc;
-      font-weight: 700;
-    }
-
-    .total-value {
-      font-size: 25px;
-      font-weight: 700;
-    }
-
-    .btn-checkout {
-      width: 100%;
-      margin-top: 13px;
-      padding: 14px;
-      font-size: 17px;
-    }
-
-    .status {
-      margin-top: 12px;
-      padding: 11px;
-      border-radius: 8px;
-      font-size: 11px;
-      line-height: 1.5;
-      display: none;
-    }
-
-    .status.error {
-      display: block;
-      color: #9e3038;
-      background: #fff0f0;
-      border: 1px solid #f4c7ca;
-    }
-
-    .status.success {
-      display: block;
-      color: #126c50;
-      background: #eaf8f1;
-      border: 1px solid #b9e7d1;
-    }
-
-    .status.info {
-      display: block;
-      color: #285b79;
-      background: #eef7fc;
-      border: 1px solid #c8e1f0;
-    }
-
-    .loading, .empty-results {
-      text-align: center;
-      color: var(--muted);
-      padding: 30px 10px;
-      font-size: 12px;
-    }
-
-    .hidden { display: none !important; }
-
-    .small-note {
-      font-size: 10px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 1000px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .container { padding: 13px; }
-      .header { padding: 14px; }
-      .brand { font-size: 25px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .item-card { padding: 11px; }
-      .item-price { font-size: 16px; }
-      .tab { flex: 1; padding: 10px 7px; }
+    @font-face{font-family:'Archivo Extra Condensed';src:url("fonts/Archivo_ExtraCondensed-Regular.ttf");font-weight:400;font-display:swap}
+    @font-face{font-family:'Archivo Extra Condensed';src:url("fonts/Archivo_ExtraCondensed-Bold.ttf");font-weight:700;font-display:swap}
+    @font-face{font-family:Boris;src:url("fonts/BorisBlackBloxx.ttf");font-weight:400;font-display:swap}
+    @font-face{font-family:Archivo;src:url("fonts/Archivo-Regular.ttf");font-weight:400;font-display:swap}
+    @font-face{font-family:Archivo;src:url("fonts/Archivo-SemiBold.ttf");font-weight:600;font-display:swap}
+    @font-face{font-family:Archivo;src:url("fonts/Archivo-Bold.ttf");font-weight:700;font-display:swap}
+
+    :root{
+      --navy:#101e2c;--navy2:#172b3d;--turquoise:#27c5c0;
+      --turquoise-dark:#159c9a;--bg:#edf2f5;--white:#fff;
+      --text:#203040;--muted:#748391;--border:#dce5e9;
+      --red:#d94b54;--green:#168b69;--shadow:0 8px 24px rgba(16,30,44,.08)
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Archivo,sans-serif;font-weight:400}
+    button,input,select,textarea{font:inherit}
+
+    .header{background:var(--navy);color:white;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-family:Boris,sans-serif;font-size:29px;letter-spacing:1px}
+    .brand span{color:var(--turquoise)}
+    .header-info{color:#c4d1da;font-size:12px;text-align:right}
+    .container{max-width:1450px;margin:auto;padding:22px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    h1{margin:0;font-family:'Archivo Extra Condensed',sans-serif;font-weight:700;font-size:27px;color:var(--navy);text-transform:uppercase}
+    .subtitle{color:var(--muted);font-size:13px;margin-top:5px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
+    .panel{background:white;border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+    .panel-head{padding:17px 19px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .panel-head h2{margin:0;font-family:'Archivo Extra Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--navy);text-transform:uppercase}
+    .panel-body{padding:18px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+    .tab{border:1px solid var(--border);background:white;color:var(--navy);padding:11px 17px;border-radius:8px;cursor:pointer;font-family:'Archivo Extra Condensed',sans-serif;font-weight:700;font-size:15px;transition:.15s}
+    .tab.active{background:var(--navy);border-color:var(--navy);color:white}
+    .tab:hover{border-color:var(--turquoise)}
+    .search{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;outline:none;margin-bottom:15px;background:#fbfcfd}
+    .search:focus,input:focus,select:focus,textarea:focus{border-color:var(--turquoise-dark);box-shadow:0 0 0 3px rgba(39,197,192,.12);outline:none}
+    .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+    .item-card{border:1px solid var(--border);border-radius:10px;padding:15px;display:flex;flex-direction:column;min-height:165px;background:white;transition:.15s}
+    .item-card:hover{border-color:var(--turquoise);transform:translateY(-2px)}
+    .item-category{font-family:'Archivo Extra Condensed',sans-serif;font-size:14px;color:var(--turquoise-dark);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+    .item-name{font-family:Archivo,sans-serif;font-size:14px;font-weight:600;margin:9px 0 6px;color:var(--navy)}
+    .item-detail{font-size:11px;color:var(--muted);line-height:1.5}
+    .item-price{font-size:19px;font-weight:700;margin-top:auto;padding-top:13px;color:var(--navy)}
+    .btn{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-family:'Archivo Extra Condensed',sans-serif;font-weight:700;font-size:15px;transition:.15s}
+    .btn-primary{background:var(--turquoise);color:var(--navy)}
+    .btn-primary:hover{background:#52d8d2}
+    .btn-dark{background:var(--navy);color:white}
+    .btn-dark:hover{background:var(--navy2)}
+    .btn-danger{background:#fff0f0;color:var(--red);padding:7px 10px;font-size:13px}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .item-card .btn{margin-top:12px}
+    .cart-count{background:var(--turquoise);color:var(--navy);font-weight:700;border-radius:20px;padding:5px 10px;font-size:11px}
+    .cart-empty{text-align:center;color:var(--muted);padding:35px 12px;font-size:13px}
+    .cart-list{display:flex;flex-direction:column;gap:12px}
+    .cart-item{border:1px solid var(--border);border-radius:9px;padding:12px}
+    .cart-item-top{display:flex;justify-content:space-between;gap:10px}
+    .cart-item-name{font-family:Archivo,sans-serif;font-weight:600;font-size:13px;color:var(--navy)}
+    .cart-item-type{color:var(--muted);font-family:'Archivo Extra Condensed',sans-serif;font-size:13px;font-weight:700;margin-top:4px;text-transform:uppercase}
+    .cart-item-price{font-weight:700;font-size:13px;white-space:nowrap}
+    .cart-item-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+    .quantity-control{display:flex;align-items:center;gap:9px}
+    .quantity-control button{border:1px solid var(--border);background:white;border-radius:6px;width:27px;height:27px;cursor:pointer;font-weight:800}
+    .quantity-control span{min-width:15px;text-align:center;font-weight:700;font-size:12px}
+
+    .beneficiary{margin-top:12px;padding-top:11px;border-top:1px dashed var(--border)}
+    .beneficiary label{font-family:'Archivo Extra Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--navy);display:block;margin-bottom:7px}
+    .beneficiary input{width:100%;border:1px solid var(--border);border-radius:7px;padding:10px;font-size:12px;background:white}
+    .beneficiary-search-wrap{position:relative}
+    .beneficiary-hint{color:var(--muted);font-size:10px;line-height:1.4;margin-top:6px}
+    .beneficiary-results{position:absolute;z-index:50;top:calc(100% + 4px);left:0;right:0;max-height:210px;overflow-y:auto;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 22px rgba(16,30,44,.14)}
+    .beneficiary-result{display:block;width:100%;border:0;border-bottom:1px solid #edf1f3;background:white;padding:10px 12px;text-align:left;cursor:pointer;color:var(--navy)}
+    .beneficiary-result:last-child{border-bottom:0}
+    .beneficiary-result:hover{background:#f0fbfa}
+    .beneficiary-result-name{display:block;font-size:12px;font-weight:600}
+    .beneficiary-result-code{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+    .beneficiary-message{padding:11px;color:var(--muted);font-size:11px;line-height:1.4}
+    .beneficiary-selected{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #b9e9e6;border-radius:8px;background:#f0fbfa}
+    .beneficiary-selected-info{min-width:0}
+    .beneficiary-selected-name{color:var(--navy);font-size:12px;font-weight:700;overflow-wrap:anywhere}
+    .beneficiary-selected-code{color:var(--muted);font-size:10px;margin-top:3px}
+    .beneficiary-change{flex-shrink:0;border:0;background:transparent;color:var(--turquoise-dark);font-family:'Archivo Extra Condensed',sans-serif;font-size:14px;font-weight:700;cursor:pointer;padding:5px}
+
+    .section-ticket{margin-bottom:16px;padding:14px;background:#f0fbfa;border:1px solid #b9e9e6;border-radius:9px}
+    .section-ticket h3{margin:0 0 5px;font-family:'Archivo Extra Condensed',sans-serif;font-size:19px;font-weight:700;color:var(--navy);text-transform:uppercase}
+    .section-ticket p{margin:0 0 12px;color:#547078;font-size:11px;line-height:1.5}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field{margin-bottom:11px}
+    .field.full{grid-column:1/-1}
+    .field label{display:block;font-family:'Archivo Extra Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+    .field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:7px;padding:10px;font-size:12px;background:white}
+    .field textarea{min-height:60px;resize:vertical}
+    .total-box{background:var(--navy);color:white;padding:17px;border-radius:9px;margin-top:15px}
+    .total-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .total-label{font-family:'Archivo Extra Condensed',sans-serif;font-size:16px;color:#c6d2dc;font-weight:700}
+    .total-value{font-size:25px;font-weight:700}
+    .btn-checkout{width:100%;margin-top:13px;padding:14px;font-size:17px}
+    .status{margin-top:12px;padding:11px;border-radius:8px;font-size:11px;line-height:1.5;display:none}
+    .status.error{display:block;color:#9e3038;background:#fff0f0;border:1px solid #f4c7ca}
+    .status.success{display:block;color:#126c50;background:#eaf8f1;border:1px solid #b9e7d1}
+    .status.info{display:block;color:#285b79;background:#eef7fc;border:1px solid #c8e1f0}
+    .loading,.empty-results{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+    .hidden{display:none!important}
+    .small-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
+
+    @media(max-width:1000px){.layout{grid-template-columns:1fr}}
+    @media(max-width:600px){
+      .container{padding:13px}.header{padding:14px}.brand{font-size:25px}
+      .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .item-card{padding:11px}.item-price{font-size:16px}
+      .tab{flex:1;padding:10px 7px}
     }
   </style>
 </head>
@@ -740,43 +184,28 @@
           <div class="cart-empty">Todavía no hay artículos en el carrito.</div>
         </div>
 
+        <!-- DATOS PARA COMPRAS QUE INCLUYEN TICKETS -->
         <section id="bloqueIdentificacion" class="section-ticket hidden">
-          <h3>Identificación de la compra</h3>
+          <h3>Información de la compra</h3>
           <p>
-            Esta compra contiene tickets. Identifica a quien paga y asigna
-            cada ticket a su beneficiario registrado.
+            Selecciona el medio de pago y el responsable del staff.
+            Cada ticket debe tener asignado su propio beneficiario.
           </p>
 
-          <div class="form-grid">
-            <div class="field full">
-              <label for="nombreCliente">Nombre del comprador / pagador *</label>
-              <input id="nombreCliente" type="text" placeholder="Nombre de quien realiza el pago">
-            </div>
-
-            <div class="field">
-              <label for="clienteId">RUT del comprador (opcional)</label>
-              <input id="clienteId" type="text" placeholder="RUT">
-            </div>
-
-            <div class="field">
-              <label for="medioPago">Medio de pago *</label>
-              <select id="medioPago">
-                <option value="">Seleccionar...</option>
-                <option value="EFECTIVO">Efectivo</option>
-                <option value="TRANSFERENCIA">Transferencia</option>
-                <option value="DEBITO">Débito</option>
-                <option value="CREDITO">Crédito</option>
-                <option value="MERCADO PAGO">Mercado Pago</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="small-note">
-            El comprador puede pagar tickets para otras personas.
-            Cada ticket debe tener asignado su propio beneficiario registrado.
+          <div class="field">
+            <label for="medioPago">Medio de pago *</label>
+            <select id="medioPago">
+              <option value="">Seleccionar...</option>
+              <option value="EFECTIVO">Efectivo</option>
+              <option value="TRANSFERENCIA">Transferencia</option>
+              <option value="DEBITO">Débito</option>
+              <option value="CREDITO">Crédito</option>
+              <option value="MERCADO PAGO">Mercado Pago</option>
+            </select>
           </div>
         </section>
 
+        <!-- DATOS PARA COMPRAS SIN TICKETS -->
         <section id="bloquePagoSimple" class="hidden">
           <div class="field">
             <label for="medioPagoSimple">Medio de pago *</label>
@@ -791,9 +220,12 @@
           </div>
         </section>
 
+        <!-- RESPONSABLE ÚNICO PARA CUALQUIER TIPO DE COMPRA -->
         <div class="field">
-          <label for="responsable">Responsable de la venta *</label>
-          <input id="responsable" type="text" placeholder="Nombre del staff">
+          <label for="responsable">Responsable del staff *</label>
+          <select id="responsable">
+            <option value="">Cargando staff...</option>
+          </select>
         </div>
 
         <div class="field">
@@ -847,7 +279,6 @@ let tabActual = 'tickets';
 let solicitudActual = null;
 let procesando = false;
 
-// Control de búsquedas independientes por ticket.
 const temporizadoresBeneficiarios = {};
 const tokensBeneficiarios = {};
 
@@ -882,7 +313,6 @@ function escaparHTML(valor) {
   })[caracter]);
 }
 
-// Convierte valores en literales JavaScript seguros para atributos HTML.
 function argumentoJS(valor) {
   return escaparHTML(JSON.stringify(String(valor ?? '')));
 }
@@ -911,7 +341,6 @@ function actualizarFechaHora() {
 
 function extraerArray(objeto, claves) {
   if (Array.isArray(objeto)) return objeto;
-
   if (!objeto || typeof objeto !== 'object') return [];
 
   for (const clave of claves) {
@@ -992,7 +421,6 @@ async function llamarApiCompras(action, payload = {}) {
 
 async function cargarCatalogos(mostrarAviso = false) {
   const estado = document.getElementById('estadoCatalogo');
-
   estado.textContent = 'Cargando...';
 
   try {
@@ -1027,6 +455,44 @@ async function cargarCatalogos(mostrarAviso = false) {
 
     mostrarMensaje(
       'No fue posible cargar los catálogos: ' + error.message,
+      'error'
+    );
+  }
+}
+
+
+/* =========================================================
+   CARGA DE STAFF ACTIVO
+========================================================= */
+
+async function cargarStaff() {
+  const selector = document.getElementById('responsable');
+
+  selector.innerHTML = '<option value="">Cargando staff...</option>';
+
+  try {
+    const respuesta = await llamarApiCompras('listarStaffActivo');
+    const personal = desenvolverRespuesta(respuesta);
+
+    if (!Array.isArray(personal) || !personal.length) {
+      throw new Error('No hay personal activo disponible.');
+    }
+
+    selector.innerHTML = `
+      <option value="">Seleccionar staff...</option>
+      ${personal.map(nombre => `
+        <option value="${escaparHTML(nombre)}">${escaparHTML(nombre)}</option>
+      `).join('')}
+    `;
+
+  } catch (error) {
+    console.error('Error cargando staff:', error);
+
+    selector.innerHTML =
+      '<option value="">Error al cargar staff</option>';
+
+    mostrarMensaje(
+      'No fue posible cargar el staff: ' + error.message,
       'error'
     );
   }
@@ -1073,7 +539,9 @@ function obtenerPrecio(item, tipo) {
 }
 
 function obtenerStock(item) {
-  const valor = item.stock ?? item.Stock ?? item.disponibles ?? item.Disponibles;
+  const valor = item.stock ?? item.Stock ??
+    item.disponibles ?? item.Disponibles;
+
   return valor === undefined || valor === null || valor === ''
     ? null
     : Number(valor);
@@ -1104,7 +572,6 @@ function cambiarTab(tab) {
   );
 
   document.getElementById('buscarCatalogo').value = '';
-
   renderCatalogo();
 }
 
@@ -1246,8 +713,6 @@ function agregarAlCarrito(codigo, tipo) {
     return;
   }
 
-  // Los tickets se agregan individualmente para asignar
-  // un beneficiario distinto a cada uno.
   if (tipo === 'TICKET') {
     carrito.push({
       uid: generarSolicitudId(),
@@ -1261,6 +726,7 @@ function agregarAlCarrito(codigo, tipo) {
       busquedaBeneficiario: '',
       operacion: 'VENTA'
     });
+
   } else {
     const operacion = tipo === 'ARRIENDO' ? 'ARRIENDO' : 'VENTA';
 
@@ -1352,7 +818,6 @@ function buscarBeneficiarios(uid, termino) {
 
   termino = String(termino || '').trim();
 
-  // Al modificar el texto, se invalida cualquier selección anterior.
   item.beneficiarioId = '';
   item.beneficiarioNombre = '';
   item.busquedaBeneficiario = termino;
@@ -1381,9 +846,7 @@ function buscarBeneficiarios(uid, termino) {
   }
 
   resultados.innerHTML = `
-    <div class="beneficiary-message">
-      Buscando clientes...
-    </div>
+    <div class="beneficiary-message">Buscando clientes...</div>
   `;
   resultados.classList.remove('hidden');
 
@@ -1397,17 +860,13 @@ function buscarBeneficiarios(uid, termino) {
       const data = desenvolverRespuesta(respuesta);
       const lista = Array.isArray(data) ? data : [];
 
-      // Ignora respuestas antiguas si el usuario siguió escribiendo.
       if (tokensBeneficiarios[uid] !== token) return;
 
       const itemActual = carrito.find(elemento =>
         elemento.uid === uid && elemento.tipoItem === 'TICKET'
       );
 
-      if (
-        !itemActual ||
-        itemActual.busquedaBeneficiario !== termino
-      ) {
+      if (!itemActual || itemActual.busquedaBeneficiario !== termino) {
         return;
       }
 
@@ -1525,7 +984,9 @@ function limpiarBeneficiario(uid) {
 function renderCarrito() {
   const contenedor = document.getElementById('carrito');
 
-  const tieneTickets = carrito.some(item => item.tipoItem === 'TICKET');
+  const tieneTickets = carrito.some(
+    item => item.tipoItem === 'TICKET'
+  );
 
   document.getElementById('bloqueIdentificacion').classList.toggle(
     'hidden', !tieneTickets
@@ -1535,19 +996,10 @@ function renderCarrito() {
     'hidden', tieneTickets || carrito.length === 0
   );
 
-  if (!tieneTickets) {
-    document.getElementById('nombreCliente').value = '';
-    document.getElementById('clienteId').value = '';
-    document.getElementById('medioPago').value = '';
-  }
-
-  if (tieneTickets) {
-    document.getElementById('medioPagoSimple').value = '';
-  }
-
   if (!carrito.length) {
     contenedor.innerHTML =
       '<div class="cart-empty">Todavía no hay artículos en el carrito.</div>';
+
   } else {
     contenedor.innerHTML = carrito.map(item => {
       const subtotal = item.cantidad * item.precioUnitario;
@@ -1581,6 +1033,7 @@ function renderCarrito() {
               </div>
             </div>
           `;
+
         } else {
           bloqueBeneficiario = `
             <div class="beneficiary">
@@ -1654,13 +1107,15 @@ function renderCarrito() {
     }).join('');
   }
 
-  const cantidad = carrito.reduce((total, item) => total + item.cantidad, 0);
-  const total = calcularTotal();
+  const cantidad = carrito.reduce(
+    (total, item) => total + item.cantidad, 0
+  );
 
   document.getElementById('cantidadCarrito').textContent =
     cantidad + (cantidad === 1 ? ' artículo' : ' artículos');
 
-  document.getElementById('totalCompra').textContent = formatoMoneda(total);
+  document.getElementById('totalCompra').textContent =
+    formatoMoneda(calcularTotal());
 
   document.getElementById('btnProcesar').disabled =
     carrito.length === 0 || procesando;
@@ -1683,36 +1138,32 @@ function validarCompra() {
     return 'El carrito está vacío.';
   }
 
-  const tieneTickets = carrito.some(item => item.tipoItem === 'TICKET');
-
-  const responsable = document.getElementById('responsable').value.trim();
-
-  if (!responsable) {
-    return 'Debes ingresar el responsable de la venta.';
-  }
+  const tieneTickets = carrito.some(
+    item => item.tipoItem === 'TICKET'
+  );
 
   const medioPago = tieneTickets
     ? document.getElementById('medioPago').value
     : document.getElementById('medioPagoSimple').value;
 
+  const responsable = document.getElementById('responsable').value;
+
   if (!medioPago) {
     return 'Debes seleccionar el medio de pago.';
   }
 
+  if (!responsable) {
+    return 'Debes seleccionar al responsable del staff.';
+  }
+
   if (tieneTickets) {
-    const nombreCliente = document.getElementById('nombreCliente').value.trim();
-
-    if (!nombreCliente) {
-      return 'Debes ingresar el nombre de quien paga los tickets.';
-    }
-
     const ticketsSinBeneficiario = carrito.filter(item =>
       item.tipoItem === 'TICKET' &&
       !String(item.beneficiarioId || '').trim()
     );
 
     if (ticketsSinBeneficiario.length) {
-      return 'Debes buscar y seleccionar un cliente registrado para cada ticket.';
+      return 'Debes seleccionar un beneficiario para cada ticket.';
     }
   }
 
@@ -1740,14 +1191,16 @@ async function confirmarCompra() {
     return;
   }
 
-  const tieneTickets = carrito.some(item => item.tipoItem === 'TICKET');
+  const tieneTickets = carrito.some(
+    item => item.tipoItem === 'TICKET'
+  );
 
   const medioPago = tieneTickets
     ? document.getElementById('medioPago').value
     : document.getElementById('medioPagoSimple').value;
 
-  // Mantiene el mismo identificador si se reintenta una operación
-  // que falló desde el frontend.
+  const responsable = document.getElementById('responsable').value.trim();
+
   if (!solicitudActual) {
     solicitudActual = generarSolicitudId();
   }
@@ -1755,17 +1208,14 @@ async function confirmarCompra() {
   const payload = {
     solicitudId: solicitudActual,
 
-    clienteId: tieneTickets
-      ? document.getElementById('clienteId').value.trim()
-      : '',
-
-    nombreCliente: tieneTickets
-      ? document.getElementById('nombreCliente').value.trim()
-      : '',
+    // Ya no se identifica al comprador.
+    // Se mantienen las propiedades vacías por compatibilidad
+    // con el backend si todavía las contempla.
+    clienteId: '',
+    nombreCliente: '',
 
     medioPago: medioPago,
-
-    responsable: document.getElementById('responsable').value.trim(),
+    responsable: responsable,
 
     observaciones: document.getElementById('observaciones').value.trim(),
 
@@ -1776,7 +1226,7 @@ async function confirmarCompra() {
       cantidad: item.cantidad,
       precioUnitario: item.precioUnitario,
 
-      // Envía el ID del cliente seleccionado, no el texto escrito.
+      // Cada ticket conserva su beneficiario individual.
       beneficiarioId: item.tipoItem === 'TICKET'
         ? item.beneficiarioId.trim()
         : '',
@@ -1794,7 +1244,11 @@ async function confirmarCompra() {
   mostrarMensaje('Procesando compra. No cierres esta pantalla.', 'info');
 
   try {
-    const respuesta = await llamarApiCompras('procesarCompraV2', payload);
+    const respuesta = await llamarApiCompras(
+      'procesarCompraV2',
+      payload
+    );
+
     const resultado = desenvolverRespuesta(respuesta);
 
     mostrarMensaje(
@@ -1803,7 +1257,6 @@ async function confirmarCompra() {
       'success'
     );
 
-    // Limpia temporizadores y búsquedas pendientes.
     Object.keys(temporizadoresBeneficiarios).forEach(uid => {
       clearTimeout(temporizadoresBeneficiarios[uid]);
       delete temporizadoresBeneficiarios[uid];
@@ -1816,8 +1269,6 @@ async function confirmarCompra() {
     carrito = [];
     solicitudActual = null;
 
-    document.getElementById('nombreCliente').value = '';
-    document.getElementById('clienteId').value = '';
     document.getElementById('medioPago').value = '';
     document.getElementById('medioPagoSimple').value = '';
     document.getElementById('responsable').value = '';
@@ -1828,8 +1279,6 @@ async function confirmarCompra() {
   } catch (error) {
     console.error('Error procesando compra:', error);
 
-    // No se borra el carrito ni el ID de solicitud.
-    // Así se evita perder la operación y se puede revisar/reintentar.
     mostrarMensaje(
       'No se pudo confirmar la compra: ' + error.message +
       ' El carrito se mantiene para evitar perder los datos. ' +
@@ -1855,6 +1304,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderCarrito();
   cargarCatalogos();
+  cargarStaff();
 });
 </script>
 
