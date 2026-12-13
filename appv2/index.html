@@ -1087,16 +1087,19 @@ function agregarAlCarrito(codigo, tipo) {
     const cantidadActual =
       existente ? existente.cantidad : 0;
 
-    // Solo Tienda tiene límite por stock.
+    // Tienda y Arriendos respetan el límite de unidades disponibles.
+    // Esto NO descuenta inventario: solo limita la cantidad en el carrito.
     if (
       stock !== null &&
-      tipo === 'VENTA' &&
       cantidadActual + 1 > stock
     ) {
       mostrarMensaje(
-        'No hay stock suficiente para agregar otra unidad.',
+        tipo === 'ARRIENDO'
+          ? 'No hay suficientes unidades disponibles para este arriendo.'
+          : 'No hay stock suficiente para agregar otra unidad.',
         'error'
       );
+    
       return;
     }
 
@@ -1145,27 +1148,34 @@ function cambiarCantidad(uid, cambio) {
     return;
   }
 
-  // SOLO LIMITAR TIENDA
-  if (item.tipoItem === 'VENTA') {
-
+  // VALIDAR DISPONIBILIDAD PARA TIENDA Y ARRIENDOS
+  if (
+    item.tipoItem === 'VENTA' ||
+    item.tipoItem === 'ARRIENDO'
+  ) {
+  
     const articulo = buscarArticuloCatalogo(
       item.codigo,
-      'VENTA'
+      item.tipoItem
     );
-
+  
     const stock = articulo
       ? obtenerStock(articulo)
       : null;
-
+  
     if (stock !== null && nuevaCantidad > stock) {
+  
       mostrarMensaje(
-        'La cantidad supera el stock disponible.',
+        item.tipoItem === 'ARRIENDO'
+          ? 'No hay suficientes unidades disponibles para este arriendo.'
+          : 'La cantidad supera el stock disponible.',
         'error'
       );
+  
       return;
     }
   }
-
+  
   item.cantidad = nuevaCantidad;
 
   renderCatalogo();
