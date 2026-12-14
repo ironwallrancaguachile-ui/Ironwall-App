@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in Ironwall</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --fondo: #f4f6f7;
+    --blanco: #ffffff;
+    --oscuro: #172126;
+    --texto: #263238;
+    --secundario: #718096;
+    --borde: #e1e7ea;
+    --turquesa: #16a6a1;
+    --turquesa-oscuro: #087f7b;
+    --verde: #16834b;
+    --verde-fondo: #e8f6ee;
+    --rojo: #c0392b;
+    --rojo-fondo: #fdecea;
+    --amarillo: #a66b00;
+    --amarillo-fondo: #fff7df;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 50px;
+    background: var(--fondo);
+    color: var(--texto);
+  }
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  .encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .marca-icono {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--oscuro);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  .marca h1 {
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: .3px;
+  }
+
+  .marca p {
+    margin: 3px 0 0;
+    color: var(--secundario);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  .btn-home {
+    text-decoration: none;
+    color: var(--texto);
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .panel {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.025);
+  }
+
+  .titulo-seccion {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    color: var(--secundario);
+    margin: 0 0 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--secundario);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+  }
+
+  select,
+  input {
+    width: 100%;
+    padding: 13px;
+    font-size: 14px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: white;
+    color: var(--texto);
+    outline: none;
+  }
+
+  select:focus,
+  input:focus {
+    border-color: var(--turquesa);
+    box-shadow: 0 0 0 3px rgba(22,166,161,.10);
+  }
+
+  .grupo-busqueda {
+    margin-top: 17px;
+  }
+
+  .buscador {
+    display: flex;
+    gap: 8px;
+  }
+
+  .buscador input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    transition: .15s ease;
+  }
+
+  button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  .btn {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .btn-principal {
+    background: var(--oscuro);
+    color: white;
+  }
+
+  .btn-principal:hover {
+    background: #2a3a42;
+  }
+
+  .btn-turquesa {
+    background: var(--turquesa);
+    color: white;
+  }
+
+  .btn-turquesa:hover {
+    background: var(--turquesa-oscuro);
+  }
+
+  .btn-qr {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: #e8f7f6;
+    color: var(--turquesa-oscuro);
+    border: 1px solid #c7e9e7;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .btn-qr:hover {
+    background: #d9f1ef;
+  }
+
+  #zonaQR {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: #fafcfc;
+  }
+
+  #reader {
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  #reader video {
+    object-fit: cover !important;
+  }
+
+  .qr-acciones {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .btn-cerrar-qr {
+    background: #edf0f2;
+    color: var(--texto);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  #estadoQR {
+    text-align: center;
+    font-size: 12px;
+    color: var(--secundario);
+    margin: 8px 0;
+  }
+
+  #mensaje {
+    display: none;
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  #mensaje.exito {
+    display: block;
+    background: var(--verde-fondo);
+    border: 1px solid #b7e4c7;
+    color: var(--verde);
+  }
+
+  #mensaje.error {
+    display: block;
+    background: var(--rojo-fondo);
+    border: 1px solid #f5c6c0;
+    color: var(--rojo);
+  }
+
+  #mensaje.info {
+    display: block;
+    background: #edf6fa;
+    border: 1px solid #cfe5ef;
+    color: #28647c;
+  }
+
+  #resultado {
+    display: none;
+  }
+
+  .cliente-cabecera {
+    background: var(--oscuro);
+    color: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+
+  .cliente-etiqueta {
+    font-size: 10px;
+    color: #a9c1c7;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .cliente-nombre {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cliente-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 12px;
+    color: #c6d5d9;
+  }
+
+  .resumen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .resumen-card {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 13px;
+  }
+
+  .resumen-card .etiqueta {
+    font-size: 10px;
+    color: var(--secundario);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .5px;
+  }
+
+  .resumen-card .valor {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--oscuro);
+    margin-top: 5px;
+  }
+
+  .resumen-card .detalle {
+    font-size: 11px;
+    color: var(--secundario);
+    margin-top: 3px;
+  }
+
+  .pases-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .pases-titulo h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .contador-pases {
+    background: #e8f7f6;
+    color: var(--turquesa-oscuro);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .pase-card {
+    border: 1px solid var(--borde);
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 11px;
+    background: white;
+  }
+
+  .pase-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pase-nombre {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--oscuro);
+  }
+
+  .pase-estado {
+    background: var(--verde-fondo);
+    color: var(--verde);
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .pase-saldo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 13px;
+  }
+
+  .pase-saldo strong {
+    font-size: 34px;
+    line-height: 1;
+    color: var(--verde);
+    font-weight: 900;
+  }
+
+  .pase-saldo span {
+    font-size: 13px;
+    color: var(--secundario);
+    font-weight: 600;
+  }
+
+  .pase-texto-restantes {
+    font-size: 10px;
+    color: var(--secundario);
+    font-weight: 800;
+    letter-spacing: .6px;
+    margin-top: 5px;
+  }
+
+  .barra-fondo {
+    width: 100%;
+    height: 7px;
+    border-radius: 20px;
+    background: #edf0f2;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .barra-progreso {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--turquesa);
+  }
+
+  .pase-vencimiento {
+    font-size: 11px;
+    color: var(--secundario);
+    margin-top: 10px;
+  }
+
+  .btn-checkin {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    background: var(--verde);
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    margin-top: 14px;
+  }
+
+  .btn-checkin:hover {
+    background: #116b3d;
+  }
+
+  .sin-pases {
+    text-align: center;
+    background: var(--rojo-fondo);
+    border: 1px solid #f1c4be;
+    border-radius: 13px;
+    padding: 24px 16px;
+    margin-bottom: 14px;
+  }
+
+  .sin-pases .icono {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+
+  .sin-pases h3 {
+    margin: 0 0 7px;
+    color: var(--rojo);
+    font-size: 19px;
+  }
+
+  .sin-pases p {
+    margin: 0;
+    color: #8d4540;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .seccion-secundaria {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  .secundaria-titulo {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--secundario);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .visita-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f2f3;
+    font-size: 12px;
+  }
+
+  .visita-item:last-child {
+    border-bottom: none;
+  }
+
+  .visita-fecha {
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  .visita-hora {
+    color: var(--secundario);
+  }
+
+  .sin-info {
+    color: #98a3aa;
+    font-size: 12px;
+  }
+
+  .promo-item {
+    background: var(--amarillo-fondo);
+    border: 1px solid #f0dfa8;
+    border-radius: 9px;
+    padding: 10px;
+    margin-top: 7px;
+  }
+
+  .promo-nombre {
+    font-size: 12px;
+    font-weight: 800;
+    color: #805600;
+  }
+
+  .promo-detalle {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #806b3c;
+    margin-top: 4px;
+  }
+
+  .promo-vencimiento {
+    font-size: 10px;
+    color: #806b3c;
+    margin-top: 5px;
+  }
+
+  .promo-resumen {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .promo-punto {
+    width: 8px;
+    height: 8px;
+    background: #d69e20;
+    border-radius: 50%;
+  }
+
+  .sin-promo .promo-punto {
+    background: #aab3b9;
+  }
+
+  .acciones-finales {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .acciones-finales button {
+    flex: 1;
+  }
+
+  .btn-nuevo {
+    width: 100%;
+    background: var(--oscuro);
+    color: white;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .btn-secundario {
+    background: #edf0f2;
+    color: var(--texto);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .resultado-multiple {
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+    padding: 12px;
+    margin-top: 8px;
+    width: 100%;
+    background: white;
+    text-align: left;
+  }
+
+  .resultado-multiple:hover {
+    border-color: var(--turquesa);
+    background: #f5fbfb;
+  }
+
+  .resultado-multiple strong {
+    display: block;
+    font-size: 14px;
+    color: var(--texto);
+  }
+
+  .resultado-multiple span {
+    display: block;
+    color: var(--secundario);
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  .cargando {
+    text-align: center;
+    color: var(--secundario);
+    padding: 24px 10px;
+    font-size: 13px;
+  }
+
+  .pie {
+    text-align: center;
+    font-size: 10px;
+    color: #a0aab0;
+    margin-top: 24px;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 13px 11px 35px;
+    }
+
+    .panel {
+      padding: 14px;
+    }
+
+    .marca h1 {
+      font-size: 18px;
+    }
+
+    .cliente-nombre {
+      font-size: 21px;
+    }
+
+    .pase-saldo strong {
+      font-size: 32px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="encabezado">
+  <div class="marca">
+    <div class="marca-icono">I</div>
+    <div>
+      <h1>IRONWALL</h1>
+      <p>CONTROL DE INGRESO</p>
+    </div>
+  </div>
+
+  <a href="portal.html" class="btn-home">⌂ Home</a>
+</header>
+
+<section class="panel" id="panelBusqueda">
+
+  <h2 class="titulo-seccion">Identificación del cliente</h2>
+
+  <label for="staff">Validado por</label>
+  <select id="staff">
+    <option value="">-- Selecciona tu nombre --</option>
+  </select>
+
+  <div class="grupo-busqueda">
+    <label for="idManual">Buscar por nombre o código</label>
+
+    <div class="buscador">
+      <input
+        type="text"
+        id="idManual"
+        placeholder="Ej: IWR0001 o Juan Pérez"
+        autocomplete="off"
+      >
+      <button class="btn btn-principal" id="btnBuscar">
+        Buscar
+      </button>
+    </div>
+  </div>
+
+  <button class="btn-qr" id="btnAbrirQR">
+    ▦ &nbsp; LEER CÓDIGO QR
+  </button>
+
+  <div id="zonaQR">
+    <div id="estadoQR">Iniciando cámara...</div>
+    <div id="reader"></div>
+
+    <div class="qr-acciones">
+      <button class="btn-cerrar-qr" id="btnCerrarQR">
+        Cerrar lector
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<div id="mensaje"></div>
+
+<section id="resultado"></section>
+
+<button id="btnNuevoCliente" class="btn-nuevo" style="display:none;">
+  ← BUSCAR OTRO CLIENTE
+</button>
+
+<div class="pie">
+  IRONWALL · SISTEMA DE CHECK-IN
+</div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbz7SvOi2JmjpRtLACJNVvzFtWKKeo9wUitjriZjW-JgNqPeFVliydyVy3NuNT6yiOcRbQ/exec';
+
+  let scanner = null;
+  let scannerActivo = false;
+  let procesando = false;
+  let staffActual = '';
+
+  // =====================================================
+  // COMUNICACIÓN CON APPS SCRIPT
+  // =====================================================
+
+  function fetchConReintento(url, opciones, soloUnIntento) {
+    const TIEMPO_ESPERA_MS = soloUnIntento ? 20000 : 15000;
+    const intentos = soloUnIntento ? 1 : 2;
+
+    function intentar(intentosRestantes) {
+      const controlador = new AbortController();
+
+      const timeoutId = setTimeout(
+        () => controlador.abort(),
+        TIEMPO_ESPERA_MS
+      );
+
+      return fetch(
+        url,
+        Object.assign({}, opciones, { signal: controlador.signal })
+      )
+      .then(r => {
+        clearTimeout(timeoutId);
+        return r;
+      })
+      .catch(err => {
+        clearTimeout(timeoutId);
+
+        if (intentosRestantes > 1) {
+          return intentar(intentosRestantes - 1);
+        }
+
+        if (soloUnIntento) {
+          throw new Error(
+            'No pudimos confirmar si se guardó el ingreso. Revisa el estado antes de reintentar.'
+          );
+        }
+
+        throw new Error(
+          'El servidor está tardando en responder. Intenta nuevamente.'
+        );
+      });
+    }
+
+    return intentar(intentos);
+  }
+
+  function llamarApi(accion, payload, esEscritura) {
+    return fetchConReintento(
+      API_URL,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+          action: accion,
+          payload: payload
+        })
+      },
+      esEscritura
+    ).then(r => {
+      return r.text().then(texto => {
+        try {
+          return JSON.parse(texto);
+        } catch (e) {
+          throw new Error(
+            'El servidor respondió con un formato no válido.'
+          );
+        }
+      });
+    });
+  }
+
+  // =====================================================
+  // CACHE Y STAFF
+  // =====================================================
+
+  function guardarCache_(clave, datos) {
+    try {
+      localStorage.setItem(
+        clave,
+        JSON.stringify({
+          datos: datos,
+          guardado: Date.now()
+        })
+      );
+    } catch (e) {}
+  }
+
+  function leerCache_(clave) {
+    try {
+      const crudo = localStorage.getItem(clave);
+
+      if (!crudo) return null;
+
+      const parsed = JSON.parse(crudo);
+
+      if (
+        Date.now() - parsed.guardado >
+        12 * 60 * 60 * 1000
+      ) {
+        return null;
+      }
+
+      return parsed.datos;
+
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function cargarStaff() {
+    const select = document.getElementById('staff');
+
+    function pintarOpciones(nombres) {
+      const valorPrevio = select.value;
+
+      select.innerHTML =
+        '<option value="">-- Selecciona tu nombre --</option>';
+
+      nombres.forEach(nombre => {
+        const opt = document.createElement('option');
+        opt.value = nombre;
+        opt.textContent = nombre;
+        select.appendChild(opt);
+      });
+
+      if (valorPrevio && nombres.includes(valorPrevio)) {
+        select.value = valorPrevio;
+      }
+    }
+
+    const cache = leerCache_('staff_cache');
+
+    if (cache) {
+      pintarOpciones(cache);
+    }
+
+    llamarApi('listarStaff', {})
+      .then(resp => {
+        if (!resp.ok || !resp.data) return;
+
+        pintarOpciones(resp.data);
+        guardarCache_('staff_cache', resp.data);
+      })
+      .catch(() => {});
+  }
+
+  // =====================================================
+  // UTILIDADES
+  // =====================================================
+
+  function escaparHTML(valor) {
+    return String(valor == null ? '' : valor)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function numero(valor) {
+    const n = Number(valor);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function formatearFecha(valor) {
+    if (!valor) return '';
+
+    const texto = String(valor);
+
+    if (/^\d{4}-\d{2}-\d{2}/.test(texto)) {
+      const partes = texto.substring(0, 10).split('-');
+      return partes[2] + '/' + partes[1] + '/' + partes[0];
+    }
+
+    const fecha = new Date(valor);
+
+    if (isNaN(fecha.getTime())) return texto;
+
+    return fecha.toLocaleDateString('es-CL');
+  }
+
+  function formatearFechaHora(valor) {
+    if (!valor) return '';
+
+    const fecha = new Date(valor);
+
+    if (isNaN(fecha.getTime())) {
+      return String(valor);
+    }
+
+    return fecha.toLocaleString('es-CL', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  function calcularEdad(fechaNacimiento) {
+    if (!fechaNacimiento) return 'No registrada';
+
+    let nacimiento;
+
+    if (/^\d{4}-\d{2}-\d{2}/.test(String(fechaNacimiento))) {
+      const partes = String(fechaNacimiento)
+        .substring(0, 10)
+        .split('-');
+
+      nacimiento = new Date(
+        Number(partes[0]),
+        Number(partes[1]) - 1,
+        Number(partes[2])
+      );
+
+    } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(String(fechaNacimiento))) {
+      const partes = String(fechaNacimiento).split('/');
+
+      nacimiento = new Date(
+        Number(partes[2]),
+        Number(partes[1]) - 1,
+        Number(partes[0])
+      );
+
+    } else {
+      nacimiento = new Date(fechaNacimiento);
+    }
+
+    if (isNaN(nacimiento.getTime())) {
+      return 'No registrada';
+    }
+
+    const hoy = new Date();
+
+    if (nacimiento > hoy) {
+      return 'Fecha inválida';
+    }
+
+    let años = hoy.getFullYear() - nacimiento.getFullYear();
+    let meses = hoy.getMonth() - nacimiento.getMonth();
+
+    if (hoy.getDate() < nacimiento.getDate()) {
+      meses--;
+    }
+
+    if (meses < 0) {
+      años--;
+      meses += 12;
+    }
+
+    if (meses === 0) {
+      return años + ' años';
+    }
+
+    return años + ' años y ' + meses + ' meses';
+  }
+
+  function obtenerFechaNacimiento(cliente) {
+    return (
+      cliente['Fecha Nacimiento'] ||
+      cliente.fechaNacimiento ||
+      cliente.fecha_nacimiento ||
+      cliente.FechaNacimiento ||
+      cliente.nacimiento ||
+      ''
+    );
+  }
+
+  // =====================================================
+  // LECTOR QR: SOLO SE ACTIVA AL PRESIONAR EL BOTÓN
+  // =====================================================
+
+  async function abrirScanner() {
+    if (scannerActivo || procesando) return;
+
+    if (!validarStaff()) return;
+
+    const zona = document.getElementById('zonaQR');
+    const estado = document.getElementById('estadoQR');
+
+    zona.style.display = 'block';
+    estado.textContent = 'Solicitando acceso a la cámara...';
+
+    document.getElementById('btnAbrirQR').disabled = true;
+
+    try {
+      if (!window.Html5Qrcode) {
+        throw new Error('No se pudo cargar el lector QR.');
+      }
+
+      if (!scanner) {
+        scanner = new Html5Qrcode('reader');
+      }
+
+      await scanner.start(
+        { facingMode: 'environment' },
+        {
+          fps: 10,
+          qrbox: {
+            width: 220,
+            height: 220
+          },
+          aspectRatio: 1
+        },
+        decodedText => {
+          if (procesando) return;
+
+          detenerScanner();
+          procesarBusqueda(decodedText.trim());
+        },
+        () => {}
+      );
+
+      scannerActivo = true;
+      estado.textContent = 'Apunta la cámara al código QR del cliente.';
+
+    } catch (error) {
+      zona.style.display = 'block';
+
+      estado.textContent =
+        'No se pudo abrir la cámara. Puedes buscar al cliente manualmente.';
+
+      mostrarMensaje(
+        error.message || 'No se pudo acceder a la cámara.',
+        'error'
+      );
+
+    } finally {
+      document.getElementById('btnAbrirQR').disabled = false;
+    }
+  }
+
+  async function detenerScanner() {
+    if (!scanner || !scannerActivo) {
+      document.getElementById('zonaQR').style.display = 'none';
+      return;
+    }
+
+    try {
+      await scanner.stop();
+    } catch (e) {}
+
+    scannerActivo = false;
+
+    document.getElementById('zonaQR').style.display = 'none';
+    document.getElementById('btnAbrirQR').disabled = false;
+  }
+
+  document.getElementById('btnAbrirQR').addEventListener(
+    'click',
+    abrirScanner
+  );
+
+  document.getElementById('btnCerrarQR').addEventListener(
+    'click',
+    detenerScanner
+  );
+
+  // =====================================================
+  // BÚSQUEDA MANUAL Y QR
+  // =====================================================
+
+  function validarStaff() {
+    const staff = document.getElementById('staff').value.trim();
+
+    if (!staff) {
+      mostrarMensaje(
+        'Primero debes seleccionar tu nombre en "Validado por".',
+        'error'
+      );
+      return false;
+    }
+
+    staffActual = staff;
+    return true;
+  }
+
+  function buscarManual() {
+    const termino = document.getElementById('idManual').value.trim();
+
+    if (!termino) {
+      mostrarMensaje('Ingresa un nombre o código de cliente.', 'error');
+      return;
+    }
+
+    if (!validarStaff()) return;
+
+    detenerScanner();
+    procesarBusqueda(termino);
+  }
+
+  document.getElementById('btnBuscar').addEventListener(
+    'click',
+    buscarManual
+  );
+
+  document.getElementById('idManual').addEventListener(
+    'keydown',
+    function(e) {
+      if (e.key === 'Enter') {
+        buscarManual();
+      }
+    }
+  );
+
+  async function procesarBusqueda(termino) {
+    if (procesando) return;
+
+    if (!validarStaff()) return;
+
+    procesando = true;
+
+    document.getElementById('panelBusqueda').style.display = 'none';
+    document.getElementById('btnNuevoCliente').style.display = 'none';
+
+    mostrarCargando('Buscando cliente...');
+
+    try {
+      const resp = await llamarApi(
+        'buscarClientesPorTexto',
+        { termino: termino }
+      );
+
+      if (!resp.ok) {
+        throw new Error(resp.error || 'No se pudo buscar al cliente.');
+      }
+
+      const lista = resp.data || [];
+
+      if (lista.length === 0) {
+        mostrarMensaje(
+          'No encontramos clientes con el nombre o código ingresado.',
+          'error'
+        );
+
+        mostrarResultadoVacio();
+        return;
+      }
+
+      if (lista.length === 1) {
+        await cargarDetalleCheckin(lista[0].idCliente);
+        return;
+      }
+
+      renderResultadosMultiples(lista);
+
+    } catch (error) {
+      mostrarMensaje(error.message, 'error');
+      mostrarResultadoVacio();
+
+    } finally {
+      procesando = false;
+    }
+  }
+
+  // =====================================================
+  // RESULTADOS MÚLTIPLES
+  // =====================================================
+
+  function renderResultadosMultiples(lista) {
+    let html = `
+      <div class="panel">
+        <h2 class="titulo-seccion">
+          Selecciona el cliente correcto
+        </h2>
+    `;
+
+    lista.forEach(cliente => {
+      const nombre = (
+        (cliente.nombre || '') + ' ' +
+        (cliente.apellido || '')
+      ).trim() || 'Cliente sin nombre';
+
+      html += `
+        <button
+          class="resultado-multiple"
+          data-accion="seleccionar-cliente"
+          data-id="${escaparHTML(cliente.idCliente)}"
+        >
+          <strong>${escaparHTML(nombre)}</strong>
+          <span>Código: ${escaparHTML(cliente.idCliente)}</span>
+        </button>
+      `;
+    });
+
+    html += '</div>';
+
+    const resultado = document.getElementById('resultado');
+
+    resultado.innerHTML = html;
+    resultado.style.display = 'block';
+
+    document.getElementById('btnNuevoCliente').style.display = 'block';
+  }
+
+  document.getElementById('resultado').addEventListener(
+    'click',
+    function(e) {
+      const boton = e.target.closest(
+        '[data-accion="seleccionar-cliente"]'
+      );
+
+      if (!boton || procesando) return;
+
+      cargarDetalleDesdeSeleccion(boton.dataset.id);
+    }
+  );
+
+  async function cargarDetalleDesdeSeleccion(idCliente) {
+    if (procesando) return;
+
+    procesando = true;
+    mostrarCargando('Cargando ficha del cliente...');
+
+    try {
+      await cargarDetalleCheckin(idCliente);
+    } catch (error) {
+      mostrarMensaje(error.message, 'error');
+    } finally {
+      procesando = false;
+    }
+  }
+
+  // =====================================================
+  // CARGA DE DATOS DEL CLIENTE
+  // =====================================================
+
+  async function cargarDetalleCheckin(idCliente) {
+    mostrarCargando('Consultando pases y datos del cliente...');
+
+    const respuestaPases = await llamarApi(
+      'buscarClienteYPases',
+      { idCliente: idCliente }
+    );
+
+    if (!respuestaPases.ok) {
+      throw new Error(
+        respuestaPases.error || 'No se pudieron consultar los pases.'
+      );
+    }
+
+    const datos = respuestaPases.data || {};
+    const cliente = datos.cliente;
+
+    if (!cliente) {
+      throw new Error('No encontramos la ficha de este cliente.');
+    }
+
+    // La ficha completa aporta total de visitas e historial.
+    // Si esa consulta falla, se mantiene disponible el check-in.
+    let fichaCompleta = null;
+
+    try {
+      const respuestaFicha = await llamarApi(
+        'obtenerFichaCompleta',
+        { idCliente: idCliente }
+      );
+
+      if (
+        respuestaFicha.ok &&
+        respuestaFicha.data &&
+        respuestaFicha.data.cliente
+      ) {
+        fichaCompleta = respuestaFicha.data;
+      }
+    } catch (e) {
+      console.warn('No se pudo cargar el historial de visitas:', e);
+    }
+
+    renderPases(
+      cliente,
+      datos.pases || [],
+      datos.promociones || [],
+      fichaCompleta
+    );
+  }
+
+  // =====================================================
+  // VALIDACIÓN DE PASES
+  // =====================================================
+
+  function paseEsValido(pase) {
+    const usos = numero(pase.usosRestantes);
+
+    if (usos <= 0) return false;
+
+    if (pase.fechaVencimiento) {
+      const fechaTexto = String(pase.fechaVencimiento);
+      let vencimiento;
+
+      if (/^\d{4}-\d{2}-\d{2}/.test(fechaTexto)) {
+        const partes = fechaTexto.substring(0, 10).split('-');
+
+        vencimiento = new Date(
+          Number(partes[0]),
+          Number(partes[1]) - 1,
+          Number(partes[2]),
+          23, 59, 59
+        );
+      } else {
+        vencimiento = new Date(pase.fechaVencimiento);
+      }
+
+      if (
+        !isNaN(vencimiento.getTime()) &&
+        vencimiento < new Date()
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  // =====================================================
+  // RENDER PRINCIPAL DEL CLIENTE
+  // =====================================================
+
+  function renderPases(cliente, pases, promociones, fichaCompleta) {
+    fichaCompleta = fichaCompleta || {};
+
+    const nombre = (
+      (cliente.nombre || '') + ' ' +
+      (cliente.apellido || '')
+    ).trim();
+
+    const idCliente = cliente.idCliente || '';
+
+    const edad = calcularEdad(
+      obtenerFechaNacimiento(cliente)
+    );
+
+    const pasesValidos = (pases || []).filter(paseEsValido);
+
+    const totalVisitas = numero(
+      fichaCompleta.totalVisitas || 0
+    );
+
+    const promocionesVigentes = (promociones || []).filter(
+      promo => String(promo.estado || '').toUpperCase() === 'VIGENTE'
+    );
+
+    let html = '';
+
+    // CABECERA DEL CLIENTE
+    html += `
+      <div class="cliente-cabecera">
+        <div class="cliente-etiqueta">Cliente identificado</div>
+        <div class="cliente-nombre">${escaparHTML(nombre)}</div>
+
+        <div class="cliente-datos">
+          <span>Código: ${escaparHTML(idCliente)}</span>
+          <span>Edad: ${escaparHTML(edad)}</span>
+        </div>
+      </div>
+    `;
+
+    // RESUMEN
+    html += `
+      <div class="resumen-grid">
+        <div class="resumen-card">
+          <div class="etiqueta">Visitas acumuladas</div>
+          <div class="valor">${totalVisitas}</div>
+          <div class="detalle">Ingresos registrados</div>
+        </div>
+
+        <div class="resumen-card">
+          <div class="etiqueta">Promociones</div>
+          <div class="valor">${promocionesVigentes.length}</div>
+          <div class="detalle">
+            ${promocionesVigentes.length > 0
+              ? 'Beneficio(s) vigente(s)'
+              : 'Sin beneficios vigentes'}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // PASES
+    html += `
+      <div class="panel">
+        <div class="pases-titulo">
+          <h2>Pases disponibles</h2>
+          <span class="contador-pases">
+            ${pasesValidos.length} activo(s)
+          </span>
+        </div>
+    `;
+
+    if (pasesValidos.length === 0) {
+      html += `
+        <div class="sin-pases">
+          <div class="icono">!</div>
+          <h3>NO TIENE PASES VIGENTES</h3>
+          <p>
+            Este cliente no tiene pases disponibles para registrar
+            un nuevo ingreso.
+          </p>
+        </div>
+      `;
+
+    } else {
+      pasesValidos.forEach(pase => {
+        const restantes = numero(pase.usosRestantes);
+        const totales = numero(pase.usosTotales);
+
+        const porcentaje = totales > 0
+          ? Math.min(100, Math.max(0, (restantes / totales) * 100))
+          : 0;
+
+        const vencimiento = pase.fechaVencimiento
+          ? 'Vence: ' + formatearFecha(pase.fechaVencimiento)
+          : 'Sin fecha de vencimiento';
+
+        html += `
+          <div class="pase-card">
+
+            <div class="pase-superior">
+              <div class="pase-nombre">
+                ${escaparHTML(pase.nombreServicio || 'Pase')}
+              </div>
+              <span class="pase-estado">VIGENTE</span>
+            </div>
+
+            <div class="pase-saldo">
+              <strong>${restantes}</strong>
+              <span>/ ${totales} usos</span>
+            </div>
+
+            <div class="pase-texto-restantes">
+              USOS DISPONIBLES
+            </div>
+
+            <div class="barra-fondo">
+              <div
+                class="barra-progreso"
+                style="width:${porcentaje}%"
+              ></div>
+            </div>
+
+            <div class="pase-vencimiento">
+              ${escaparHTML(vencimiento)}
+            </div>
+
+            <button
+              class="btn-checkin"
+              data-accion="checkin"
+              data-cliente="${escaparHTML(idCliente)}"
+              data-pase="${escaparHTML(pase.idPase)}"
+            >
+              CONFIRMAR INGRESO
+            </button>
+
+          </div>
+        `;
+      });
+    }
+
+    html += '</div>';
+
+    // PROMOCIONES VIGENTES
+    html += `
+      <div class="seccion-secundaria">
+        <div class="secundaria-titulo">
+          Promociones y beneficios
+        </div>
+    `;
+
+    if (promocionesVigentes.length === 0) {
+      html += `
+        <div class="promo-resumen sin-promo">
+          <span class="promo-punto"></span>
+          No tiene promociones vigentes.
+        </div>
+      `;
+    } else {
+      promocionesVigentes.forEach(promo => {
+        const tipo = String(promo.tipo || '').toUpperCase();
+
+        const nombrePromo = tipo === 'CUMPLEANOS'
+          ? '🎂 Beneficio de cumpleaños'
+          : tipo === 'RECUPERACION'
+            ? '🔄 Beneficio de recuperación'
+            : 'Beneficio vigente';
+
+        html += `
+          <div class="promo-item">
+            <div class="promo-nombre">
+              ${nombrePromo}
+            </div>
+
+            <div class="promo-detalle">
+              ${escaparHTML(promo.beneficio || 'Promoción disponible')}
+            </div>
+
+            ${promo.vencimiento ? `
+              <div class="promo-vencimiento">
+                Válida hasta: ${escaparHTML(
+                  formatearFecha(promo.vencimiento)
+                )}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+    }
+
+    html += '</div>';
+
+    // ÚLTIMAS VISITAS
+    html += `
+      <div class="seccion-secundaria">
+        <div class="secundaria-titulo">
+          Últimas visitas
+        </div>
+    `;
+
+    const visitas = fichaCompleta.ultimasVisitas || [];
+
+    if (visitas.length === 0) {
+      html += `
+        <div class="sin-info">
+          No hay visitas anteriores registradas.
+        </div>
+      `;
+    } else {
+      visitas.slice(0, 5).forEach(visita => {
+        html += `
+          <div class="visita-item">
+            <span class="visita-fecha">
+              ${escaparHTML(formatearFechaHora(visita))}
+            </span>
+          </div>
+        `;
+      });
+    }
+
+    html += '</div>';
+
+    document.getElementById('resultado').innerHTML = html;
+    document.getElementById('resultado').style.display = 'block';
+
+    document.getElementById('btnNuevoCliente').style.display = 'block';
+  }
+
+  // =====================================================
+  // REGISTRAR CHECK-IN
+  // =====================================================
+
+  document.getElementById('resultado').addEventListener(
+    'click',
+    function(e) {
+      const boton = e.target.closest(
+        '[data-accion="checkin"]'
+      );
+
+      if (!boton || boton.disabled || procesando) return;
+
+      confirmar(
+        boton.dataset.cliente,
+        boton.dataset.pase,
+        boton
+      );
+    }
+  );
+
+  async function confirmar(idCliente, idPase, boton) {
+    if (procesando || boton.disabled) return;
+
+    if (!validarStaff()) return;
+
+    procesando = true;
+
+    boton.disabled = true;
+    boton.textContent = 'REGISTRANDO INGRESO...';
+
+    try {
+      const resp = await llamarApi(
+        'checkin',
+        {
+          idCliente: idCliente,
+          idPase: idPase,
+          validadoPor: staffActual
+        },
+        true
+      );
+
+      if (!resp.ok) {
+        throw new Error(
+          resp.error || 'No se pudo registrar el ingreso.'
+        );
+      }
+
+      const usosRestantes = resp.data
+        ? resp.data.usosRestantes
+        : '';
+
+      const mensajeExito =
+        '✓ INGRESO REGISTRADO CORRECTAMENTE.' +
+        (
+          usosRestantes !== ''
+            ? ' Quedan ' + usosRestantes + ' uso(s) disponibles.'
+            : ''
+        );
+
+      mostrarMensaje(mensajeExito, 'exito');
+
+      // Actualizar los pases y el saldo después del ingreso.
+      try {
+        await cargarDetalleCheckin(idCliente);
+      } catch (errorActualizacion) {
+        console.warn(
+          'Ingreso registrado, pero no se pudo actualizar la ficha:',
+          errorActualizacion
+        );
+      }
+
+      mostrarMensaje(mensajeExito, 'exito');
+
+      document.getElementById('mensaje').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    } catch (error) {
+      boton.disabled = false;
+      boton.textContent = 'CONFIRMAR INGRESO';
+
+      mostrarMensaje(error.message, 'error');
+
+    } finally {
+      procesando = false;
+    }
+  }
+
+  // =====================================================
+  // MENSAJES Y ESTADOS DE PANTALLA
+  // =====================================================
+
+  function mostrarMensaje(texto, tipo) {
+    const mensaje = document.getElementById('mensaje');
+
+    mensaje.className = tipo;
+    mensaje.textContent = texto;
+    mensaje.style.display = 'block';
+  }
+
+  function ocultarMensaje() {
+    const mensaje = document.getElementById('mensaje');
+
+    mensaje.className = '';
+    mensaje.textContent = '';
+    mensaje.style.display = 'none';
+  }
+
+  function mostrarCargando(texto) {
+    ocultarMensaje();
+
+    const resultado = document.getElementById('resultado');
+
+    resultado.style.display = 'block';
+    resultado.innerHTML = `
+      <div class="panel cargando">
+        ${escaparHTML(texto)}
+      </div>
+    `;
+  }
+
+  function mostrarResultadoVacio() {
+    const resultado = document.getElementById('resultado');
+
+    resultado.style.display = 'block';
+    resultado.innerHTML = '';
+    document.getElementById('btnNuevoCliente').style.display = 'block';
+  }
+
+  // =====================================================
+  // NUEVA BÚSQUEDA
+  // =====================================================
+
+  document.getElementById('btnNuevoCliente').addEventListener(
+    'click',
+    reiniciar
+  );
+
+  async function reiniciar() {
+    if (scannerActivo) {
+      await detenerScanner();
+    }
+
+    procesando = false;
+
+    document.getElementById('idManual').value = '';
+    document.getElementById('resultado').innerHTML = '';
+    document.getElementById('resultado').style.display = 'none';
+
+    document.getElementById('panelBusqueda').style.display = 'block';
+    document.getElementById('btnNuevoCliente').style.display = 'none';
+
+    ocultarMensaje();
+
+    document.getElementById('idManual').focus();
+  }
+
+  // =====================================================
+  // INICIALIZACIÓN
+  // =====================================================
+
+  // Importante: aquí NO se inicia la cámara.
+  // El lector QR solo se activa al presionar "LEER CÓDIGO QR".
+
+  cargarStaff();
+
+</script>
+
+</body>
+</html>
