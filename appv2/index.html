@@ -7,9 +7,7 @@
   <title>Ironwall | Compras V2</title>
 
   <style>
-    
-   
-    :root{
+  :root{
       --navy:#101e2c;--navy2:#172b3d;--turquoise:#27c5c0;
       --turquoise-dark:#159c9a;--bg:#edf2f5;--white:#fff;
       --text:#203040;--muted:#748391;--border:#dce5e9;
@@ -20,23 +18,38 @@
     body{margin:0;background:var(--bg);color:var(--text);font-family:Archivo,sans-serif;font-weight:400}
     button,input,select,textarea{font:inherit}
 
-    header img {
-    width: 180px !important; /* <-- REDUCIDO DE 240px A 180px */
-    max-width: 100%;
-    height: auto;
-    margin-right: 0;
-    margin-top: -10px;
-    margin-bottom: -30px; /* <--*/
-    transform: none;
-    display: block;
-  }
-
-    .header{background:var(--navy);color:white;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .brand{font-family:Boris,sans-serif;font-size:29px;letter-spacing:1px}
+    /* =========================================================
+       ENCABEZADO COMPACTO Y ALINEADO
+    ========================================================= */
+    .header{
+      background:var(--navy);color:white;padding:8px 20px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;min-height:52px;border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .header-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .header-logo{
+      height:32px;width:auto;max-width:110px;object-fit:contain;
+      display:block;flex-shrink:0
+    }
+    .header-titles{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+    .brand{
+      font-family:Boris,sans-serif;font-size:16px;letter-spacing:.6px;
+      line-height:1;white-space:nowrap
+    }
     .brand span{color:var(--turquoise)}
-    .header-info{color:#c4d1da;font-size:12px;text-align:right}
-    .container{max-width:1450px;margin:auto;padding:22px}
-    .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    .header h1{
+      margin:0;font-family:'Archivo Extra Condensed',sans-serif;font-weight:700;
+      font-size:16px;line-height:1;color:#dce6ee;text-transform:uppercase;
+      letter-spacing:.4px;white-space:nowrap
+    }
+    .header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .header-clock{
+      color:#b7c6d2;font-size:11px;white-space:nowrap;
+      font-variant-numeric:tabular-nums
+    }
+    .btn-compact{padding:6px 11px;font-size:13px;border-radius:6px}
+
+    .container{max-width:1450px;margin:auto;padding:18px 22px 22px}
     h1{margin:0;font-family:'Archivo Extra Condensed',sans-serif;font-weight:700;font-size:27px;color:var(--navy);text-transform:uppercase}
     .subtitle{color:var(--muted);font-size:13px;margin-top:5px}
     .layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
@@ -120,13 +133,19 @@
 
     @media(max-width:1000px){.layout{grid-template-columns:1fr}}
     @media(max-width:600px){
-      .container{padding:13px}.header{padding:14px}.brand{font-size:25px}
+      .header{padding:7px 12px;gap:8px}
+      .header-logo{height:26px;max-width:84px}
+      .brand{font-size:13px}
+      .header h1{font-size:13px}
+      .header-clock{display:none}
+      .container{padding:13px}
       .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
       .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .item-card{padding:11px}.item-price{font-size:16px}
       .tab{flex:1;padding:10px 7px}
     }
-
+   
+    
 /* =========================================================
    COMPRAS V2 - TARJETAS MINIMALISTAS HORIZONTALES
 ========================================================= */
@@ -276,24 +295,21 @@
 <body>
 
 <header class="header">
-  <div class="brand">IRONWALL Rancagua<br>
-    <span>Ventas</span></div>
-  <img src="img/logosn.png" alt="Logo Ironwall">   
-  <div class="header-info">
-    Sistema de ventas y arriendos<br>
-    <span id="fechaHora"></span>
+  <div class="header-left">
+    <img src="img/logosn.png" alt="Logo Ironwall" class="header-logo">
+    <div class="header-titles">
+      <div class="brand">IRONWALL Rancagua <span>· Ventas</span></div>
+      <h1>Nueva compra</h1>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span id="fechaHora" class="header-clock"></span>
+    <button class="btn btn-dark btn-compact" onclick="cargarCatalogos(true)">Actualizar</button>
   </div>
 </header>
 
 <main class="container">
-
-  <div class="topbar">
-    <div>
-      <h1>Nueva compra</h1>
-      <div class="subtitle">Agrega tickets, productos y arriendos en una sola operación.</div>
-    </div>
-    <button class="btn btn-dark" onclick="cargarCatalogos(true)">Actualizar catálogo</button>
-  </div>
 
   <div class="layout">
 
