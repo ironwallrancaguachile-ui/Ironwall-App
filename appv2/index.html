@@ -1061,6 +1061,7 @@ function buscarBeneficiarios(uid, termino) {
   item.beneficiarioId = '';
   item.beneficiarioNombre = '';
   item.promociones = [];
+  item.promocionesCargando = false;
   item.busquedaBeneficiario = termino;
 
   const resultados = document.getElementById(
@@ -1098,8 +1099,8 @@ function buscarBeneficiarios(uid, termino) {
         { termino: termino }
       );
 
-      const data = desenvolverRespuesta(respuesta);
-      const lista = Array.isArray(data) ? data : [];
+      const lista = desenvolverRespuesta(respuesta);
+      const clientes = Array.isArray(lista) ? lista : [];
 
       if (tokensBeneficiarios[uid] !== token) return;
 
@@ -1118,7 +1119,7 @@ function buscarBeneficiarios(uid, termino) {
 
       if (!contenedor) return;
 
-      if (!lista.length) {
+      if (!clientes.length) {
         contenedor.innerHTML = `
           <div class="beneficiary-message">
             No se encontraron clientes con ese nombre o código.
@@ -1128,21 +1129,12 @@ function buscarBeneficiarios(uid, termino) {
         return;
       }
 
-      contenedor.innerHTML = lista.map(cliente => {
+      contenedor.innerHTML = clientes.map(cliente => {
         const id = String(cliente.idCliente ?? '');
         const nombre = String(cliente.nombre ?? '');
         const apellido = String(cliente.apellido ?? '');
+
         const nombreCompleto = (nombre + ' ' + apellido).trim();
-
-        /* Solo se muestran promociones vigentes. */
-        const promociones = Array.isArray(cliente.promociones)
-          ? cliente.promociones.filter(promo =>
-              String(promo.estado || '').trim().toUpperCase() === 'VIGENTE'
-            )
-          : [];
-
-        /* Se transportan al seleccionar el beneficiario. */
-        const promocionesJson = JSON.stringify(promociones);
 
         return `
           <button
@@ -1153,8 +1145,7 @@ function buscarBeneficiarios(uid, termino) {
               ${argumentoJS(uid)},
               ${argumentoJS(id)},
               ${argumentoJS(nombre)},
-              ${argumentoJS(apellido)},
-              ${argumentoJS(promocionesJson)}
+              ${argumentoJS(apellido)}
             )"
           >
             <span class="beneficiary-result-name">
@@ -1164,8 +1155,6 @@ function buscarBeneficiarios(uid, termino) {
             <span class="beneficiary-result-code">
               ${escaparHTML(id)}
             </span>
-
-            ${renderIndicadoresPromociones(promociones)}
           </button>
         `;
       }).join('');
