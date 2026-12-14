@@ -1053,7 +1053,6 @@ function buscarArticuloCatalogo(codigo, tipo) {
   );
 }
 
-
 function agregarAlCarrito(codigo, tipo) {
 
   const articulo = buscarArticuloCatalogo(codigo, tipo);
@@ -1119,8 +1118,11 @@ function agregarAlCarrito(codigo, tipo) {
     const operacion =
       tipo === 'ARRIENDO' ? 'ARRIENDO' : 'VENTA';
 
+    // El tipo de artículo siempre es PRODUCTO.
+    const tipoItem = 'PRODUCTO';
+
     const existente = carrito.find(item =>
-      item.tipoItem === tipo &&
+      item.tipoItem === tipoItem &&
       item.codigo === String(codigo) &&
       item.operacion === operacion
     );
@@ -1128,8 +1130,7 @@ function agregarAlCarrito(codigo, tipo) {
     const cantidadActual =
       existente ? existente.cantidad : 0;
 
-    // Tienda y Arriendos respetan el límite de unidades disponibles.
-    // Esto NO descuenta inventario: solo limita la cantidad en el carrito.
+    // Validar unidades disponibles sin descontar inventario.
     if (
       stock !== null &&
       cantidadActual + 1 > stock
@@ -1140,18 +1141,18 @@ function agregarAlCarrito(codigo, tipo) {
           : 'No hay stock suficiente para agregar otra unidad.',
         'error'
       );
-    
       return;
     }
 
     if (existente) {
+
       existente.cantidad++;
 
     } else {
 
       carrito.push({
         uid: generarSolicitudId(),
-        tipoItem: tipo,
+        tipoItem: tipoItem,
         codigo: String(codigo),
         descripcion: nombre,
         cantidad: 1,
@@ -1169,9 +1170,10 @@ function agregarAlCarrito(codigo, tipo) {
   renderCatalogo();
   renderCarrito();
 
-  // Animar la tarjeta que se acaba de agregar.
+  // Animar tarjeta agregada.
   animarTarjetaAgregada(codigo, tipo);
 }
+
 
 
 function cambiarCantidad(uid, cambio) {
