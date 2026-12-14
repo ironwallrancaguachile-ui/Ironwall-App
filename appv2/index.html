@@ -7,7 +7,7 @@
   <title>Ironwall | Compras V2</title>
 
   <style>
-  :root{
+    :root{
       --navy:#101e2c;--navy2:#172b3d;--turquoise:#27c5c0;
       --turquoise-dark:#159c9a;--bg:#edf2f5;--white:#fff;
       --text:#203040;--muted:#748391;--border:#dce5e9;
@@ -18,9 +18,6 @@
     body{margin:0;background:var(--bg);color:var(--text);font-family:Archivo,sans-serif;font-weight:400}
     button,input,select,textarea{font:inherit}
 
-    /* =========================================================
-       ENCABEZADO COMPACTO Y ALINEADO
-    ========================================================= */
     .header{
       background:var(--navy);color:white;padding:8px 20px;
       display:flex;align-items:center;justify-content:space-between;
@@ -101,7 +98,7 @@
     .beneficiary input{width:100%;border:1px solid var(--border);border-radius:7px;padding:10px;font-size:12px;background:white}
     .beneficiary-search-wrap{position:relative}
     .beneficiary-hint{color:var(--muted);font-size:10px;line-height:1.4;margin-top:6px}
-    .beneficiary-results{position:absolute;z-index:50;top:calc(100% + 4px);left:0;right:0;max-height:210px;overflow-y:auto;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 22px rgba(16,30,44,.14)}
+    .beneficiary-results{position:absolute;z-index:50;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow-y:auto;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 22px rgba(16,30,44,.14)}
     .beneficiary-result{display:block;width:100%;border:0;border-bottom:1px solid #edf1f3;background:white;padding:10px 12px;text-align:left;cursor:pointer;color:var(--navy)}
     .beneficiary-result:last-child{border-bottom:0}
     .beneficiary-result:hover{background:#f0fbfa}
@@ -109,10 +106,29 @@
     .beneficiary-result-code{display:block;color:var(--muted);font-size:10px;margin-top:3px}
     .beneficiary-message{padding:11px;color:var(--muted);font-size:11px;line-height:1.4}
     .beneficiary-selected{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #b9e9e6;border-radius:8px;background:#f0fbfa}
-    .beneficiary-selected-info{min-width:0}
+    .beneficiary-selected-info{min-width:0;flex:1}
     .beneficiary-selected-name{color:var(--navy);font-size:12px;font-weight:700;overflow-wrap:anywhere}
     .beneficiary-selected-code{color:var(--muted);font-size:10px;margin-top:3px}
     .beneficiary-change{flex-shrink:0;border:0;background:transparent;color:var(--turquoise-dark);font-family:'Archivo Extra Condensed',sans-serif;font-size:14px;font-weight:700;cursor:pointer;padding:5px}
+
+    /* INDICADORES DE PROMOCIONES */
+    .beneficiary-promotions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:5px;
+      margin-top:7px;
+    }
+    .promo-indicator{
+      display:inline-flex;
+      align-items:center;
+      padding:4px 7px;
+      border-radius:5px;
+      font-size:10px;
+      font-weight:700;
+      line-height:1.2;
+    }
+    .promo-cumple{background:#fff3d8;color:#946000}
+    .promo-recuperacion{background:#e5f4ff;color:#17618a}
 
     .section-ticket{margin-bottom:16px;padding:14px;background:#f0fbfa;border:1px solid #b9e9e6;border-radius:9px}
     .section-ticket h3{margin:0 0 5px;font-family:'Archivo Extra Condensed',sans-serif;font-size:19px;font-weight:700;color:var(--navy);text-transform:uppercase}
@@ -149,151 +165,59 @@
       .item-card{padding:11px}.item-price{font-size:16px}
       .tab{flex:1;padding:10px 7px}
     }
-   
-    
-/* =========================================================
-   COMPRAS V2 - TARJETAS MINIMALISTAS HORIZONTALES
-========================================================= */
 
-.item-card {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 30px;
-  grid-template-rows: auto auto auto auto;
-  column-gap: 9px !important;
-  row-gap: 2px !important;
-  align-items: center;
+    /* TARJETAS MINIMALISTAS HORIZONTALES */
+    .item-card{
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr) 30px;
+      grid-template-rows:auto auto auto auto;
+      column-gap:9px!important;
+      row-gap:2px!important;
+      align-items:center;
+      padding:9px 10px!important;
+      min-height:0!important;
+      height:auto!important;
+      border-radius:9px;
+    }
+    .item-category{grid-column:1;grid-row:1;font-size:9px!important;line-height:1.1;margin:0!important}
+    .item-name{
+      grid-column:1;grid-row:2;font-size:13px!important;line-height:1.2;
+      margin:2px 0!important;min-height:0!important;height:auto!important;
+      display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+      overflow:hidden;overflow-wrap:anywhere
+    }
+    .item-detail{grid-column:1;grid-row:3;font-size:10px!important;line-height:1.2;margin:0!important}
+    .item-price{grid-column:1;grid-row:4;font-size:14px!important;line-height:1.15;margin:3px 0 0!important;padding:0!important}
+    .item-card .btn{
+      grid-column:2;grid-row:1/5;align-self:center;justify-self:center;
+      width:29px;height:29px;min-height:29px;padding:0!important;
+      display:flex;align-items:center;justify-content:center;
+      font-family:Archivo,sans-serif;font-size:19px!important;line-height:1;
+      font-weight:600;margin:0!important;border-radius:7px
+    }
+    .catalog-grid{align-items:start}
 
-  padding: 9px 10px !important;
-  min-height: 0 !important;
-  height: auto !important;
-  border-radius: 9px;
-}
+    .item-card.is-selected{
+      background:#eafafa!important;border:1.5px solid var(--turquoise)!important;
+      box-shadow:0 2px 8px rgba(0,150,145,.13);
+      transition:background .2s,border .2s,box-shadow .2s
+    }
+    .item-card.is-selected .item-category{color:var(--turquoise-dark)}
+    .item-card.is-selected .btn{
+      background:var(--navy);color:white;
+      box-shadow:0 2px 5px rgba(0,0,0,.15)
+    }
+    @keyframes itemSeleccionado{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.015)}
+      100%{transform:scale(1)}
+    }
+    .item-card.is-added{animation:itemSeleccionado .22s ease}
 
-/* Categoría */
-.item-category {
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 9px !important;
-  line-height: 1.1;
-  margin: 0 !important;
-}
-
-/* Nombre */
-.item-name {
-  grid-column: 1;
-  grid-row: 2;
-  font-size: 13px !important;
-  line-height: 1.2;
-  margin: 2px 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
-
-/* Stock y detalles */
-.item-detail {
-  grid-column: 1;
-  grid-row: 3;
-  font-size: 10px !important;
-  line-height: 1.2;
-  margin: 0 !important;
-}
-
-/* Precio */
-.item-price {
-  grid-column: 1;
-  grid-row: 4;
-  font-size: 14px !important;
-  line-height: 1.15;
-  margin: 3px 0 0 !important;
-  padding: 0 !important;
-}
-
-/* Botón + */
-.item-card .btn {
-  grid-column: 2;
-  grid-row: 1 / 5;
-  align-self: center;
-  justify-self: center;
-
-  width: 29px;
-  height: 29px;
-  min-height: 29px;
-  padding: 0 !important;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-family: Archivo, sans-serif;
-  font-size: 19px !important;
-  line-height: 1;
-  font-weight: 600;
-
-  margin: 0 !important;
-  border-radius: 7px;
-}
-
-/* Catálogo */
-.catalog-grid {
-  align-items: start;
-}
-
-/* =========================================================
-   COMPRAS V2 - ESTADO VISUAL DE TARJETAS SELECCIONADAS
-========================================================= */
-
-/* Tarjeta seleccionada */
-.item-card.is-selected {
-  background: #eafafa !important;
-  border: 1.5px solid var(--turquoise) !important;
-  box-shadow: 0 2px 8px rgba(0, 150, 145, 0.13);
-  transition: background .2s, border .2s, box-shadow .2s;
-}
-
-/* Categoría de tarjeta seleccionada */
-.item-card.is-selected .item-category {
-  color: var(--turquoise-dark);
-}
-
-/* Botón con cantidad seleccionada */
-.item-card.is-selected .btn {
-  background: var(--navy);
-  color: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-}
-
-/* Animación breve al seleccionar */
-@keyframes itemSeleccionado {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.015);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.item-card.is-added {
-  animation: itemSeleccionado .22s ease;
-}
-
-  #mensajeEstado {
-  display: block;
-  width: 100%;
-  flex: 0 0 100%;
-  box-sizing: border-box;
-  clear: both;
-  margin-top: 10px;
-}
-    
+    #mensajeEstado{
+      display:block;width:100%;flex:0 0 100%;
+      box-sizing:border-box;clear:both;margin-top:10px
+    }
   </style>
 </head>
 
@@ -315,7 +239,6 @@
 </header>
 
 <main class="container">
-
   <div class="layout">
 
     <section class="panel">
@@ -331,13 +254,8 @@
           <button class="tab" data-tab="arriendos" onclick="cambiarTab('arriendos')">ARRIENDOS</button>
         </div>
 
-        <input
-          class="search"
-          id="buscarCatalogo"
-          type="search"
-          placeholder="Buscar en el catálogo..."
-          oninput="renderCatalogo()"
-        >
+        <input class="search" id="buscarCatalogo" type="search"
+          placeholder="Buscar en el catálogo..." oninput="renderCatalogo()">
 
         <div id="catalogoTickets" class="catalog-grid"></div>
         <div id="catalogoTienda" class="catalog-grid hidden"></div>
@@ -352,12 +270,12 @@
       </div>
 
       <div class="panel-body">
-      <div id="mensajeEstado" class="status"></div>
+        <div id="mensajeEstado" class="status"></div>
+
         <div id="carrito" class="cart-list">
           <div class="cart-empty">Todavía no hay artículos en el carrito.</div>
         </div>
 
-        <!-- DATOS PARA COMPRAS QUE INCLUYEN TICKETS -->
         <section id="bloqueIdentificacion" class="section-ticket hidden">
           <h3>Información de la compra</h3>
           <p>
@@ -378,7 +296,6 @@
           </div>
         </section>
 
-        <!-- DATOS PARA COMPRAS SIN TICKETS -->
         <section id="bloquePagoSimple" class="hidden">
           <div class="field">
             <label for="medioPagoSimple">Medio de pago *</label>
@@ -393,7 +310,6 @@
           </div>
         </section>
 
-        <!-- RESPONSABLE ÚNICO PARA CUALQUIER TIPO DE COMPRA -->
         <div class="field">
           <label for="responsable">Responsable del staff *</label>
           <select id="responsable">
@@ -413,24 +329,19 @@
           </div>
         </div>
 
-        <button
-          id="btnProcesar"
-          class="btn btn-primary btn-checkout"
-          onclick="confirmarCompra()"
-        >
+        <button id="btnProcesar" class="btn btn-primary btn-checkout"
+          onclick="confirmarCompra()">
           PROCESAR COMPRA
         </button>
 
         <div class="small-note">
           La compra se procesa como una única operación con un solo medio de pago.
         </div>
-
       </div>
     </aside>
 
   </div>
 </main>
-
 
 <script>
 /* =========================================================
@@ -487,6 +398,43 @@ function escaparHTML(valor) {
 
 function argumentoJS(valor) {
   return escaparHTML(JSON.stringify(String(valor ?? '')));
+}
+
+/* Convierte las promociones vigentes en indicadores visuales. */
+function renderIndicadoresPromociones(promociones) {
+  if (!Array.isArray(promociones)) return '';
+
+  const vigentes = promociones.filter(promo =>
+    String(promo.estado || '').trim().toUpperCase() === 'VIGENTE'
+  );
+
+  if (!vigentes.length) return '';
+
+  const indicadores = vigentes.map(promo => {
+    const tipo = String(promo.tipo || '').trim().toUpperCase();
+
+    if (tipo === 'CUMPLEANOS') {
+      return `
+        <span class="promo-indicator promo-cumple">
+          🎂 CUMPLEAÑOS
+        </span>
+      `;
+    }
+
+    if (tipo === 'RECUPERACION') {
+      return `
+        <span class="promo-indicator promo-recuperacion">
+          🔄 RECUPERACIÓN
+        </span>
+      `;
+    }
+
+    return '';
+  }).join('');
+
+  return indicadores
+    ? `<div class="beneficiary-promotions">${indicadores}</div>`
+    : '';
 }
 
 function generarSolicitudId() {
@@ -627,15 +575,11 @@ async function cargarCatalogos(mostrarAviso = false) {
     renderCatalogo();
 
     if (mostrarAviso) {
-      mostrarMensaje(
-        'Catálogos actualizados correctamente.',
-        'success'
-      );
+      mostrarMensaje('Catálogos actualizados correctamente.', 'success');
     }
 
   } catch (error) {
     console.error('Error cargando catálogos:', error);
-
     estado.textContent = 'Error al cargar';
 
     mostrarMensaje(
@@ -652,9 +596,7 @@ async function cargarCatalogos(mostrarAviso = false) {
 
 async function cargarStaff() {
   const selector = document.getElementById('responsable');
-
-  selector.innerHTML =
-    '<option value="">Cargando staff...</option>';
+  selector.innerHTML = '<option value="">Cargando staff...</option>';
 
   try {
     const respuesta = await llamarApiCompras('listarStaffActivo');
@@ -675,9 +617,7 @@ async function cargarStaff() {
 
   } catch (error) {
     console.error('Error cargando staff:', error);
-
-    selector.innerHTML =
-      '<option value="">Error al cargar staff</option>';
+    selector.innerHTML = '<option value="">Error al cargar staff</option>';
 
     mostrarMensaje(
       'No fue posible cargar el staff: ' + error.message,
@@ -713,9 +653,7 @@ function obtenerNombre(item) {
 ========================================================= */
 
 function obtenerPrecio(item, tipo) {
-  if (tipo === 'ARRIENDO') {
-    return 3000;
-  }
+  if (tipo === 'ARRIENDO') return 3000;
 
   return Number(
     item.precioVenta ??
@@ -740,16 +678,11 @@ function obtenerStock(item) {
     item.disponibles ??
     item.Disponibles;
 
-  if (
-    valor === undefined ||
-    valor === null ||
-    valor === ''
-  ) {
+  if (valor === undefined || valor === null || valor === '') {
     return null;
   }
 
   const stock = Number(valor);
-
   return Number.isFinite(stock) ? stock : null;
 }
 
@@ -759,11 +692,9 @@ function obtenerStock(item) {
 ========================================================= */
 
 function obtenerCantidadSeleccionada(codigo, tipo) {
-
   const codigoBuscado = String(codigo);
 
   return carrito.reduce((total, item) => {
-
     if (
       item.tipoItem !== tipo ||
       String(item.codigo) !== codigoBuscado
@@ -772,7 +703,6 @@ function obtenerCantidadSeleccionada(codigo, tipo) {
     }
 
     return total + Number(item.cantidad || 0);
-
   }, 0);
 }
 
@@ -785,29 +715,14 @@ function cambiarTab(tab) {
   tabActual = tab;
 
   document.querySelectorAll('.tab').forEach(boton => {
-    boton.classList.toggle(
-      'active',
-      boton.dataset.tab === tab
-    );
+    boton.classList.toggle('active', boton.dataset.tab === tab);
   });
 
-  document.getElementById('catalogoTickets').classList.toggle(
-    'hidden',
-    tab !== 'tickets'
-  );
-
-  document.getElementById('catalogoTienda').classList.toggle(
-    'hidden',
-    tab !== 'tienda'
-  );
-
-  document.getElementById('catalogoArriendos').classList.toggle(
-    'hidden',
-    tab !== 'arriendos'
-  );
+  document.getElementById('catalogoTickets').classList.toggle('hidden', tab !== 'tickets');
+  document.getElementById('catalogoTienda').classList.toggle('hidden', tab !== 'tienda');
+  document.getElementById('catalogoArriendos').classList.toggle('hidden', tab !== 'arriendos');
 
   document.getElementById('buscarCatalogo').value = '';
-
   renderCatalogo();
 }
 
@@ -817,7 +732,6 @@ function cambiarTab(tab) {
 ========================================================= */
 
 function renderCatalogo() {
-
   const busqueda = normalizarTexto(
     document.getElementById('buscarCatalogo').value
   );
@@ -825,14 +739,10 @@ function renderCatalogo() {
   let lista = [];
   let tipo = '';
 
-  // TICKETS
   if (tabActual === 'tickets') {
     lista = catalogos.servicios;
     tipo = 'TICKET';
-  }
-
-  // TIENDA
-  else if (tabActual === 'tienda') {
+  } else if (tabActual === 'tienda') {
     lista = catalogos.productos.filter(item =>
       normalizarTexto(
         item.CategoriaFinanzas ??
@@ -840,12 +750,8 @@ function renderCatalogo() {
         ''
       ) === 'tienda'
     );
-
     tipo = 'VENTA';
-  }
-
-  // ARRIENDOS
-  else if (tabActual === 'arriendos') {
+  } else if (tabActual === 'arriendos') {
     lista = catalogos.productos.filter(item =>
       normalizarTexto(
         item.CategoriaFinanzas ??
@@ -853,7 +759,6 @@ function renderCatalogo() {
         ''
       ) === 'arriendo'
     );
-
     tipo = 'ARRIENDO';
   }
 
@@ -866,25 +771,21 @@ function renderCatalogo() {
   );
 
   const filtrados = lista.filter(item => {
-
     const texto = normalizarTexto(
       obtenerNombre(item) + ' ' +
       obtenerCodigo(item) + ' ' +
       (item.categoria ?? item.Categoria ?? '')
     );
-
     return texto.includes(busqueda);
   });
 
   if (!filtrados.length) {
     contenedor.innerHTML =
       '<div class="empty-results">No hay artículos disponibles.</div>';
-
     return;
   }
 
   contenedor.innerHTML = filtrados.map(item => {
-
     const codigo = obtenerCodigo(item);
     const nombre = obtenerNombre(item);
     const precio = obtenerPrecio(item, tipo);
@@ -893,7 +794,6 @@ function renderCatalogo() {
     const esTicket = tipo === 'TICKET';
     const esVenta = tipo === 'VENTA';
 
-    // STOCK VISIBLE
     let stockTexto = '';
 
     if (!esTicket) {
@@ -902,47 +802,30 @@ function renderCatalogo() {
         : 'Unidades en inventario: ' + stock;
     }
 
-    // VALIDAR PRECIO
     const precioValido =
       Number.isFinite(precio) &&
       (esTicket ? precio >= 0 : precio > 0);
 
-    // DETALLES
     let detalle = '';
 
     if (esTicket) {
-
       const usos = item.usos ?? item.Usos;
       const vigencia = item.vigencia ?? item.Vigencia;
 
-      if (usos) {
-        detalle +=
-          'Usos: ' + escaparHTML(usos) + ' · ';
-      }
-
-      if (vigencia) {
-        detalle +=
-          'Vigencia: ' + escaparHTML(vigencia);
-      }
-
+      if (usos) detalle += 'Usos: ' + escaparHTML(usos) + ' · ';
+      if (vigencia) detalle += 'Vigencia: ' + escaparHTML(vigencia);
     } else {
       detalle = escaparHTML(stockTexto);
     }
 
-    // SIN STOCK
-    const sinStock =
-      !esTicket &&
-      stock !== null &&
-      stock <= 0;
+    const sinStock = !esTicket && stock !== null && stock <= 0;
 
-    // CATEGORÍA
     const categoriaTexto = esTicket
       ? 'Ticket'
       : esVenta
         ? 'Tienda'
         : 'Arriendo';
 
-    // PRECIO
     let precioTexto = 'Precio no disponible';
 
     if (precioValido) {
@@ -952,15 +835,11 @@ function renderCatalogo() {
           : formatoMoneda(precio);
     }
 
-    // CANTIDAD SELECCIONADA
     const cantidadSeleccionada =
       obtenerCantidadSeleccionada(codigo, tipo);
 
     const seleccionado = cantidadSeleccionada > 0;
-
-    // BOTÓN
-    const botonDeshabilitado =
-      !precioValido || sinStock;
+    const botonDeshabilitado = !precioValido || sinStock;
 
     const botonTexto = sinStock
       ? 'Sin stock'
@@ -974,22 +853,10 @@ function renderCatalogo() {
         data-codigo="${escaparHTML(codigo)}"
         data-tipo="${tipo}"
       >
-
-        <div class="item-category">
-          ${categoriaTexto}
-        </div>
-
-        <div class="item-name">
-          ${escaparHTML(nombre)}
-        </div>
-
-        <div class="item-detail">
-          ${detalle || ' '}
-        </div>
-
-        <div class="item-price">
-          ${precioTexto}
-        </div>
+        <div class="item-category">${categoriaTexto}</div>
+        <div class="item-name">${escaparHTML(nombre)}</div>
+        <div class="item-detail">${detalle || ' '}</div>
+        <div class="item-price">${precioTexto}</div>
 
         <button
           class="btn btn-primary"
@@ -998,10 +865,8 @@ function renderCatalogo() {
         >
           ${botonTexto}
         </button>
-
       </article>
     `;
-
   }).join('');
 }
 
@@ -1011,23 +876,17 @@ function renderCatalogo() {
 ========================================================= */
 
 function animarTarjetaAgregada(codigo, tipo) {
-
   const tarjetas = document.querySelectorAll(
     '.item-card[data-codigo][data-tipo]'
   );
 
   tarjetas.forEach(tarjeta => {
-
     if (
       tarjeta.dataset.codigo === String(codigo) &&
       tarjeta.dataset.tipo === tipo
     ) {
-
-      // Reiniciar animación si se agrega varias veces.
       tarjeta.classList.remove('is-added');
-
       void tarjeta.offsetWidth;
-
       tarjeta.classList.add('is-added');
 
       setTimeout(() => {
@@ -1043,25 +902,18 @@ function animarTarjetaAgregada(codigo, tipo) {
 ========================================================= */
 
 function buscarArticuloCatalogo(codigo, tipo) {
-
   const lista = tipo === 'TICKET'
     ? catalogos.servicios
     : catalogos.productos;
 
-  return lista.find(
-    item => obtenerCodigo(item) === String(codigo)
-  );
+  return lista.find(item => obtenerCodigo(item) === String(codigo));
 }
 
 function agregarAlCarrito(codigo, tipo) {
-
   const articulo = buscarArticuloCatalogo(codigo, tipo);
 
   if (!articulo) {
-    mostrarMensaje(
-      'No se encontró el artículo en el catálogo.',
-      'error'
-    );
+    mostrarMensaje('No se encontró el artículo en el catálogo.', 'error');
     return;
   }
 
@@ -1069,34 +921,20 @@ function agregarAlCarrito(codigo, tipo) {
   const precio = obtenerPrecio(articulo, tipo);
   const stock = obtenerStock(articulo);
 
-  // VALIDAR PRECIO
   if (
     !Number.isFinite(precio) ||
     (tipo === 'TICKET' ? precio < 0 : precio <= 0)
   ) {
-    mostrarMensaje(
-      'El artículo no tiene un precio válido.',
-      'error'
-    );
+    mostrarMensaje('El artículo no tiene un precio válido.', 'error');
     return;
   }
 
-  // VALIDAR EXISTENCIA FÍSICA
-  if (
-    tipo !== 'TICKET' &&
-    stock !== null &&
-    stock <= 0
-  ) {
-    mostrarMensaje(
-      'No hay disponibilidad de este artículo.',
-      'error'
-    );
+  if (tipo !== 'TICKET' && stock !== null && stock <= 0) {
+    mostrarMensaje('No hay disponibilidad de este artículo.', 'error');
     return;
   }
 
-  // TICKETS
   if (tipo === 'TICKET') {
-
     carrito.push({
       uid: generarSolicitudId(),
       tipoItem: 'TICKET',
@@ -1106,19 +944,12 @@ function agregarAlCarrito(codigo, tipo) {
       precioUnitario: precio,
       beneficiarioId: '',
       beneficiarioNombre: '',
+      promociones: [],
       busquedaBeneficiario: '',
       operacion: 'VENTA'
     });
-
-  }
-
-  // TIENDA Y ARRIENDOS
-  else {
-
-    const operacion =
-      tipo === 'ARRIENDO' ? 'ARRIENDO' : 'VENTA';
-
-    // El tipo de artículo siempre es PRODUCTO.
+  } else {
+    const operacion = tipo === 'ARRIENDO' ? 'ARRIENDO' : 'VENTA';
     const tipoItem = 'PRODUCTO';
 
     const existente = carrito.find(item =>
@@ -1127,14 +958,9 @@ function agregarAlCarrito(codigo, tipo) {
       item.operacion === operacion
     );
 
-    const cantidadActual =
-      existente ? existente.cantidad : 0;
+    const cantidadActual = existente ? existente.cantidad : 0;
 
-    // Validar unidades disponibles sin descontar inventario.
-    if (
-      stock !== null &&
-      cantidadActual + 1 > stock
-    ) {
+    if (stock !== null && cantidadActual + 1 > stock) {
       mostrarMensaje(
         tipo === 'ARRIENDO'
           ? 'No hay suficientes unidades disponibles para este arriendo.'
@@ -1145,11 +971,8 @@ function agregarAlCarrito(codigo, tipo) {
     }
 
     if (existente) {
-
       existente.cantidad++;
-
     } else {
-
       carrito.push({
         uid: generarSolicitudId(),
         tipoItem: tipoItem,
@@ -1160,27 +983,18 @@ function agregarAlCarrito(codigo, tipo) {
         beneficiarioId: '',
         operacion: operacion
       });
-
     }
   }
 
   ocultarMensaje();
-
-  // Actualizar catálogo y carrito.
   renderCatalogo();
   renderCarrito();
-
-  // Animar tarjeta agregada.
   animarTarjetaAgregada(codigo, tipo);
 }
 
 
-
 function cambiarCantidad(uid, cambio) {
-
-  const item = carrito.find(
-    elemento => elemento.uid === uid
-  );
+  const item = carrito.find(elemento => elemento.uid === uid);
 
   if (!item || item.tipoItem === 'TICKET') return;
 
@@ -1191,43 +1005,31 @@ function cambiarCantidad(uid, cambio) {
     return;
   }
 
-  // VALIDAR DISPONIBILIDAD PARA TIENDA Y ARRIENDOS
   if (
     item.tipoItem === 'VENTA' ||
     item.tipoItem === 'ARRIENDO'
   ) {
-  
-    const articulo = buscarArticuloCatalogo(
-      item.codigo,
-      item.tipoItem
-    );
-  
-    const stock = articulo
-      ? obtenerStock(articulo)
-      : null;
-  
+    const articulo = buscarArticuloCatalogo(item.codigo, item.tipoItem);
+    const stock = articulo ? obtenerStock(articulo) : null;
+
     if (stock !== null && nuevaCantidad > stock) {
-  
       mostrarMensaje(
         item.tipoItem === 'ARRIENDO'
           ? 'No hay suficientes unidades disponibles para este arriendo.'
           : 'La cantidad supera el stock disponible.',
         'error'
       );
-  
       return;
     }
   }
-  
-  item.cantidad = nuevaCantidad;
 
+  item.cantidad = nuevaCantidad;
   renderCatalogo();
   renderCarrito();
 }
 
 
 function eliminarDelCarrito(uid) {
-
   if (temporizadoresBeneficiarios[uid]) {
     clearTimeout(temporizadoresBeneficiarios[uid]);
     delete temporizadoresBeneficiarios[uid];
@@ -1235,15 +1037,8 @@ function eliminarDelCarrito(uid) {
 
   delete tokensBeneficiarios[uid];
 
-  const itemEliminado = carrito.find(
-    item => item.uid === uid
-  );
+  carrito = carrito.filter(item => item.uid !== uid);
 
-  carrito = carrito.filter(
-    item => item.uid !== uid
-  );
-
-  // Actualizar estado visual de las tarjetas.
   renderCatalogo();
   renderCarrito();
 }
@@ -1254,7 +1049,6 @@ function eliminarDelCarrito(uid) {
 ========================================================= */
 
 function buscarBeneficiarios(uid, termino) {
-
   const item = carrito.find(elemento =>
     elemento.uid === uid &&
     elemento.tipoItem === 'TICKET'
@@ -1266,6 +1060,7 @@ function buscarBeneficiarios(uid, termino) {
 
   item.beneficiarioId = '';
   item.beneficiarioNombre = '';
+  item.promociones = [];
   item.busquedaBeneficiario = termino;
 
   const resultados = document.getElementById(
@@ -1278,35 +1073,26 @@ function buscarBeneficiarios(uid, termino) {
     clearTimeout(temporizadoresBeneficiarios[uid]);
   }
 
-  const token =
-    (tokensBeneficiarios[uid] || 0) + 1;
-
+  const token = (tokensBeneficiarios[uid] || 0) + 1;
   tokensBeneficiarios[uid] = token;
 
   if (termino.length < 2) {
-
     resultados.innerHTML = `
       <div class="beneficiary-message">
         Escribe al menos 2 caracteres para buscar un cliente.
       </div>
     `;
-
     resultados.classList.remove('hidden');
     return;
   }
 
   resultados.innerHTML = `
-    <div class="beneficiary-message">
-      Buscando clientes...
-    </div>
+    <div class="beneficiary-message">Buscando clientes...</div>
   `;
-
   resultados.classList.remove('hidden');
 
   temporizadoresBeneficiarios[uid] = setTimeout(async () => {
-
     try {
-
       const respuesta = await llamarApiCompras(
         'buscarBeneficiariosComprasV2',
         { termino: termino }
@@ -1322,10 +1108,7 @@ function buscarBeneficiarios(uid, termino) {
         elemento.tipoItem === 'TICKET'
       );
 
-      if (
-        !itemActual ||
-        itemActual.busquedaBeneficiario !== termino
-      ) {
+      if (!itemActual || itemActual.busquedaBeneficiario !== termino) {
         return;
       }
 
@@ -1336,25 +1119,30 @@ function buscarBeneficiarios(uid, termino) {
       if (!contenedor) return;
 
       if (!lista.length) {
-
         contenedor.innerHTML = `
           <div class="beneficiary-message">
             No se encontraron clientes con ese nombre o código.
           </div>
         `;
-
         contenedor.classList.remove('hidden');
         return;
       }
 
       contenedor.innerHTML = lista.map(cliente => {
-
         const id = String(cliente.idCliente ?? '');
         const nombre = String(cliente.nombre ?? '');
         const apellido = String(cliente.apellido ?? '');
+        const nombreCompleto = (nombre + ' ' + apellido).trim();
 
-        const nombreCompleto =
-          (nombre + ' ' + apellido).trim();
+        /* Solo se muestran promociones vigentes. */
+        const promociones = Array.isArray(cliente.promociones)
+          ? cliente.promociones.filter(promo =>
+              String(promo.estado || '').trim().toUpperCase() === 'VIGENTE'
+            )
+          : [];
+
+        /* Se transportan al seleccionar el beneficiario. */
+        const promocionesJson = JSON.stringify(promociones);
 
         return `
           <button
@@ -1365,31 +1153,27 @@ function buscarBeneficiarios(uid, termino) {
               ${argumentoJS(uid)},
               ${argumentoJS(id)},
               ${argumentoJS(nombre)},
-              ${argumentoJS(apellido)}
+              ${argumentoJS(apellido)},
+              ${argumentoJS(promocionesJson)}
             )"
           >
             <span class="beneficiary-result-name">
-              ${escaparHTML(
-                nombreCompleto || 'Cliente sin nombre'
-              )}
+              ${escaparHTML(nombreCompleto || 'Cliente sin nombre')}
             </span>
 
             <span class="beneficiary-result-code">
               ${escaparHTML(id)}
             </span>
+
+            ${renderIndicadoresPromociones(promociones)}
           </button>
         `;
-
       }).join('');
 
       contenedor.classList.remove('hidden');
 
     } catch (error) {
-
-      console.error(
-        'Error buscando beneficiarios:',
-        error
-      );
+      console.error('Error buscando beneficiarios:', error);
 
       if (tokensBeneficiarios[uid] !== token) return;
 
@@ -1398,18 +1182,15 @@ function buscarBeneficiarios(uid, termino) {
       );
 
       if (contenedor) {
-
         contenedor.innerHTML = `
           <div class="beneficiary-message">
             No fue posible buscar clientes.
             ${escaparHTML(error.message)}
           </div>
         `;
-
         contenedor.classList.remove('hidden');
       }
     }
-
   }, 300);
 }
 
@@ -1418,9 +1199,9 @@ function seleccionarBeneficiario(
   uid,
   idCliente,
   nombre,
-  apellido
+  apellido,
+  promocionesJson = '[]'
 ) {
-
   const item = carrito.find(elemento =>
     elemento.uid === uid &&
     elemento.tipoItem === 'TICKET'
@@ -1433,17 +1214,28 @@ function seleccionarBeneficiario(
     delete temporizadoresBeneficiarios[uid];
   }
 
-  tokensBeneficiarios[uid] =
-    (tokensBeneficiarios[uid] || 0) + 1;
+  tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
 
-  item.beneficiarioId =
-    String(idCliente || '').trim();
+  item.beneficiarioId = String(idCliente || '').trim();
 
-  item.beneficiarioNombre =
-    (
-      String(nombre || '') + ' ' +
-      String(apellido || '')
-    ).trim();
+  item.beneficiarioNombre = (
+    String(nombre || '') + ' ' +
+    String(apellido || '')
+  ).trim();
+
+  /* Guardar promociones en el artículo del carrito. */
+  try {
+    const promociones = JSON.parse(promocionesJson || '[]');
+
+    item.promociones = Array.isArray(promociones)
+      ? promociones.filter(promo =>
+          String(promo.estado || '').trim().toUpperCase() === 'VIGENTE'
+        )
+      : [];
+  } catch (error) {
+    console.error('Error leyendo promociones del beneficiario:', error);
+    item.promociones = [];
+  }
 
   item.busquedaBeneficiario = '';
 
@@ -1453,7 +1245,6 @@ function seleccionarBeneficiario(
 
 
 function limpiarBeneficiario(uid) {
-
   const item = carrito.find(elemento =>
     elemento.uid === uid &&
     elemento.tipoItem === 'TICKET'
@@ -1463,10 +1254,10 @@ function limpiarBeneficiario(uid) {
 
   item.beneficiarioId = '';
   item.beneficiarioNombre = '';
+  item.promociones = [];
   item.busquedaBeneficiario = '';
 
-  tokensBeneficiarios[uid] =
-    (tokensBeneficiarios[uid] || 0) + 1;
+  tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
 
   renderCarrito();
 }
@@ -1477,64 +1268,45 @@ function limpiarBeneficiario(uid) {
 ========================================================= */
 
 function renderCarrito() {
-
   const contenedor = document.getElementById('carrito');
 
   const tieneTickets = carrito.some(
     item => item.tipoItem === 'TICKET'
   );
 
-  document.getElementById(
-    'campoMedioPagoTickets'
-  ).classList.toggle(
+  document.getElementById('campoMedioPagoTickets').classList.toggle(
     'hidden',
     calcularTotalPagado() === 0
   );
 
-  document.getElementById(
-    'bloqueIdentificacion'
-  ).classList.toggle(
+  document.getElementById('bloqueIdentificacion').classList.toggle(
     'hidden',
     !tieneTickets
   );
 
-  document.getElementById(
-    'bloquePagoSimple'
-  ).classList.toggle(
+  document.getElementById('bloquePagoSimple').classList.toggle(
     'hidden',
     tieneTickets || carrito.length === 0
   );
 
   if (!carrito.length) {
-
     contenedor.innerHTML =
       '<div class="cart-empty">Todavía no hay artículos en el carrito.</div>';
-
   } else {
-
     contenedor.innerHTML = carrito.map(item => {
-
-      const subtotal =
-        item.cantidad * item.precioUnitario;
-
-      const esTicket =
-        item.tipoItem === 'TICKET';
+      const subtotal = item.cantidad * item.precioUnitario;
+      const esTicket = item.tipoItem === 'TICKET';
 
       let bloqueBeneficiario = '';
 
       if (esTicket) {
-
         if (item.beneficiarioId) {
-
           bloqueBeneficiario = `
             <div class="beneficiary">
-
               <label>BENEFICIARIO ASIGNADO</label>
 
               <div class="beneficiary-selected">
-
                 <div class="beneficiary-selected-info">
-
                   <div class="beneficiary-selected-name">
                     ${escaparHTML(item.beneficiarioNombre)}
                   </div>
@@ -1543,6 +1315,7 @@ function renderCarrito() {
                     Código: ${escaparHTML(item.beneficiarioId)}
                   </div>
 
+                  ${renderIndicadoresPromociones(item.promociones || [])}
                 </div>
 
                 <button
@@ -1552,21 +1325,15 @@ function renderCarrito() {
                 >
                   CAMBIAR
                 </button>
-
               </div>
-
             </div>
           `;
-
         } else {
-
           bloqueBeneficiario = `
             <div class="beneficiary">
-
               <label>BUSCAR BENEFICIARIO *</label>
 
               <div class="beneficiary-search-wrap">
-
                 <input
                   type="search"
                   autocomplete="off"
@@ -1583,14 +1350,12 @@ function renderCarrito() {
                     Escribe al menos 2 caracteres para buscar.
                   </div>
                 </div>
-
               </div>
 
               <div class="beneficiary-hint">
                 Busca por nombre, apellido, nombre completo o código de cliente.
                 Debes seleccionar una persona de los resultados.
               </div>
-
             </div>
           `;
         }
@@ -1598,11 +1363,8 @@ function renderCarrito() {
 
       return `
         <div class="cart-item">
-
           <div class="cart-item-top">
-
             <div>
-
               <div class="cart-item-name">
                 ${escaparHTML(item.descripcion)}
               </div>
@@ -1616,39 +1378,22 @@ function renderCarrito() {
                       : 'ARRIENDO'
                 }
               </div>
-
             </div>
 
             <div class="cart-item-price">
               ${formatoMoneda(subtotal)}
             </div>
-
           </div>
 
           <div class="cart-item-controls">
-
             ${
               esTicket
-
                 ? '<span class="small-note">1 ticket · 1 beneficiario</span>'
-
                 : `
                   <div class="quantity-control">
-
-                    <button
-                      onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)"
-                    >
-                      −
-                    </button>
-
+                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)">−</button>
                     <span>${item.cantidad}</span>
-
-                    <button
-                      onclick="cambiarCantidad(${argumentoJS(item.uid)},1)"
-                    >
-                      +
-                    </button>
-
+                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},1)">+</button>
                   </div>
                 `
             }
@@ -1659,14 +1404,11 @@ function renderCarrito() {
             >
               Quitar
             </button>
-
           </div>
 
           ${bloqueBeneficiario}
-
         </div>
       `;
-
     }).join('');
   }
 
@@ -1676,9 +1418,7 @@ function renderCarrito() {
   );
 
   document.getElementById('cantidadCarrito').textContent =
-    cantidad + (
-      cantidad === 1 ? ' artículo' : ' artículos'
-    );
+    cantidad + (cantidad === 1 ? ' artículo' : ' artículos');
 
   document.getElementById('totalCompra').textContent =
     formatoMoneda(calcularTotal());
@@ -1689,25 +1429,20 @@ function renderCarrito() {
 
 
 function calcularTotal() {
-
   return carrito.reduce(
-    (total, item) =>
-      total + item.cantidad * item.precioUnitario,
+    (total, item) => total + item.cantidad * item.precioUnitario,
     0
   );
 }
 
 
 function calcularTotalPagado() {
-
   return carrito.reduce((total, item) => {
-
     return total + (
       item.precioUnitario > 0
         ? item.cantidad * item.precioUnitario
         : 0
     );
-
   }, 0);
 }
 
@@ -1717,10 +1452,7 @@ function calcularTotalPagado() {
 ========================================================= */
 
 function validarCompra() {
-
-  if (!carrito.length) {
-    return 'El carrito está vacío.';
-  }
+  if (!carrito.length) return 'El carrito está vacío.';
 
   const tieneTickets = carrito.some(
     item => item.tipoItem === 'TICKET'
@@ -1732,8 +1464,7 @@ function validarCompra() {
     ? document.getElementById('medioPago').value
     : document.getElementById('medioPagoSimple').value;
 
-  const responsable =
-    document.getElementById('responsable').value;
+  const responsable = document.getElementById('responsable').value;
 
   if (totalPagado > 0 && !medioPago) {
     return 'Debes seleccionar el medio de pago.';
@@ -1744,7 +1475,6 @@ function validarCompra() {
   }
 
   if (tieneTickets) {
-
     const ticketsSinBeneficiario = carrito.filter(item =>
       item.tipoItem === 'TICKET' &&
       !String(item.beneficiarioId || '').trim()
@@ -1764,7 +1494,6 @@ function validarCompra() {
 ========================================================= */
 
 async function confirmarCompra() {
-
   if (procesando) return;
 
   ocultarMensaje();
@@ -1784,28 +1513,21 @@ async function confirmarCompra() {
     ? document.getElementById('medioPago').value
     : document.getElementById('medioPagoSimple').value;
 
-  const responsable =
-    document.getElementById('responsable').value.trim();
+  const responsable = document.getElementById('responsable').value.trim();
 
   if (!solicitudActual) {
     solicitudActual = generarSolicitudId();
   }
 
   const payload = {
-
     solicitudId: solicitudActual,
-
     clienteId: '',
     nombreCliente: '',
-
     medioPago: medioPago,
     responsable: responsable,
-
-    observaciones:
-      document.getElementById('observaciones').value.trim(),
+    observaciones: document.getElementById('observaciones').value.trim(),
 
     items: carrito.map(item => ({
-
       tipoItem: item.tipoItem,
       codigo: item.codigo,
       descripcion: item.descripcion,
@@ -1818,14 +1540,12 @@ async function confirmarCompra() {
           : '',
 
       operacion: item.operacion
-
     }))
   };
 
   procesando = true;
 
   const boton = document.getElementById('btnProcesar');
-
   boton.disabled = true;
   boton.textContent = 'PROCESANDO...';
 
@@ -1835,7 +1555,6 @@ async function confirmarCompra() {
   );
 
   try {
-
     const respuesta = await llamarApiCompras(
       'procesarCompraV2',
       payload
@@ -1870,12 +1589,10 @@ async function confirmarCompra() {
     document.getElementById('responsable').value = '';
     document.getElementById('observaciones').value = '';
 
-    // Restablecer también el estado visual del catálogo.
     renderCatalogo();
     renderCarrito();
 
   } catch (error) {
-
     console.error('Error procesando compra:', error);
 
     mostrarMensaje(
@@ -1886,12 +1603,9 @@ async function confirmarCompra() {
     );
 
   } finally {
-
     procesando = false;
-
     boton.disabled = carrito.length === 0;
     boton.textContent = 'PROCESAR COMPRA';
-
   }
 }
 
@@ -1901,20 +1615,14 @@ async function confirmarCompra() {
 ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-
   actualizarFechaHora();
-
   setInterval(actualizarFechaHora, 30000);
 
   renderCarrito();
-
   cargarCatalogos();
-
   cargarStaff();
-
 });
 </script>
-
 
 </body>
 </html>
