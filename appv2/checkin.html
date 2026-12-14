@@ -660,6 +660,35 @@
     margin-top: 24px;
     letter-spacing: .5px;
   }
+   .btnHome {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #222;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    transition: .2s;
+  }
+   .btnHome:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.15);
+  }
+ .marca-icono {
+  /* mantén tus estilos actuales (width, height, border-radius, display: flex, etc.) */
+  overflow: hidden; /* evita que la imagen se salga si tiene bordes redondeados */
+}
+
+.marca-icono img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* usa 'cover' si quieres que llene todo el cuadro sin márgenes */
+  display: block;
+}
 
   @media (max-width: 480px) {
     body {
@@ -689,14 +718,14 @@
 
 <header class="encabezado">
   <div class="marca">
-    <div class="marca-icono">I</div>
+    <div class="marca-icono"><img src="img/logosn.png" alt="Logo Ironwall"> </div>
     <div>
       <h1>IRONWALL</h1>
       <p>CONTROL DE INGRESO</p>
     </div>
   </div>
 
-  <a href="portal.html" class="btn-home">⌂ Home</a>
+  <a href="portal.html" class="btn-home">🏠 Home</a>
 </header>
 
 <section class="panel" id="panelBusqueda">
