@@ -1262,7 +1262,24 @@ function limpiarBeneficiario(uid) {
   renderCarrito();
 }
 
+async function consultarPromocionesBeneficiario(uid, idCliente) {
+  try {
+    const promociones = await llamarApiCompras(
+      'obtenerPromocionesBeneficiarioComprasV2',
+      { idCliente: idCliente }
+    );
 
+    return Array.isArray(promociones) ? promociones : [];
+
+  } catch (error) {
+    console.error(
+      'Error consultando promociones del beneficiario:',
+      error
+    );
+
+    return [];
+  }
+}
 /* =========================================================
    RENDERIZAR CARRITO
 ========================================================= */
