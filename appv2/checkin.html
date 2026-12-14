@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,9 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
   :root {
     --fondo: #f4f6f7;
@@ -38,11 +37,7 @@
     color: var(--texto);
   }
 
-  button,
-  input,
-  select {
-    font-family: inherit;
-  }
+  button, input, select { font-family: inherit; }
 
   .encabezado {
     display: flex;
@@ -69,6 +64,14 @@
     justify-content: center;
     font-size: 23px;
     font-weight: 800;
+    overflow: hidden;
+  }
+
+  .marca-icono img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }
 
   .marca h1 {
@@ -124,8 +127,7 @@
     margin-bottom: 6px;
   }
 
-  select,
-  input {
+  select, input {
     width: 100%;
     padding: 13px;
     font-size: 14px;
@@ -136,15 +138,12 @@
     outline: none;
   }
 
-  select:focus,
-  input:focus {
+  select:focus, input:focus {
     border-color: var(--turquesa);
     box-shadow: 0 0 0 3px rgba(22,166,161,.10);
   }
 
-  .grupo-busqueda {
-    margin-top: 17px;
-  }
+  .grupo-busqueda { margin-top: 17px; }
 
   .buscador {
     display: flex;
@@ -179,18 +178,14 @@
     color: white;
   }
 
-  .btn-principal:hover {
-    background: #2a3a42;
-  }
+  .btn-principal:hover { background: #2a3a42; }
 
   .btn-turquesa {
     background: var(--turquesa);
     color: white;
   }
 
-  .btn-turquesa:hover {
-    background: var(--turquesa-oscuro);
-  }
+  .btn-turquesa:hover { background: var(--turquesa-oscuro); }
 
   .btn-qr {
     width: 100%;
@@ -204,9 +199,7 @@
     font-weight: 800;
   }
 
-  .btn-qr:hover {
-    background: #d9f1ef;
-  }
+  .btn-qr:hover { background: #d9f1ef; }
 
   #zonaQR {
     display: none;
@@ -225,9 +218,7 @@
     border-radius: 10px;
   }
 
-  #reader video {
-    object-fit: cover !important;
-  }
+  #reader video { object-fit: cover !important; }
 
   .qr-acciones {
     display: flex;
@@ -282,9 +273,7 @@
     color: #28647c;
   }
 
-  #resultado {
-    display: none;
-  }
+  #resultado { display: none; }
 
   .cliente-cabecera {
     background: var(--oscuro);
@@ -468,9 +457,7 @@
     margin-top: 14px;
   }
 
-  .btn-checkin:hover {
-    background: #116b3d;
-  }
+  .btn-checkin:hover { background: #116b3d; }
 
   .sin-pases {
     text-align: center;
@@ -525,18 +512,14 @@
     font-size: 12px;
   }
 
-  .visita-item:last-child {
-    border-bottom: none;
-  }
+  .visita-item:last-child { border-bottom: none; }
 
   .visita-fecha {
     color: var(--texto);
     font-weight: 600;
   }
 
-  .visita-hora {
-    color: var(--secundario);
-  }
+  .visita-hora { color: var(--secundario); }
 
   .sin-info {
     color: #98a3aa;
@@ -583,10 +566,45 @@
     height: 8px;
     background: #d69e20;
     border-radius: 50%;
+    flex-shrink: 0;
   }
 
-  .sin-promo .promo-punto {
-    background: #aab3b9;
+  .sin-promo .promo-punto { background: #aab3b9; }
+
+  /* NUEVO: acción para registrar uso de promoción */
+  .btn-usar-promo {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: #8a650c;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .btn-usar-promo:hover { background: #6f5007; }
+
+  .promo-utilizada {
+    background: var(--verde-fondo);
+    border-color: #b7e4c7;
+  }
+
+  .promo-utilizada .promo-nombre,
+  .promo-utilizada .promo-detalle,
+  .promo-utilizada .promo-vencimiento {
+    color: var(--verde);
+  }
+
+  .promo-estado-utilizada {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #d5f0df;
+    color: var(--verde);
+    font-size: 10px;
+    font-weight: 800;
   }
 
   .acciones-finales {
@@ -595,9 +613,7 @@
     margin-top: 16px;
   }
 
-  .acciones-finales button {
-    flex: 1;
-  }
+  .acciones-finales button { flex: 1; }
 
   .btn-nuevo {
     width: 100%;
@@ -660,56 +676,13 @@
     margin-top: 24px;
     letter-spacing: .5px;
   }
-   .btnHome {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #ffffff;
-    color: #222;
-    text-decoration: none;
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    box-shadow: 0 3px 12px rgba(0,0,0,.12);
-    transition: .2s;
-  }
-   .btnHome:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0,0,0,.15);
-  }
- .marca-icono {
-  /* mantén tus estilos actuales (width, height, border-radius, display: flex, etc.) */
-  overflow: hidden; /* evita que la imagen se salga si tiene bordes redondeados */
-}
-
-.marca-icono img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* usa 'cover' si quieres que llene todo el cuadro sin márgenes */
-  display: block;
-}
 
   @media (max-width: 480px) {
-    body {
-      padding: 13px 11px 35px;
-    }
-
-    .panel {
-      padding: 14px;
-    }
-
-    .marca h1 {
-      font-size: 18px;
-    }
-
-    .cliente-nombre {
-      font-size: 21px;
-    }
-
-    .pase-saldo strong {
-      font-size: 32px;
-    }
+    body { padding: 13px 11px 35px; }
+    .panel { padding: 14px; }
+    .marca h1 { font-size: 18px; }
+    .cliente-nombre { font-size: 21px; }
+    .pase-saldo strong { font-size: 32px; }
   }
 </style>
 </head>
@@ -718,7 +691,9 @@
 
 <header class="encabezado">
   <div class="marca">
-    <div class="marca-icono"><img src="img/logosn.png" alt="Logo Ironwall"> </div>
+    <div class="marca-icono">
+      <img src="img/logosn.png" alt="Logo Ironwall">
+    </div>
     <div>
       <h1>IRONWALL</h1>
       <p>CONTROL DE INGRESO</p>
@@ -729,7 +704,6 @@
 </header>
 
 <section class="panel" id="panelBusqueda">
-
   <h2 class="titulo-seccion">Identificación del cliente</h2>
 
   <label for="staff">Validado por</label>
@@ -767,11 +741,9 @@
       </button>
     </div>
   </div>
-
 </section>
 
 <div id="mensaje"></div>
-
 <section id="resultado"></section>
 
 <button id="btnNuevoCliente" class="btn-nuevo" style="display:none;">
@@ -823,7 +795,7 @@
 
         if (soloUnIntento) {
           throw new Error(
-            'No pudimos confirmar si se guardó el ingreso. Revisa el estado antes de reintentar.'
+            'No pudimos confirmar si se guardó la operación. Revisa el estado antes de reintentar.'
           );
         }
 
@@ -882,20 +854,15 @@
   function leerCache_(clave) {
     try {
       const crudo = localStorage.getItem(clave);
-
       if (!crudo) return null;
 
       const parsed = JSON.parse(crudo);
 
-      if (
-        Date.now() - parsed.guardado >
-        12 * 60 * 60 * 1000
-      ) {
+      if (Date.now() - parsed.guardado > 12 * 60 * 60 * 1000) {
         return null;
       }
 
       return parsed.datos;
-
     } catch (e) {
       return null;
     }
@@ -924,14 +891,11 @@
 
     const cache = leerCache_('staff_cache');
 
-    if (cache) {
-      pintarOpciones(cache);
-    }
+    if (cache) pintarOpciones(cache);
 
     llamarApi('listarStaff', {})
       .then(resp => {
         if (!resp.ok || !resp.data) return;
-
         pintarOpciones(resp.data);
         guardarCache_('staff_cache', resp.data);
       })
@@ -967,7 +931,6 @@
     }
 
     const fecha = new Date(valor);
-
     if (isNaN(fecha.getTime())) return texto;
 
     return fecha.toLocaleDateString('es-CL');
@@ -977,10 +940,7 @@
     if (!valor) return '';
 
     const fecha = new Date(valor);
-
-    if (isNaN(fecha.getTime())) {
-      return String(valor);
-    }
+    if (isNaN(fecha.getTime())) return String(valor);
 
     return fecha.toLocaleString('es-CL', {
       day: '2-digit',
@@ -1020,31 +980,23 @@
       nacimiento = new Date(fechaNacimiento);
     }
 
-    if (isNaN(nacimiento.getTime())) {
-      return 'No registrada';
-    }
+    if (isNaN(nacimiento.getTime())) return 'No registrada';
 
     const hoy = new Date();
 
-    if (nacimiento > hoy) {
-      return 'Fecha inválida';
-    }
+    if (nacimiento > hoy) return 'Fecha inválida';
 
     let años = hoy.getFullYear() - nacimiento.getFullYear();
     let meses = hoy.getMonth() - nacimiento.getMonth();
 
-    if (hoy.getDate() < nacimiento.getDate()) {
-      meses--;
-    }
+    if (hoy.getDate() < nacimiento.getDate()) meses--;
 
     if (meses < 0) {
       años--;
       meses += 12;
     }
 
-    if (meses === 0) {
-      return años + ' años';
-    }
+    if (meses === 0) return años + ' años';
 
     return años + ' años y ' + meses + ' meses';
   }
@@ -1061,12 +1013,11 @@
   }
 
   // =====================================================
-  // LECTOR QR: SOLO SE ACTIVA AL PRESIONAR EL BOTÓN
+  // LECTOR QR
   // =====================================================
 
   async function abrirScanner() {
     if (scannerActivo || procesando) return;
-
     if (!validarStaff()) return;
 
     const zona = document.getElementById('zonaQR');
@@ -1074,7 +1025,6 @@
 
     zona.style.display = 'block';
     estado.textContent = 'Solicitando acceso a la cámara...';
-
     document.getElementById('btnAbrirQR').disabled = true;
 
     try {
@@ -1082,23 +1032,17 @@
         throw new Error('No se pudo cargar el lector QR.');
       }
 
-      if (!scanner) {
-        scanner = new Html5Qrcode('reader');
-      }
+      if (!scanner) scanner = new Html5Qrcode('reader');
 
       await scanner.start(
         { facingMode: 'environment' },
         {
           fps: 10,
-          qrbox: {
-            width: 220,
-            height: 220
-          },
+          qrbox: { width: 220, height: 220 },
           aspectRatio: 1
         },
         decodedText => {
           if (procesando) return;
-
           detenerScanner();
           procesarBusqueda(decodedText.trim());
         },
@@ -1135,7 +1079,6 @@
     } catch (e) {}
 
     scannerActivo = false;
-
     document.getElementById('zonaQR').style.display = 'none';
     document.getElementById('btnAbrirQR').disabled = false;
   }
@@ -1191,15 +1134,12 @@
   document.getElementById('idManual').addEventListener(
     'keydown',
     function(e) {
-      if (e.key === 'Enter') {
-        buscarManual();
-      }
+      if (e.key === 'Enter') buscarManual();
     }
   );
 
   async function procesarBusqueda(termino) {
     if (procesando) return;
-
     if (!validarStaff()) return;
 
     procesando = true;
@@ -1226,7 +1166,6 @@
           'No encontramos clientes con el nombre o código ingresado.',
           'error'
         );
-
         mostrarResultadoVacio();
         return;
       }
@@ -1254,9 +1193,7 @@
   function renderResultadosMultiples(lista) {
     let html = `
       <div class="panel">
-        <h2 class="titulo-seccion">
-          Selecciona el cliente correcto
-        </h2>
+        <h2 class="titulo-seccion">Selecciona el cliente correcto</h2>
     `;
 
     lista.forEach(cliente => {
@@ -1280,7 +1217,6 @@
     html += '</div>';
 
     const resultado = document.getElementById('resultado');
-
     resultado.innerHTML = html;
     resultado.style.display = 'block';
 
@@ -1295,7 +1231,6 @@
       );
 
       if (!boton || procesando) return;
-
       cargarDetalleDesdeSeleccion(boton.dataset.id);
     }
   );
@@ -1340,8 +1275,6 @@
       throw new Error('No encontramos la ficha de este cliente.');
     }
 
-    // La ficha completa aporta total de visitas e historial.
-    // Si esa consulta falla, se mantiene disponible el check-in.
     let fichaCompleta = null;
 
     try {
@@ -1375,7 +1308,6 @@
 
   function paseEsValido(pase) {
     const usos = numero(pase.usosRestantes);
-
     if (usos <= 0) return false;
 
     if (pase.fechaVencimiento) {
@@ -1419,19 +1351,16 @@
     ).trim();
 
     const idCliente = cliente.idCliente || '';
-
-    const edad = calcularEdad(
-      obtenerFechaNacimiento(cliente)
-    );
-
+    const edad = calcularEdad(obtenerFechaNacimiento(cliente));
     const pasesValidos = (pases || []).filter(paseEsValido);
-
-    const totalVisitas = numero(
-      fichaCompleta.totalVisitas || 0
-    );
+    const totalVisitas = numero(fichaCompleta.totalVisitas || 0);
 
     const promocionesVigentes = (promociones || []).filter(
       promo => String(promo.estado || '').toUpperCase() === 'VIGENTE'
+    );
+
+    const promocionesUtilizadas = (promociones || []).filter(
+      promo => String(promo.estado || '').toUpperCase() === 'UTILIZADO'
     );
 
     let html = '';
@@ -1441,7 +1370,6 @@
       <div class="cliente-cabecera">
         <div class="cliente-etiqueta">Cliente identificado</div>
         <div class="cliente-nombre">${escaparHTML(nombre)}</div>
-
         <div class="cliente-datos">
           <span>Código: ${escaparHTML(idCliente)}</span>
           <span>Edad: ${escaparHTML(edad)}</span>
@@ -1492,7 +1420,6 @@
           </p>
         </div>
       `;
-
     } else {
       pasesValidos.forEach(pase => {
         const restantes = numero(pase.usosRestantes);
@@ -1508,7 +1435,6 @@
 
         html += `
           <div class="pase-card">
-
             <div class="pase-superior">
               <div class="pase-nombre">
                 ${escaparHTML(pase.nombreServicio || 'Pase')}
@@ -1521,15 +1447,10 @@
               <span>/ ${totales} usos</span>
             </div>
 
-            <div class="pase-texto-restantes">
-              USOS DISPONIBLES
-            </div>
+            <div class="pase-texto-restantes">USOS DISPONIBLES</div>
 
             <div class="barra-fondo">
-              <div
-                class="barra-progreso"
-                style="width:${porcentaje}%"
-              ></div>
+              <div class="barra-progreso" style="width:${porcentaje}%"></div>
             </div>
 
             <div class="pase-vencimiento">
@@ -1544,7 +1465,6 @@
             >
               CONFIRMAR INGRESO
             </button>
-
           </div>
         `;
       });
@@ -1555,9 +1475,7 @@
     // PROMOCIONES VIGENTES
     html += `
       <div class="seccion-secundaria">
-        <div class="secundaria-titulo">
-          Promociones y beneficios
-        </div>
+        <div class="secundaria-titulo">Promociones y beneficios</div>
     `;
 
     if (promocionesVigentes.length === 0) {
@@ -1577,6 +1495,8 @@
             ? '🔄 Beneficio de recuperación'
             : 'Beneficio vigente';
 
+        const fila = Number(promo.fila);
+
         html += `
           <div class="promo-item">
             <div class="promo-nombre">
@@ -1594,6 +1514,66 @@
                 )}
               </div>
             ` : ''}
+
+            ${
+              Number.isInteger(fila) && fila >= 2
+                ? `
+                  <button
+                    class="btn-usar-promo"
+                    data-accion="usar-promocion"
+                    data-fila="${fila}"
+                    data-cliente="${escaparHTML(idCliente)}"
+                  >
+                    REGISTRAR USO DEL BENEFICIO
+                  </button>
+                `
+                : `
+                  <div class="promo-vencimiento">
+                    No se pudo identificar el registro de esta promoción.
+                  </div>
+                `
+            }
+          </div>
+        `;
+      });
+    }
+
+    // Promociones utilizadas: solo informativo.
+    if (promocionesUtilizadas.length > 0) {
+      html += `
+        <div class="secundaria-titulo" style="margin-top:16px;">
+          Beneficios utilizados
+        </div>
+      `;
+
+      promocionesUtilizadas.forEach(promo => {
+        const tipo = String(promo.tipo || '').toUpperCase();
+
+        const nombrePromo = tipo === 'CUMPLEANOS'
+          ? '🎂 Cumpleaños'
+          : tipo === 'RECUPERACION'
+            ? '🔄 Recuperación'
+            : 'Beneficio';
+
+        html += `
+          <div class="promo-item promo-utilizada">
+            <div class="promo-nombre">${nombrePromo}</div>
+            <div class="promo-detalle">
+              ${escaparHTML(promo.beneficio || 'Promoción')}
+            </div>
+            <div class="promo-estado-utilizada">
+              BENEFICIO UTILIZADO
+            </div>
+            ${promo.fechaUso ? `
+              <div class="promo-vencimiento">
+                Utilizado: ${escaparHTML(formatearFechaHora(promo.fechaUso))}
+              </div>
+            ` : ''}
+            ${promo.usadoPor ? `
+              <div class="promo-vencimiento">
+                Registrado por: ${escaparHTML(promo.usadoPor)}
+              </div>
+            ` : ''}
           </div>
         `;
       });
@@ -1604,9 +1584,7 @@
     // ÚLTIMAS VISITAS
     html += `
       <div class="seccion-secundaria">
-        <div class="secundaria-titulo">
-          Últimas visitas
-        </div>
+        <div class="secundaria-titulo">Últimas visitas</div>
     `;
 
     const visitas = fichaCompleta.ultimasVisitas || [];
@@ -1633,8 +1611,86 @@
 
     document.getElementById('resultado').innerHTML = html;
     document.getElementById('resultado').style.display = 'block';
-
     document.getElementById('btnNuevoCliente').style.display = 'block';
+  }
+
+  // =====================================================
+  // REGISTRAR USO DE PROMOCIÓN
+  // =====================================================
+
+  async function registrarUsoPromocionDesdeUI(idCliente, fila, boton) {
+    if (procesando || boton.disabled) return;
+
+    if (!validarStaff()) return;
+
+    const numeroFila = Number(fila);
+
+    if (!Number.isInteger(numeroFila) || numeroFila < 2) {
+      mostrarMensaje(
+        'No se pudo identificar correctamente la promoción.',
+        'error'
+      );
+      return;
+    }
+
+    const confirmacion = window.confirm(
+      '¿Confirmas que deseas registrar el uso de este beneficio?\n\n' +
+      'Esta acción marcará la promoción como UTILIZADA y guardará la fecha y tu nombre.'
+    );
+
+    if (!confirmacion) return;
+
+    procesando = true;
+    boton.disabled = true;
+    boton.textContent = 'REGISTRANDO BENEFICIO...';
+
+    try {
+      const resp = await llamarApi(
+        'registrarUsoPromocion',
+        {
+          fila: numeroFila,
+          idCliente: idCliente,
+          staff: staffActual
+        },
+        true
+      );
+
+      if (!resp.ok) {
+        throw new Error(
+          resp.error ||
+          (resp.data && resp.data.mensaje) ||
+          'No se pudo registrar el uso del beneficio.'
+        );
+      }
+
+      const mensajeExito =
+        resp.data && resp.data.mensaje
+          ? resp.data.mensaje
+          : 'Beneficio registrado como utilizado correctamente.';
+
+      mostrarMensaje('✓ ' + mensajeExito, 'exito');
+
+      // Volver a consultar desde el servidor para actualizar el estado.
+      await cargarDetalleCheckin(idCliente);
+
+      mostrarMensaje('✓ ' + mensajeExito, 'exito');
+
+      document.getElementById('mensaje').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    } catch (error) {
+      mostrarMensaje(error.message, 'error');
+
+      // Si falló la comunicación, no se reintenta automáticamente:
+      // el servidor podría haber guardado el uso.
+      boton.disabled = false;
+      boton.textContent = 'REGISTRAR USO DEL BENEFICIO';
+
+    } finally {
+      procesando = false;
+    }
   }
 
   // =====================================================
@@ -1644,9 +1700,7 @@
   document.getElementById('resultado').addEventListener(
     'click',
     function(e) {
-      const boton = e.target.closest(
-        '[data-accion="checkin"]'
-      );
+      const boton = e.target.closest('[data-accion="checkin"]');
 
       if (!boton || boton.disabled || procesando) return;
 
@@ -1660,11 +1714,9 @@
 
   async function confirmar(idCliente, idPase, boton) {
     if (procesando || boton.disabled) return;
-
     if (!validarStaff()) return;
 
     procesando = true;
-
     boton.disabled = true;
     boton.textContent = 'REGISTRANDO INGRESO...';
 
@@ -1699,7 +1751,6 @@
 
       mostrarMensaje(mensajeExito, 'exito');
 
-      // Actualizar los pases y el saldo después del ingreso.
       try {
         await cargarDetalleCheckin(idCliente);
       } catch (errorActualizacion) {
@@ -1719,7 +1770,6 @@
     } catch (error) {
       boton.disabled = false;
       boton.textContent = 'CONFIRMAR INGRESO';
-
       mostrarMensaje(error.message, 'error');
 
     } finally {
@@ -1727,13 +1777,30 @@
     }
   }
 
+  // Evento independiente para registrar promociones.
+  document.getElementById('resultado').addEventListener(
+    'click',
+    function(e) {
+      const boton = e.target.closest(
+        '[data-accion="usar-promocion"]'
+      );
+
+      if (!boton || boton.disabled || procesando) return;
+
+      registrarUsoPromocionDesdeUI(
+        boton.dataset.cliente,
+        boton.dataset.fila,
+        boton
+      );
+    }
+  );
+
   // =====================================================
   // MENSAJES Y ESTADOS DE PANTALLA
   // =====================================================
 
   function mostrarMensaje(texto, tipo) {
     const mensaje = document.getElementById('mensaje');
-
     mensaje.className = tipo;
     mensaje.textContent = texto;
     mensaje.style.display = 'block';
@@ -1741,7 +1808,6 @@
 
   function ocultarMensaje() {
     const mensaje = document.getElementById('mensaje');
-
     mensaje.className = '';
     mensaje.textContent = '';
     mensaje.style.display = 'none';
@@ -1751,7 +1817,6 @@
     ocultarMensaje();
 
     const resultado = document.getElementById('resultado');
-
     resultado.style.display = 'block';
     resultado.innerHTML = `
       <div class="panel cargando">
@@ -1762,7 +1827,6 @@
 
   function mostrarResultadoVacio() {
     const resultado = document.getElementById('resultado');
-
     resultado.style.display = 'block';
     resultado.innerHTML = '';
     document.getElementById('btnNuevoCliente').style.display = 'block';
@@ -1778,9 +1842,7 @@
   );
 
   async function reiniciar() {
-    if (scannerActivo) {
-      await detenerScanner();
-    }
+    if (scannerActivo) await detenerScanner();
 
     procesando = false;
 
@@ -1792,7 +1854,6 @@
     document.getElementById('btnNuevoCliente').style.display = 'none';
 
     ocultarMensaje();
-
     document.getElementById('idManual').focus();
   }
 
@@ -1800,9 +1861,8 @@
   // INICIALIZACIÓN
   // =====================================================
 
-  // Importante: aquí NO se inicia la cámara.
-  // El lector QR solo se activa al presionar "LEER CÓDIGO QR".
-
+  // La cámara NO se inicia automáticamente.
+  // Solo se activa al presionar "LEER CÓDIGO QR".
   cargarStaff();
 
 </script>
