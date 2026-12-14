@@ -20,6 +20,7 @@ let chartFrecuencia = null;
 let chartTopUnidades = null;
 let chartTopVentas = null;
 let chartTopServicios = null;
+let chartTopClientesFrecuentes = null;
 
 /******************************************************
  * Llamada al Apps Script
@@ -95,6 +96,7 @@ async function cargarDashboard() {
         await actualizarMetricasHistoricas();
         await actualizarRankingProductos();
         await actualizarGraficoTopServicios();
+        await actualizarTop5ClientesFrecuentes();
 
         const elUltima = document.getElementById("ultimaActualizacion");
         if (elUltima) {
@@ -771,6 +773,131 @@ function crearGraficoTopServicios(data, criterio) {
         }
     );
 }
+/******************************************************
+ * TOP 5 CLIENTES MÁS FRECUENTES
+ ******************************************************/
+
+async function actualizarTop5ClientesFrecuentes() {
+
+    const elPeriodo = document.getElementById("filtroGlobalPeriodo");
+    const periodo = elPeriodo ? elPeriodo.value : "90";
+
+    try {
+
+        const res = await llamarAPI("obtenerTop5ClientesFrecuentes", {
+            periodo: periodo
+        });
+
+        if (!res || !res.ok) {
+            console.error(
+                "Error al obtener Top 5 clientes:",
+                res ? res.error : "Sin respuesta"
+            );
+            return;
+        }
+
+        crearGraficoTop5ClientesFrecuentes(res.data);
+
+    } catch (error) {
+
+        console.error("Error cargando Top 5 clientes:", error);
+
+    }
+}
+
+
+/******************************************************
+ * CREAR GRÁFICO TOP 5 CLIENTES
+ ******************************************************/
+
+function crearGraficoTop5ClientesFrecuentes(data) {
+
+    const canvas = document.getElementById("graficoTop5Clientes");
+
+    if (!canvas || !data) return;
+
+    if (chartTopClientesFrecuentes) {
+        chartTopClientesFrecuentes.destroy();
+    }
+
+    chartTopClientesFrecuentes = new Chart(canvas, {
+
+        type: "bar",
+
+        data: {
+            labels: data.labels || [],
+
+            datasets: [{
+                label: "Visitas",
+                data: data.datasets?.[0]?.data || [],
+                backgroundColor: "#00897B",
+                borderRadius: 4
+            }]
+        },
+
+        options: {
+
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+
+            barPercentage: 0.7,
+            categoryPercentage: 0.8,
+
+            layout: {
+                padding: {
+                    right: 55
+                }
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                datalabels: {
+
+                    anchor: "end",
+                    align: "end",
+                    color: "#00897B",
+
+                    font: {
+                        weight: "bold",
+                        size: 11
+                    },
+
+                    formatter: function(value) {
+                        return Number(value || 0).toLocaleString("es-CL") + " visitas";
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+                    display: false,
+                    beginAtZero: true
+                },
+
+                y: {
+                    ticks: {
+                        font: {
+                            size: 10
+                        },
+                        autoSkip: false
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}
 
 /******************************************************
  * Eventos e Inicialización
@@ -791,6 +918,7 @@ window.onload = function() {
             actualizarGraficoFrecuencia();
             actualizarRankingProductos();
             actualizarGraficoTopServicios();
+            actualizarTop5ClientesFrecuentes();
         });
     }
 
