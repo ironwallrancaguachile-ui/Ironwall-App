@@ -1183,13 +1183,11 @@ function buscarBeneficiarios(uid, termino) {
   }, 300);
 }
 
-
-function seleccionarBeneficiario(
+async function seleccionarBeneficiario(
   uid,
   idCliente,
   nombre,
-  apellido,
-  promocionesJson = '[]'
+  apellido
 ) {
   const item = carrito.find(elemento =>
     elemento.uid === uid &&
@@ -1203,7 +1201,8 @@ function seleccionarBeneficiario(
     delete temporizadoresBeneficiarios[uid];
   }
 
-  tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
+  const token = (tokensBeneficiarios[uid] || 0) + 1;
+  tokensBeneficiarios[uid] = token;
 
   item.beneficiarioId = String(idCliente || '').trim();
 
@@ -1212,26 +1211,40 @@ function seleccionarBeneficiario(
     String(apellido || '')
   ).trim();
 
-  /* Guardar promociones en el artículo del carrito. */
-  try {
-    const promociones = JSON.parse(promocionesJson || '[]');
+  item.busquedaBeneficiario = '';
+  item.promociones = [];
+  item.promocionesCargando = true;
 
-    item.promociones = Array.isArray(promociones)
-      ? promociones.filter(promo =>
-          String(promo.estado || '').trim().toUpperCase() === 'VIGENTE'
-        )
-      : [];
-  } catch (error) {
-    console.error('Error leyendo promociones del beneficiario:', error);
-    item.promociones = [];
+  ocultarMensaje();
+  renderCarrito();
+
+  // Consultar promociones solamente para el cliente seleccionado.
+  const promociones = await consultarPromocionesBeneficiario(
+    uid,
+    item.beneficiarioId
+  );
+
+  // Comprobar que el artículo siga existiendo.
+  const itemActual = carrito.find(elemento =>
+    elemento.uid === uid &&
+    elemento.tipoItem === 'TICKET'
+  );
+
+  if (!itemActual) return;
+
+  // Evitar que una respuesta antigua sobrescriba otra selección.
+  if (
+    tokensBeneficiarios[uid] !== token ||
+    itemActual.beneficiarioId !== String(idCliente || '').trim()
+  ) {
+    return;
   }
 
-  item.busquedaBeneficiario = '';
+  itemActual.promociones = promociones;
+  itemActual.promocionesCargando = false;
 
   renderCarrito();
-  ocultarMensaje();
 }
-
 
 function limpiarBeneficiario(uid) {
   const item = carrito.find(elemento =>
@@ -1244,6 +1257,7 @@ function limpiarBeneficiario(uid) {
   item.beneficiarioId = '';
   item.beneficiarioNombre = '';
   item.promociones = [];
+  item.promocionesCargando = false;
   item.busquedaBeneficiario = '';
 
   tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
@@ -1253,12 +1267,18 @@ function limpiarBeneficiario(uid) {
 
 async function consultarPromocionesBeneficiario(uid, idCliente) {
   try {
-    const promociones = await llamarApiCompras(
+    const respuesta = await llamarApiCompras(
       'obtenerPromocionesBeneficiarioComprasV2',
       { idCliente: idCliente }
     );
 
-    return Array.isArray(promociones) ? promociones : [];
+    const data = desenvolverRespuesta(respuesta);
+
+    return Array.isArray(data)
+      ? data.filter(promo =>
+          String(promo.estado || '').trim().toUpperCase() === 'VIGENTE'
+        )
+      : [];
 
   } catch (error) {
     console.error(
@@ -1321,7 +1341,7 @@ function renderCarrito() {
                     Código: ${escaparHTML(item.beneficiarioId)}
                   </div>
 
-                  ${renderIndicadoresPromociones(item.promociones || [])}
+                  ${item.promocionesCargando ? '<div class="beneficiary-hint">Consultando promociones...</div>': renderIndicadoresPromociones(item.promociones || [])}
                 </div>
 
                 <button
