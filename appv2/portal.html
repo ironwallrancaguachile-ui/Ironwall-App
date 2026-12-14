@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ironwall | Sistema V2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@font-face{
+  font-family:'Archivo Extra Condensed';
+  src:url("fonts/Archivo_ExtraCondensed-Regular.ttf");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Archivo Extra Condensed';
+  src:url("fonts/Archivo_ExtraCondensed-Bold.ttf");
+  font-weight:700;
+  font-display:swap;
+}
+@font-face{
+  font-family:Boris;
+  src:url("fonts/BorisBlackBloxx.ttf");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Archivo';
+  src:url("fonts/Archivo-Regular.ttf");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Archivo';
+  src:url("fonts/Archivo-SemiBold.ttf");
+  font-weight:600;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Archivo';
+  src:url("fonts/Archivo-Bold.ttf");
+  font-weight:700;
+  font-display:swap;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Archivo',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,#eef2f7 0%,#f8f9fb 100%);
+  padding:0 20px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ENCABEZADO */
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  max-width:1250px;
+  margin:0 auto;
+  padding:15px 25px;
+}
+
+.marca{
+  display:flex;
+  align-items:center;
+  gap:0;
+}
+
+header img{
+  width:250px;
+  height:auto;
+  margin-right:-35px;
+}
+
+.tituloMarca h1{
+  font-family:Boris,sans-serif;
+  font-size:36px;
+  letter-spacing:2px;
+  line-height:.95;
+}
+
+.tituloMarca h2{
+  font-size:21px;
+  font-weight:400;
+  letter-spacing:1px;
+}
+
+.sub{
+  font-size:14px;
+  font-weight:500;
+  color:#666;
+  margin-top:3px;
+}
+
+.sub2{
+  font-family:'Archivo Extra Condensed',sans-serif;
+  font-size:13px;
+  letter-spacing:.5px;
+}
+
+.infoSistema{
+  text-align:left;
+  font-size:13px;
+  color:#666;
+  line-height:1.8;
+  padding-left:25px;
+  border-left:2px solid #e5e5e5;
+  min-width:245px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* TARJETAS */
+
+.contenido{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:35px 20px 65px;
+}
+
+.encabezadoModulos{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.encabezadoModulos h2{
+  font-size:25px;
+  font-weight:700;
+  color:#252d35;
+  letter-spacing:.3px;
+}
+
+.encabezadoModulos p{
+  font-size:15px;
+  color:#737d87;
+  margin-top:7px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:25px;
+  width:100%;
+  max-width:900px;
+}
+
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:260px;
+  padding:35px 25px;
+  background:#fff;
+  border:1px solid #e3e8ed;
+  border-radius:18px;
+  text-decoration:none;
+  color:#222;
+  box-shadow:0 5px 18px rgba(0,0,0,.055);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#16a6a0;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(0,0,0,.10);
+  border-color:#b9d9d7;
+}
+
+.card:active{
+  transform:scale(.98);
+}
+
+.icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:85px;
+  height:85px;
+  border-radius:22px;
+  background:#e8f5f4;
+  font-size:43px;
+  margin-bottom:22px;
+}
+
+.titulo{
+  font-size:23px;
+  font-weight:700;
+  color:#202a32;
+  line-height:1.2;
+}
+
+.desc{
+  font-size:14px;
+  color:#6d7780;
+  line-height:1.5;
+  margin-top:9px;
+  max-width:290px;
+}
+
+.accion{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:23px;
+  padding:10px 22px;
+  background:#168f8a;
+  color:white;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.4px;
+}
+
+.card:hover .accion{
+  background:#117b76;
+}
+
+footer{
+  margin:10px 0 18px;
+  text-align:center;
+  color:#999;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+/* TABLETS Y CELULARES */
+
+@media(max-width:768px){
+  body{
+    padding:0 16px;
+  }
+
+  header{
+    flex-direction:column;
+    align-items:center;
+    padding:0;
+    margin:0 auto;
+  }
+
+  .marca{
+    width:100%;
+    justify-content:center;
+  }
+
+  header img{
+    width:175px;
+    margin-right:0;
+    margin-top:-5px;
+    margin-bottom:-20px;
+  }
+
+  .tituloMarca{
+    margin-left:-12px;
+    margin-top:-5px;
+  }
+
+  .tituloMarca h1{
+    font-size:25px;
+    letter-spacing:1px;
+  }
+
+  .tituloMarca h2{
+    font-size:18px;
+  }
+
+  .sub{
+    font-size:13px;
+    margin-top:4px;
+  }
+
+  .sub2{
+    font-size:11px;
+  }
+
+  .infoSistema{
+    width:100%;
+    min-width:0;
+    margin-top:12px;
+    padding:9px 10px 0;
+    border-left:none;
+    border-top:2px solid #e5e5e5;
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .contenido{
+    padding:30px 0 35px;
+  }
+
+  .encabezadoModulos{
+    margin-bottom:22px;
+  }
+
+  .encabezadoModulos h2{
+    font-size:21px;
+  }
+
+  .encabezadoModulos p{
+    font-size:13px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+    gap:16px;
+    max-width:460px;
+  }
+
+  .card{
+    min-height:205px;
+    padding:25px 18px;
+    border-radius:14px;
+  }
+
+  .icon{
+    width:65px;
+    height:65px;
+    border-radius:17px;
+    font-size:34px;
+    margin-bottom:14px;
+  }
+
+  .titulo{
+    font-size:21px;
+  }
+
+  .desc{
+    font-size:13px;
+    margin-top:6px;
+  }
+
+  .accion{
+    margin-top:16px;
+    padding:9px 20px;
+  }
+
+  footer{
+    margin-top:auto;
+    padding-top:15px;
+  }
+}
+
+/* CELULAR HORIZONTAL */
+
+@media(max-height:500px) and (orientation:landscape){
+  header{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .marca{
+    width:auto;
+  }
+
+  header img{
+    width:135px;
+    margin:0;
+  }
+
+  .tituloMarca{
+    margin:0 0 0 -10px;
+  }
+
+  .infoSistema{
+    width:auto;
+    border-left:2px solid #e5e5e5;
+    border-top:none;
+    padding:0 0 0 12px;
+    margin:0;
+  }
+
+  .contenido{
+    padding:15px 0 25px;
+  }
+
+  .encabezadoModulos{
+    margin-bottom:15px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:750px;
+  }
+
+  .card{
+    min-height:180px;
+    padding:15px;
+  }
+
+  .icon{
+    width:55px;
+    height:55px;
+    font-size:29px;
+    margin-bottom:10px;
+  }
+
+  .accion{
+    margin-top:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="marca">
+    <img src="img/logosn.png" alt="Logo Ironwall">
+
+    <div class="tituloMarca">
+      <h1>IRONWALL</h1>
+      <h2>Rancagua</h2>
+      <div class="sub">Sistema de Gestión V2</div>
+      <div class="sub2">Operaciones • Ventas • Check-in</div>
+    </div>
+  </div>
+
+  <div class="infoSistema">
+    <div id="fechaActual"></div>
+    <div id="horaActual"></div>
+    <div>
+      Turno actual: <strong><span id="turnoActual"></span></strong>
+    </div>
+  </div>
+</header>
+
+<main class="contenido">
+
+  <div class="encabezadoModulos">
+    <h2>Panel de Operaciones</h2>
+    <p>Selecciona el módulo que necesitas utilizar</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- CARRITO DE COMPRAS -->
+
+    <a class="card" href="venta-carrito.html">
+      <div class="icon">🛒</div>
+
+      <div class="titulo">Carrito de Compras</div>
+
+      <div class="desc">
+        Tickets de entrada, ventas de productos y arriendos.
+      </div>
+
+      <div class="accion">
+        INGRESAR →
+      </div>
+    </a>
+
+    <!-- CHECK-IN -->
+
+    <a class="card" href="checkin.html">
+      <div class="icon">🎟️</div>
+
+      <div class="titulo">Check-in</div>
+
+      <div class="desc">
+        Buscar clientes, revisar pases disponibles y registrar ingresos.
+      </div>
+
+      <div class="accion">
+        INGRESAR →
+      </div>
+    </a>
+
+  </div>
+
+</main>
+
+<footer>
+  Ironwall Gestión V2 | Rancagua 2026
+</footer>
+
+<script>
+function actualizarSistema(){
+  const ahora = new Date();
+
+  const opcionesFecha = {
+    weekday:'long',
+    year:'numeric',
+    month:'long',
+    day:'numeric'
+  };
+
+  document.getElementById("fechaActual").textContent =
+    "📅 " + ahora.toLocaleDateString('es-CL',opcionesFecha);
+
+  document.getElementById("horaActual").textContent =
+    "🕒 " + ahora.toLocaleTimeString('es-CL');
+
+  const hora = ahora.getHours();
+
+  let turno = "Mañana";
+
+  if(hora >= 13 && hora < 18){
+    turno = "Tarde";
+  }
+
+  if(hora >= 18 || hora < 6){
+    turno = "Noche";
+  }
+
+  document.getElementById("turnoActual").textContent = turno;
+}
+
+actualizarSistema();
+setInterval(actualizarSistema,1000);
+</script>
+
+</body>
+</html>
