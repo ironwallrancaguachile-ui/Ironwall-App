@@ -22,6 +22,7 @@ let chartTopVentas = null;
 let chartTopServicios = null;
 let chartTopClientesFrecuentes = null;
 
+
 /******************************************************
  * Llamada al Apps Script
  ******************************************************/
@@ -812,8 +813,7 @@ async function actualizarTop5ClientesFrecuentes() {
 
 function crearGraficoTop5ClientesFrecuentes(data) {
 
-    const canvas = document.getElementById("graficoTop5Clientes");
-
+      const canvas = document.getElementById("graficoTopClientesFrecuentes");
     if (!canvas || !data) return;
 
     if (chartTopClientesFrecuentes) {
