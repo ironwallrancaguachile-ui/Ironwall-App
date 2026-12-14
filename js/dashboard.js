@@ -896,6 +896,11 @@ function crearGraficoTop5ClientesFrecuentes(data) {
         }
 
     });
+    const res = await llamarAPI("obtenerTop5ClientesFrecuentes", {
+    periodo: periodo
+});
+
+console.log("RESPUESTA TOP 5 CLIENTES:", res);
 
 }
 
