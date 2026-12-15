@@ -692,20 +692,37 @@ function obtenerStock(item) {
 ========================================================= */
 
 function obtenerCantidadSeleccionada(codigo, tipo) {
+
   const codigoBuscado = String(codigo);
 
   return carrito.reduce((total, item) => {
-    if (
-      item.tipoItem !== tipo ||
-      String(item.codigo) !== codigoBuscado
-    ) {
+
+    // Los tickets se identifican por TICKET.
+    if (tipo === 'TICKET') {
+
+      if (
+        item.tipoItem === 'TICKET' &&
+        String(item.codigo) === codigoBuscado
+      ) {
+        return total + Number(item.cantidad || 0);
+      }
+
       return total;
     }
 
-    return total + Number(item.cantidad || 0);
+    // Tienda y Arriendos se guardan como PRODUCTO.
+    if (
+      item.tipoItem === 'PRODUCTO' &&
+      item.operacion === tipo &&
+      String(item.codigo) === codigoBuscado
+    ) {
+      return total + Number(item.cantidad || 0);
+    }
+
+    return total;
+
   }, 0);
 }
-
 
 /* =========================================================
    PESTAÑAS Y CATÁLOGO
