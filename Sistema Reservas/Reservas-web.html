@@ -798,8 +798,10 @@
 
         abrirModalPago(datosCompletos);
       } catch (err) {
-        if (err.name === 'AbortError') return;
-        mostrarMensaje(err.message, 'error');
+        if (ctrl.signal.aborted) return;
+        mostrarMensaje(err.name === 'AbortError'
+          ? 'La conexión tardó demasiado. Tu reserva puede haber quedado guardada; consúltanos antes de reintentar.'
+          : err.message, 'error');
       } finally {
         if (controladorPeticion === ctrl) {
           controladorPeticion = null;
