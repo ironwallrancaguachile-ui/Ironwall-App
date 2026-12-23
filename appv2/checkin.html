@@ -372,6 +372,11 @@
     background: white;
   }
 
+  .pase-card.pase-agotado {
+    background: #fafafa;
+    border-color: #e8c5c1;
+  }
+
   .pase-superior {
     display: flex;
     justify-content: space-between;
@@ -395,6 +400,11 @@
     white-space: nowrap;
   }
 
+  .pase-agotado .pase-estado {
+    background: var(--rojo-fondo);
+    color: var(--rojo);
+  }
+
   .pase-saldo {
     display: flex;
     align-items: baseline;
@@ -407,6 +417,10 @@
     line-height: 1;
     color: var(--verde);
     font-weight: 900;
+  }
+
+  .pase-agotado .pase-saldo strong {
+    color: var(--rojo);
   }
 
   .pase-saldo span {
@@ -436,6 +450,11 @@
     height: 100%;
     border-radius: 20px;
     background: var(--turquesa);
+    transition: width .25s ease;
+  }
+
+  .pase-agotado .barra-progreso {
+    background: var(--rojo);
   }
 
   .pase-vencimiento {
@@ -571,7 +590,6 @@
 
   .sin-promo .promo-punto { background: #aab3b9; }
 
-  /* NUEVO: acción para registrar uso de promoción */
   .btn-usar-promo {
     width: 100%;
     margin-top: 10px;
@@ -1382,14 +1400,14 @@
       <div class="resumen-grid">
         <div class="resumen-card">
           <div class="etiqueta">Visitas acumuladas</div>
-          <div class="valor">${totalVisitas}</div>
+          <div class="valor" data-total-visitas>${totalVisitas}</div>
           <div class="detalle">Ingresos registrados</div>
         </div>
 
         <div class="resumen-card">
           <div class="etiqueta">Promociones</div>
-          <div class="valor">${promocionesVigentes.length}</div>
-          <div class="detalle">
+          <div class="valor" data-total-promociones>${promocionesVigentes.length}</div>
+          <div class="detalle" data-detalle-promociones>
             ${promocionesVigentes.length > 0
               ? 'Beneficio(s) vigente(s)'
               : 'Sin beneficios vigentes'}
@@ -1403,7 +1421,7 @@
       <div class="panel">
         <div class="pases-titulo">
           <h2>Pases disponibles</h2>
-          <span class="contador-pases">
+          <span class="contador-pases" data-contador-pases>
             ${pasesValidos.length} activo(s)
           </span>
         </div>
@@ -1434,7 +1452,10 @@
           : 'Sin fecha de vencimiento';
 
         html += `
-          <div class="pase-card">
+          <div
+            class="pase-card"
+            data-pase-card="${escaparHTML(pase.idPase)}"
+          >
             <div class="pase-superior">
               <div class="pase-nombre">
                 ${escaparHTML(pase.nombreServicio || 'Pase')}
@@ -1443,14 +1464,18 @@
             </div>
 
             <div class="pase-saldo">
-              <strong>${restantes}</strong>
-              <span>/ ${totales} usos</span>
+              <strong data-usos-restantes>${restantes}</strong>
+              <span data-total-usos> / ${totales} usos</span>
             </div>
 
             <div class="pase-texto-restantes">USOS DISPONIBLES</div>
 
             <div class="barra-fondo">
-              <div class="barra-progreso" style="width:${porcentaje}%"></div>
+              <div
+                class="barra-progreso"
+                data-barra-pase
+                style="width:${porcentaje}%"
+              ></div>
             </div>
 
             <div class="pase-vencimiento">
@@ -1498,7 +1523,10 @@
         const fila = Number(promo.fila);
 
         html += `
-          <div class="promo-item">
+          <div
+            class="promo-item"
+            data-promo-card="${escaparHTML(fila)}"
+          >
             <div class="promo-nombre">
               ${nombrePromo}
             </div>
@@ -1538,7 +1566,7 @@
       });
     }
 
-    // Promociones utilizadas: solo informativo.
+    // PROMOCIONES UTILIZADAS
     if (promocionesUtilizadas.length > 0) {
       html += `
         <div class="secundaria-titulo" style="margin-top:16px;">
@@ -1615,6 +1643,162 @@
   }
 
   // =====================================================
+  // ACTUALIZACIÓN LOCAL DEL PASE DESPUÉS DEL CHECK-IN
+  // =====================================================
+
+  function actualizarCheckinEnPantalla(idPase, usosRestantes) {
+    const tarjetas = Array.from(
+      document.querySelectorAll('[data-pase-card]')
+    );
+
+    const tarjeta = tarjetas.find(
+      elemento => elemento.dataset.paseCard === String(idPase)
+    );
+
+    if (!tarjeta) {
+      console.warn('No se encontró en pantalla el pase actualizado:', idPase);
+      return;
+    }
+
+    const restantes = Math.max(0, numero(usosRestantes));
+
+    const saldo = tarjeta.querySelector('[data-usos-restantes]');
+    const barra = tarjeta.querySelector('[data-barra-pase]');
+    const boton = tarjeta.querySelector('[data-accion="checkin"]');
+    const estado = tarjeta.querySelector('.pase-estado');
+    const textoRestantes = tarjeta.querySelector('.pase-texto-restantes');
+    const totalElemento = tarjeta.querySelector('[data-total-usos]');
+
+    const total = totalElemento
+      ? numero(totalElemento.textContent.replace(/[^\d.-]/g, ''))
+      : 0;
+
+    const porcentaje = total > 0
+      ? Math.min(100, Math.max(0, (restantes / total) * 100))
+      : 0;
+
+    if (saldo) saldo.textContent = restantes;
+    if (barra) barra.style.width = porcentaje + '%';
+
+    if (restantes <= 0) {
+      tarjeta.classList.add('pase-agotado');
+
+      if (estado) estado.textContent = 'AGOTADO';
+      if (textoRestantes) textoRestantes.textContent = 'SIN USOS DISPONIBLES';
+
+      if (boton) {
+        boton.disabled = true;
+        boton.textContent = 'PASE SIN USOS';
+      }
+
+    } else {
+      tarjeta.classList.remove('pase-agotado');
+
+      if (estado) estado.textContent = 'VIGENTE';
+      if (textoRestantes) textoRestantes.textContent = 'USOS DISPONIBLES';
+
+      if (boton) {
+        boton.disabled = false;
+        boton.textContent = 'CONFIRMAR INGRESO';
+      }
+    }
+
+    // Actualizar contador de pases activos.
+    const contador = document.querySelector('[data-contador-pases]');
+
+    if (contador) {
+      const activos = tarjetas.filter(elemento => {
+        const valor = elemento.querySelector('[data-usos-restantes]');
+        return valor && numero(valor.textContent) > 0;
+      }).length;
+
+      contador.textContent = activos + ' activo(s)';
+    }
+
+    // Actualizar visitas acumuladas.
+    const totalVisitas = document.querySelector('[data-total-visitas]');
+
+    if (totalVisitas) {
+      totalVisitas.textContent =
+        numero(totalVisitas.textContent) + 1;
+    }
+  }
+
+  // =====================================================
+  // ACTUALIZACIÓN LOCAL DE PROMOCIÓN
+  // =====================================================
+
+  function actualizarPromocionEnPantalla(fila, datosRespuesta) {
+    const tarjetas = Array.from(
+      document.querySelectorAll('[data-promo-card]')
+    );
+
+    const tarjeta = tarjetas.find(
+      elemento => elemento.dataset.promoCard === String(fila)
+    );
+
+    if (!tarjeta) return;
+
+    // Evitar descontar dos veces la misma promoción.
+    if (tarjeta.dataset.promocionUtilizada === 'true') return;
+
+    tarjeta.dataset.promocionUtilizada = 'true';
+    tarjeta.classList.add('promo-utilizada');
+
+    const boton = tarjeta.querySelector('[data-accion="usar-promocion"]');
+
+    if (boton) boton.remove();
+
+    const estado = document.createElement('div');
+    estado.className = 'promo-estado-utilizada';
+    estado.textContent = 'BENEFICIO UTILIZADO';
+    tarjeta.appendChild(estado);
+
+    // Mostrar fecha solamente si el servidor la devuelve.
+    const datos = datosRespuesta || {};
+    const fechaUso =
+      datos.fechaUso ||
+      datos.fecha ||
+      datos.fechaRegistro ||
+      '';
+
+    if (fechaUso) {
+      const fecha = document.createElement('div');
+      fecha.className = 'promo-vencimiento';
+      fecha.textContent = 'Utilizado: ' + formatearFechaHora(fechaUso);
+      tarjeta.appendChild(fecha);
+    }
+
+    // El nombre del staff es el que se envió al servidor.
+    if (staffActual) {
+      const usadoPor = document.createElement('div');
+      usadoPor.className = 'promo-vencimiento';
+      usadoPor.textContent = 'Registrado por: ' + staffActual;
+      tarjeta.appendChild(usadoPor);
+    }
+
+    // Actualizar contador de promociones vigentes.
+    const contador = document.querySelector('[data-total-promociones]');
+
+    if (contador) {
+      contador.textContent = Math.max(
+        0,
+        numero(contador.textContent) - 1
+      );
+    }
+
+    const detalle = document.querySelector('[data-detalle-promociones]');
+
+    if (detalle && contador) {
+      const cantidad = numero(contador.textContent);
+
+      detalle.textContent = cantidad > 0
+        ? 'Beneficio(s) vigente(s)'
+        : 'Sin beneficios vigentes';
+    }
+  }
+
+  // =====================================================
   // REGISTRAR USO DE PROMOCIÓN
   // =====================================================
 
@@ -1668,10 +1852,11 @@
           ? resp.data.mensaje
           : 'Beneficio registrado como utilizado correctamente.';
 
-      mostrarMensaje('✓ ' + mensajeExito, 'exito');
-
-      // Volver a consultar desde el servidor para actualizar el estado.
-      await cargarDetalleCheckin(idCliente);
+      // Actualizar solamente la promoción afectada.
+      actualizarPromocionEnPantalla(
+        numeroFila,
+        resp.data || {}
+      );
 
       mostrarMensaje('✓ ' + mensajeExito, 'exito');
 
@@ -1683,8 +1868,7 @@
     } catch (error) {
       mostrarMensaje(error.message, 'error');
 
-      // Si falló la comunicación, no se reintenta automáticamente:
-      // el servidor podría haber guardado el uso.
+      // No se reintenta una escritura si la respuesta es incierta.
       boton.disabled = false;
       boton.textContent = 'REGISTRAR USO DEL BENEFICIO';
 
@@ -1739,26 +1923,30 @@
 
       const usosRestantes = resp.data
         ? resp.data.usosRestantes
-        : '';
+        : null;
+
+      // Actualizar la ficha únicamente si el servidor devolvió el saldo.
+      if (
+        usosRestantes !== null &&
+        usosRestantes !== undefined &&
+        usosRestantes !== ''
+      ) {
+        actualizarCheckinEnPantalla(idPase, usosRestantes);
+      } else {
+        // Si el servidor no devuelve el saldo, no inventamos el resultado.
+        boton.disabled = true;
+        boton.textContent = 'INGRESO REGISTRADO';
+      }
 
       const mensajeExito =
         '✓ INGRESO REGISTRADO CORRECTAMENTE.' +
         (
+          usosRestantes !== null &&
+          usosRestantes !== undefined &&
           usosRestantes !== ''
             ? ' Quedan ' + usosRestantes + ' uso(s) disponibles.'
             : ''
         );
-
-      mostrarMensaje(mensajeExito, 'exito');
-
-      try {
-        await cargarDetalleCheckin(idCliente);
-      } catch (errorActualizacion) {
-        console.warn(
-          'Ingreso registrado, pero no se pudo actualizar la ficha:',
-          errorActualizacion
-        );
-      }
 
       mostrarMensaje(mensajeExito, 'exito');
 
