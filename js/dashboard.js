@@ -779,7 +779,7 @@ function crearGraficoTopServicios(data, criterio) {
     );
 }
 /******************************************************
- * TOP 5 CLIENTES MÁS FRECUENTES
+ * TOP 10 CLIENTES MÁS FRECUENTES
  ******************************************************/
 
 async function actualizarTop5ClientesFrecuentes() {
@@ -795,7 +795,7 @@ async function actualizarTop5ClientesFrecuentes() {
 
         if (!res || !res.ok) {
             console.error(
-                "Error al obtener Top 5 clientes:",
+                "Error al obtener Top 10 clientes:",
                 res ? res.error : "Sin respuesta"
             );
             return;
@@ -805,14 +805,14 @@ async function actualizarTop5ClientesFrecuentes() {
 
     } catch (error) {
 
-        console.error("Error cargando Top 5 clientes:", error);
+        console.error("Error cargando Top 10 clientes:", error);
 
     }
 }
 
 
 /******************************************************
- * CREAR GRÁFICO TOP 5 CLIENTES
+ * CREAR GRÁFICO TOP 10 CLIENTES
  ******************************************************/
 
 function crearGraficoTop5ClientesFrecuentes(data) {
