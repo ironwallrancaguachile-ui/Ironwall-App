@@ -161,7 +161,6 @@ async function actualizarMetricasHistoricas() {
 /******************************************************
  * Actualizar KPIs
  ******************************************************/
-
 function actualizarKPIs(k) {
     if (!k) return;
 
@@ -180,15 +179,19 @@ function actualizarKPIs(k) {
     if (elInventario) elInventario.innerHTML = pesos(k.valorInventario);
 
     const elArriendosMonto = document.getElementById("arriendosMontoHistorico");
+    const montoArriendos = Number(k.arriendosMontoHistorico || 0);
+
     if (elArriendosMonto) {
-        elArriendosMonto.innerHTML = pesos(k.arriendosMontoHistorico);
+        elArriendosMonto.innerHTML = pesos(montoArriendos);
     }
     
     const elArriendosUnidades = document.getElementById("arriendosUnidadesHistorico");
     if (elArriendosUnidades) {
-        elArriendosUnidades.innerHTML =
-            Number(k.arriendosUnidadesHistorico || 0).toLocaleString("es-CL");
+        const VALOR_ARRIENDO = 3000;
+        const unidadesEstimadas = Math.round(montoArriendos / VALOR_ARRIENDO);
+        elArriendosUnidades.innerHTML = unidadesEstimadas.toLocaleString("es-CL");
     }
+
     const selector = document.getElementById("filtroGlobalPeriodo");
 
     if (selector) {
@@ -200,6 +203,7 @@ function actualizarKPIs(k) {
         }
     }
 }
+
 
 /******************************************************
  * Tablas
