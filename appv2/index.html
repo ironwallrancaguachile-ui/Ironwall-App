@@ -961,6 +961,7 @@ function agregarAlCarrito(codigo, tipo) {
       precioUnitario: precio,
       beneficiarioId: '',
       beneficiarioNombre: '',
+      registrarCheckin: false,
       promociones: [],
       busquedaBeneficiario: '',
       operacion: 'VENTA'
@@ -1272,6 +1273,7 @@ function limpiarBeneficiario(uid) {
   if (!item) return;
 
   item.beneficiarioId = '';
+  item.registrarCheckin = false;
   item.beneficiarioNombre = '';
   item.promociones = [];
   item.promocionesCargando = false;
@@ -1280,6 +1282,17 @@ function limpiarBeneficiario(uid) {
   tokensBeneficiarios[uid] = (tokensBeneficiarios[uid] || 0) + 1;
 
   renderCarrito();
+}
+
+function cambiarCheckinAutomatico(uid, activo) {
+  const item = carrito.find(elemento =>
+    elemento.uid === uid &&
+    elemento.tipoItem === 'TICKET'
+  );
+
+  if (!item) return;
+
+  item.registrarCheckin = Boolean(activo);
 }
 
 async function consultarPromocionesBeneficiario(uid, idCliente) {
@@ -1358,7 +1371,11 @@ function renderCarrito() {
                     Código: ${escaparHTML(item.beneficiarioId)}
                   </div>
 
-                  ${item.promocionesCargando ? '<div class="beneficiary-hint">Consultando promociones...</div>': renderIndicadoresPromociones(item.promociones || [])}
+                  ${
+                    item.promocionesCargando
+                      ? '<div class="beneficiary-hint">Consultando promociones...</div>'
+                      : renderIndicadoresPromociones(item.promociones || [])
+                  }
                 </div>
 
                 <button
@@ -1369,6 +1386,32 @@ function renderCarrito() {
                   CAMBIAR
                 </button>
               </div>
+
+              <label style="
+                display:flex;
+                align-items:center;
+                gap:8px;
+                margin-top:12px;
+                font-size:12px;
+                color:var(--text);
+                cursor:pointer;
+              ">
+                <input
+                  type="checkbox"
+                  ${item.registrarCheckin ? 'checked' : ''}
+                  onchange="cambiarCheckinAutomatico(
+                    ${argumentoJS(item.uid)},
+                    this.checked
+                  )"
+                  style="
+                    width:16px;
+                    height:16px;
+                    accent-color:var(--turquoise);
+                    cursor:pointer;
+                  "
+                >
+                Registrar check-in inmediatamente
+              </label>
             </div>
           `;
         } else {
@@ -1581,7 +1624,11 @@ async function confirmarCompra() {
         item.tipoItem === 'TICKET'
           ? item.beneficiarioId.trim()
           : '',
-
+      registrarCheckin:
+        item.tipoItem === 'TICKET'
+          ? Boolean(item.registrarCheckin)
+          : false,
+            
       operacion: item.operacion
     }))
   };
