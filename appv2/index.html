@@ -1284,16 +1284,18 @@ function limpiarBeneficiario(uid) {
   renderCarrito();
 }
 
+
 function cambiarCheckinAutomatico(uid, activo) {
   const item = carrito.find(elemento =>
     elemento.uid === uid &&
     elemento.tipoItem === 'TICKET'
   );
 
-  if (!item) return;
+  if (!item || !item.beneficiarioId) return;
 
   item.registrarCheckin = Boolean(activo);
 }
+
 
 async function consultarPromocionesBeneficiario(uid, idCliente) {
   try {
