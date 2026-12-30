@@ -1326,6 +1326,7 @@ async function consultarPromocionesBeneficiario(uid, idCliente) {
 ========================================================= */
 
 
+
 function renderCarrito() {
   const contenedor = document.getElementById('carrito');
 
@@ -1351,25 +1352,18 @@ function renderCarrito() {
   if (!carrito.length) {
     contenedor.innerHTML =
       '<div class="cart-empty">Todavía no hay artículos en el carrito.</div>';
-
   } else {
     contenedor.innerHTML = carrito.map(item => {
-
       const subtotal = item.cantidad * item.precioUnitario;
       const esTicket = item.tipoItem === 'TICKET';
-
-      // Asegurar que todos los tickets tengan un estado inicial.
-      if (esTicket && typeof item.registrarCheckin !== 'boolean') {
-        item.registrarCheckin = false;
-      }
+      const esTienda = !esTicket && item.operacion === 'VENTA';
+      const esArriendo = !esTicket && item.operacion === 'ARRIENDO';
 
       let bloqueBeneficiario = '';
       let bloqueCheckin = '';
 
       if (esTicket) {
-
         if (item.beneficiarioId) {
-
           bloqueBeneficiario = `
             <div class="beneficiary">
               <label>BENEFICIARIO ASIGNADO</label>
@@ -1384,10 +1378,9 @@ function renderCarrito() {
                     Código: ${escaparHTML(item.beneficiarioId)}
                   </div>
 
-                  ${
-                    item.promocionesCargando
-                      ? '<div class="beneficiary-hint">Consultando promociones...</div>'
-                      : renderIndicadoresPromociones(item.promociones || [])
+                  ${item.promocionesCargando
+                    ? '<div class="beneficiary-hint">Consultando promociones...</div>'
+                    : renderIndicadoresPromociones(item.promociones || [])
                   }
                 </div>
 
@@ -1402,7 +1395,11 @@ function renderCarrito() {
             </div>
           `;
 
-          // CASILLA DE CHECK-IN AUTOMÁTICO
+          // Check-in automático individual para cada ticket.
+          if (typeof item.registrarCheckin !== 'boolean') {
+            item.registrarCheckin = false;
+          }
+
           bloqueCheckin = `
             <div style="
               display:flex;
@@ -1447,6 +1444,7 @@ function renderCarrito() {
                 "
               >
                 Registrar check-in inmediatamente
+
                 <span style="
                   display:block;
                   margin-top:3px;
@@ -1459,9 +1457,7 @@ function renderCarrito() {
               </label>
             </div>
           `;
-
         } else {
-
           bloqueBeneficiario = `
             <div class="beneficiary">
               <label>BUSCAR BENEFICIARIO *</label>
@@ -1472,10 +1468,7 @@ function renderCarrito() {
                   autocomplete="off"
                   value="${escaparHTML(item.busquedaBeneficiario || '')}"
                   placeholder="Nombre, apellido o código de cliente..."
-                  oninput="buscarBeneficiarios(
-                    ${argumentoJS(item.uid)},
-                    this.value
-                  )"
+                  oninput="buscarBeneficiarios(${argumentoJS(item.uid)},this.value)"
                 >
 
                 <div
@@ -1497,9 +1490,17 @@ function renderCarrito() {
         }
       }
 
+      // Clasificación correcta: los productos se guardan como PRODUCTO.
+      const etiquetaTipo = esTicket
+        ? 'TICKET'
+        : esTienda
+          ? 'TIENDA'
+          : esArriendo
+            ? 'ARRIENDO'
+            : 'PRODUCTO';
+
       return `
         <div class="cart-item">
-
           <div class="cart-item-top">
             <div>
               <div class="cart-item-name">
@@ -1507,13 +1508,7 @@ function renderCarrito() {
               </div>
 
               <div class="cart-item-type">
-                ${
-                  esTicket
-                    ? 'TICKET'
-                    : item.operacion === 'VENTA'
-                      ? 'TIENDA'
-                      : 'ARRIENDO'
-                }
+                ${etiquetaTipo}
               </div>
             </div>
 
@@ -1528,15 +1523,9 @@ function renderCarrito() {
                 ? '<span class="small-note">1 ticket · 1 beneficiario</span>'
                 : `
                   <div class="quantity-control">
-                    <button
-                      onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)"
-                    >−</button>
-
+                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)">−</button>
                     <span>${item.cantidad}</span>
-
-                    <button
-                      onclick="cambiarCantidad(${argumentoJS(item.uid)},1)"
-                    >+</button>
+                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},1)">+</button>
                   </div>
                 `
             }
@@ -1550,9 +1539,7 @@ function renderCarrito() {
           </div>
 
           ${bloqueBeneficiario}
-
           ${bloqueCheckin}
-
         </div>
       `;
     }).join('');
@@ -1572,6 +1559,7 @@ function renderCarrito() {
   document.getElementById('btnProcesar').disabled =
     carrito.length === 0 || procesando;
 }
+
 
 
 
