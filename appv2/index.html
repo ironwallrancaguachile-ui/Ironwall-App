@@ -1323,6 +1323,7 @@ async function consultarPromocionesBeneficiario(uid, idCliente) {
    RENDERIZAR CARRITO
 ========================================================= */
 
+
 function renderCarrito() {
   const contenedor = document.getElementById('carrito');
 
@@ -1348,15 +1349,25 @@ function renderCarrito() {
   if (!carrito.length) {
     contenedor.innerHTML =
       '<div class="cart-empty">Todavía no hay artículos en el carrito.</div>';
+
   } else {
     contenedor.innerHTML = carrito.map(item => {
+
       const subtotal = item.cantidad * item.precioUnitario;
       const esTicket = item.tipoItem === 'TICKET';
 
+      // Asegurar que todos los tickets tengan un estado inicial.
+      if (esTicket && typeof item.registrarCheckin !== 'boolean') {
+        item.registrarCheckin = false;
+      }
+
       let bloqueBeneficiario = '';
+      let bloqueCheckin = '';
 
       if (esTicket) {
+
         if (item.beneficiarioId) {
+
           bloqueBeneficiario = `
             <div class="beneficiary">
               <label>BENEFICIARIO ASIGNADO</label>
@@ -1386,35 +1397,69 @@ function renderCarrito() {
                   CAMBIAR
                 </button>
               </div>
+            </div>
+          `;
 
-              <label style="
-                display:flex;
-                align-items:center;
-                gap:8px;
-                margin-top:12px;
-                font-size:12px;
-                color:var(--text);
-                cursor:pointer;
-              ">
-                <input
-                  type="checkbox"
-                  ${item.registrarCheckin ? 'checked' : ''}
-                  onchange="cambiarCheckinAutomatico(
-                    ${argumentoJS(item.uid)},
-                    this.checked
-                  )"
-                  style="
-                    width:16px;
-                    height:16px;
-                    accent-color:var(--turquoise);
-                    cursor:pointer;
-                  "
-                >
+          // CASILLA DE CHECK-IN AUTOMÁTICO
+          bloqueCheckin = `
+            <div style="
+              display:flex;
+              align-items:center;
+              gap:10px;
+              margin-top:12px;
+              padding:11px 12px;
+              background:#f0fbfa;
+              border:1px solid #b9e9e6;
+              border-radius:8px;
+            ">
+              <input
+                type="checkbox"
+                id="checkin_${escaparHTML(item.uid)}"
+                ${item.registrarCheckin ? 'checked' : ''}
+                onchange="cambiarCheckinAutomatico(
+                  ${argumentoJS(item.uid)},
+                  this.checked
+                )"
+                style="
+                  width:19px;
+                  height:19px;
+                  min-width:19px;
+                  margin:0;
+                  padding:0;
+                  accent-color:#159c9a;
+                  cursor:pointer;
+                "
+              >
+
+              <label
+                for="checkin_${escaparHTML(item.uid)}"
+                style="
+                  display:block;
+                  margin:0;
+                  color:#101e2c;
+                  font-family:Archivo,sans-serif;
+                  font-size:12px;
+                  font-weight:700;
+                  line-height:1.4;
+                  cursor:pointer;
+                "
+              >
                 Registrar check-in inmediatamente
+                <span style="
+                  display:block;
+                  margin-top:3px;
+                  color:#748391;
+                  font-size:10px;
+                  font-weight:400;
+                ">
+                  El pase se utilizará automáticamente al completar la compra.
+                </span>
               </label>
             </div>
           `;
+
         } else {
+
           bloqueBeneficiario = `
             <div class="beneficiary">
               <label>BUSCAR BENEFICIARIO *</label>
@@ -1425,7 +1470,10 @@ function renderCarrito() {
                   autocomplete="off"
                   value="${escaparHTML(item.busquedaBeneficiario || '')}"
                   placeholder="Nombre, apellido o código de cliente..."
-                  oninput="buscarBeneficiarios(${argumentoJS(item.uid)},this.value)"
+                  oninput="buscarBeneficiarios(
+                    ${argumentoJS(item.uid)},
+                    this.value
+                  )"
                 >
 
                 <div
@@ -1449,6 +1497,7 @@ function renderCarrito() {
 
       return `
         <div class="cart-item">
+
           <div class="cart-item-top">
             <div>
               <div class="cart-item-name">
@@ -1459,7 +1508,7 @@ function renderCarrito() {
                 ${
                   esTicket
                     ? 'TICKET'
-                    : item.tipoItem === 'VENTA'
+                    : item.operacion === 'VENTA'
                       ? 'TIENDA'
                       : 'ARRIENDO'
                 }
@@ -1477,9 +1526,15 @@ function renderCarrito() {
                 ? '<span class="small-note">1 ticket · 1 beneficiario</span>'
                 : `
                   <div class="quantity-control">
-                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)">−</button>
+                    <button
+                      onclick="cambiarCantidad(${argumentoJS(item.uid)},-1)"
+                    >−</button>
+
                     <span>${item.cantidad}</span>
-                    <button onclick="cambiarCantidad(${argumentoJS(item.uid)},1)">+</button>
+
+                    <button
+                      onclick="cambiarCantidad(${argumentoJS(item.uid)},1)"
+                    >+</button>
                   </div>
                 `
             }
@@ -1493,6 +1548,9 @@ function renderCarrito() {
           </div>
 
           ${bloqueBeneficiario}
+
+          ${bloqueCheckin}
+
         </div>
       `;
     }).join('');
@@ -1512,6 +1570,7 @@ function renderCarrito() {
   document.getElementById('btnProcesar').disabled =
     carrito.length === 0 || procesando;
 }
+
 
 
 function calcularTotal() {
